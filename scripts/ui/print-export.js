@@ -10,13 +10,13 @@ function printCurrentPage() {
     // ── Daily Note: print only the report table in a clean new window ──
     if (activePage.id === 'page-dailynote') {
         const reportOut = document.getElementById('dn-report-out');
-        if (!reportOut || !reportOut.innerHTML.trim() || reportOut.querySelector('.empty')) {
+        if (!reportOut || !reportOut.innerHTML.trim() || reportOut.querySelector('.empty, .dn-empty')) {
             alert(L.dnNoData || 'کوئی ڈیٹا نہیں ملا');
             return;
         }
 
-        const from = document.getElementById('dnr-from').value;
-        const to   = document.getElementById('dnr-to').value;
+        const from = document.getElementById('dnr-from')?.value || '';
+        const to   = document.getElementById('dnr-to')?.value || '';
         const rangeText = (from || to)
             ? `${from ? fd(from) : '...'} &nbsp;—&nbsp; ${to ? fd(to) : '...'}`
             : '';
@@ -29,10 +29,12 @@ function printCurrentPage() {
 
         const tableHTML = reportOut.innerHTML.replace(/<script\b[\s\S]*?<\/script>/gi, '');
 
-        // Note: Inline styles in the new window are necessary for printing and cannot be replaced with CSS variables.
-        const win = window.open('', '_blank', 'width=1100,height=800,noopener,noreferrer');
-        if (!win) return;
-        win.document.write(`<!DOCTYPE html>
+        // Note: Do NOT pass noopener/noreferrer here because the HTML spec forces window.open() to return null,
+        // preventing document.write() from populating the print window.
+        const win = window.open('', '_blank', 'width=1100,height=800');
+        if (win) {
+            win.document.open();
+            win.document.write(`<!DOCTYPE html>
 <html dir="ltr" lang="en">
 <head>
 <meta charset="UTF-8">
@@ -192,7 +194,41 @@ function printCurrentPage() {
   tbody tr:last-child td { border-top: 2px solid #054D28; }
 
   /* hide extra wrappers from rendered html */
-  .tbl-wrap { overflow: visible !important; }
+  .tbl-wrap, .dn-tbl-wrap { overflow: visible !important; }
+
+  /* ── Operations Summary Card ── */
+  .dn-grand-card {
+    margin-top: 14px;
+    border: 1.5px solid #054D28;
+    background: #f5f9f7 !important;
+    padding: 8px 12px;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .dn-grand-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #054D28;
+    margin-bottom: 6px;
+  }
+  .dn-grand-title svg { width: 15px; height: 15px; stroke: #054D28; }
+  .dn-grand-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .dn-grand-item {
+    border: 1px solid #cbd5e1;
+    background: #fff !important;
+    padding: 5px 8px;
+    text-align: center;
+  }
+  .dn-grand-lbl { display: block; font-size: 9.5px; color: #555; margin-bottom: 2px; }
+  .dn-grand-val { font-size: 13px; font-weight: 800; color: #054D28; }
 
   /* ── Footer ── */
   .rpt-footer {
@@ -227,15 +263,27 @@ function printCurrentPage() {
 </div>
 <div class="rpt-footer">${appTitle} — Generated Report</div>
 <script>
-  window.onload = function() { window.print(); }
+  (function() {
+    var printed = false;
+    function triggerPrint() {
+      if (printed) return;
+      printed = true;
+      window.focus();
+      window.print();
+    }
+    window.addEventListener('load', function() { setTimeout(triggerPrint, 120); });
+    setTimeout(triggerPrint, 500);
+  })();
 <\/script>
 </body>
 </html>`);
-        win.document.close();
-        return;
+            win.document.close();
+            return;
+        }
+        // Fallback: if browser popup blocker blocked window.open(), print current page directly
     }
 
-    // ── Other pages: standard print ──
+    // ── Other pages (or popup-blocked fallback): standard print ──
     if (activePage.id === 'page-report') {
         const out = document.getElementById('rep-out');
         if (!out.innerHTML.trim()) {
@@ -250,15 +298,19 @@ function printCurrentPage() {
     let pageSub = '';
 
     if (activePage.id === 'page-report') {
-        from = document.getElementById('r-from').value;
-        to = document.getElementById('r-to').value;
+        from = document.getElementById('r-from')?.value || '';
+        to = document.getElementById('r-to')?.value || '';
         pageTitle = (L.repTitle || 'Report Center').replace(/📊/g, '').trim();
     } else if (activePage.id === 'page-ledger') {
-        from = document.getElementById('l-from').value;
-        to = document.getElementById('l-to').value;
+        from = document.getElementById('l-from')?.value || '';
+        to = document.getElementById('l-to')?.value || '';
         pageTitle = (L.ledgerTitle || 'Party Ledger').replace(/📒/g, '').trim();
-        const selParty = document.getElementById('l-party').value;
+        const selParty = document.getElementById('l-party')?.value || '';
         pageSub = selParty || (L.selectAll || 'All Parties').replace(/--/g, '').trim();
+    } else if (activePage.id === 'page-dailynote') {
+        from = document.getElementById('dnr-from')?.value || '';
+        to = document.getElementById('dnr-to')?.value || '';
+        pageTitle = (L.dnRepTitle || 'Daily Operations Report').trim();
     }
 
     const rangeText = (from || to) ? `${from ? fd(from) : '...'} ${L_arrow()} ${to ? fd(to) : '...'}` : '';
