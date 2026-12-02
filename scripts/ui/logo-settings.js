@@ -3,8 +3,22 @@
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 function handleLogoUpload(inp) {
     const file = inp.files[0]; if (!file) return;
+    if (!/^image\/(png|jpe?g|gif|webp|bmp)$/i.test(file.type || '')) {
+        alert('صرف PNG, JPG, WEBP یا GIF تصویر منتخب کریں');
+        return;
+    }
+    if (file.size > 1024 * 1024) {
+        alert('لوگو فائل کا سائز 1MB سے کم ہونا چاہیے');
+        return;
+    }
     const reader = new FileReader();
-    reader.onload = e => { fbLogo = e.target.result; saveAppSettingsToFb(); applyLogo(e.target.result); };
+    reader.onload = e => {
+        const safe = typeof safeImgSrc === 'function' ? safeImgSrc(e.target.result) : '';
+        if (!safe) return;
+        fbLogo = safe;
+        saveAppSettingsToFb();
+        applyLogo(safe);
+    };
     reader.readAsDataURL(file);
 }
 
@@ -12,25 +26,33 @@ function handleLogoDrop(e) {
     e.preventDefault();
     const dropZone = document.getElementById('logo-drop-zone');
     if (dropZone) dropZone.classList.remove('dragover');
-    const file = e.dataTransfer.files[0]; if (!file || !file.type.startsWith('image/')) return;
+    const file = e.dataTransfer.files[0];
+    if (!file || !/^image\/(png|jpe?g|gif|webp|bmp)$/i.test(file.type || '') || file.size > 1024 * 1024) return;
     const reader = new FileReader();
-    reader.onload = ev => { fbLogo = ev.target.result; saveAppSettingsToFb(); applyLogo(ev.target.result); };
+    reader.onload = ev => {
+        const safe = typeof safeImgSrc === 'function' ? safeImgSrc(ev.target.result) : '';
+        if (!safe) return;
+        fbLogo = safe;
+        saveAppSettingsToFb();
+        applyLogo(safe);
+    };
     reader.readAsDataURL(file);
 }
 
 function applyLogo(src) {
+    const safeSrc = typeof safeImgSrc === 'function' ? safeImgSrc(src) : '';
     const emoji = document.getElementById('header-logo-emoji');
     const img = document.getElementById('header-logo-img');
     if (emoji && img) {
-        if (src) { emoji.style.display = 'none'; img.src = src; img.style.display = 'block'; }
-        else { emoji.style.display = ''; img.style.display = 'none'; }
+        if (safeSrc) { emoji.style.display = 'none'; img.src = safeSrc; img.style.display = 'block'; }
+        else { emoji.style.display = ''; img.src = ''; img.style.display = 'none'; }
     }
     const pe = document.getElementById('logo-preview-emoji');
     const pi = document.getElementById('logo-preview-img');
     const rb = document.getElementById('btn-removeLogo');
     if (pe && pi) {
-        if (src) { pe.style.display = 'none'; pi.src = src; pi.style.display = 'block'; if (rb) rb.style.display = 'inline-flex'; }
-        else { pe.style.display = ''; pi.style.display = 'none'; if (rb) rb.style.display = 'none'; }
+        if (safeSrc) { pe.style.display = 'none'; pi.src = safeSrc; pi.style.display = 'block'; if (rb) rb.style.display = 'inline-flex'; }
+        else { pe.style.display = ''; pi.src = ''; pi.style.display = 'none'; if (rb) rb.style.display = 'none'; }
     }
 }
 

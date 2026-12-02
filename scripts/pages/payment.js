@@ -130,14 +130,14 @@ function renderPayments(list = payments) {
         return `
             <tr>
                 <td>${i + 1}</td>
-                <td>${dateFormatted}</td>
-                <td><span class="party-code">${code}</span></td>
-                <td><strong>${p.party || '—'}</strong></td>
-                <td><strong class="led-cr">${amountFormatted}</strong></td>
-                <td><span class="badge">${methodLabel}</span></td>
-                <td><span class="notes-cell" title="${notesText}">${notesText}</span></td>
+                <td>${escHtml(dateFormatted)}</td>
+                <td><span class="party-code">${escHtml(code)}</span></td>
+                <td><strong>${escHtml(p.party || '—')}</strong></td>
+                <td><strong class="led-cr">${escHtml(amountFormatted)}</strong></td>
+                <td><span class="badge">${escHtml(methodLabel)}</span></td>
+                <td><span class="notes-cell" title="${escAttr(notesText)}">${escHtml(notesText)}</span></td>
                 <td>${canDelPay
-                ? `<button class="btn btn-sm btn-d" onclick="deletePay('${p.id}')">${L.del || 'حذف'}</button>`
+                ? `<button class="btn btn-sm btn-d" onclick="deletePay('${escJsStr(p.id)}')">${L.del || 'حذف'}</button>`
                 : '—'}
                 </td>
             </tr>`;

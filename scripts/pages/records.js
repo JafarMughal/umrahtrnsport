@@ -93,10 +93,11 @@ function renderRecords(rows) {
                 ? `<span class="badge ${r.checked ? 'badge-checked' : 'badge-pending'}">${r.checked ? (lang === 'en' ? 'Checked' : 'مکمل') : (lang === 'en' ? 'Pending' : 'زیر التواء')}</span>`
                 : '';
 
-            const editBtn = canEdit ? `<button class="btn btn-sm btn-o" onclick="editRecord('${r.id}')" title="${lang === 'en' ? 'Edit Full Voucher' : 'مکمل واؤچر ایڈٹ کریں'}">${L.edit}</button>` : '';
-            const quickEditBtn = canEdit ? `<button class="btn btn-sm btn-o" onclick="openEditRecordModal('${r.id}')" title="${lang === 'en' ? 'Quick Edit Row' : 'صرف اس روٹ کی فوری ترمیم'}" style="padding:2px 6px;font-size:11px;">⚡</button>` : '';
-            const delBtn = canDel ? `<button class="btn btn-sm btn-d" onclick="deleteRecord('${r.id}')">${L.del}</button>` : '';
-            const copyBtn = canEntry ? `<button class="btn btn-sm btn-o" onclick="copyVoucher('${r.id}')" title="${lang === 'en' ? 'Copy' : 'کاپی'}">${lang === 'en' ? 'Copy' : 'کاپی'}</button>` : '';
+            const safeId = escJsStr(r.id);
+            const editBtn = canEdit ? `<button class="btn btn-sm btn-o" onclick="editRecord('${safeId}')" title="${lang === 'en' ? 'Edit Full Voucher' : 'مکمل واؤچر ایڈٹ کریں'}">${L.edit}</button>` : '';
+            const quickEditBtn = canEdit ? `<button class="btn btn-sm btn-o" onclick="openEditRecordModal('${safeId}')" title="${lang === 'en' ? 'Quick Edit Row' : 'صرف اس روٹ کی فوری ترمیم'}" style="padding:2px 6px;font-size:11px;">⚡</button>` : '';
+            const delBtn = canDel ? `<button class="btn btn-sm btn-d" onclick="deleteRecord('${safeId}')">${L.del}</button>` : '';
+            const copyBtn = canEntry ? `<button class="btn btn-sm btn-o" onclick="copyVoucher('${safeId}')" title="${lang === 'en' ? 'Copy' : 'کاپی'}">${lang === 'en' ? 'Copy' : 'کاپی'}</button>` : '';
             const actionHtml = (editBtn || delBtn || copyBtn) ? `<div class="rec-action-buttons">${editBtn}${quickEditBtn}${delBtn}${copyBtn}</div>` : '—';
 
             // Voucher tag with multi-sector leg indicator
@@ -105,7 +106,7 @@ function renderRecords(rows) {
                 const vNorm = (r.voucher || '').trim().toLowerCase();
                 const allVoucherLegs = (vNorm && vNorm !== '—') ? (records || []).filter(x => x && (x.voucher || '').trim().toLowerCase() === vNorm) : [];
                 const legCount = allVoucherLegs.length;
-                let vBadge = `<span class="voucher-tag">${r.voucher || '—'}</span>`;
+                let vBadge = `<span class="voucher-tag">${escHtml(r.voucher || '—')}</span>`;
                 if (legCount > 1) {
                     const sortedLegs = [...allVoucherLegs].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
                     const legIdx = sortedLegs.findIndex(x => x.id === r.id);
@@ -115,19 +116,19 @@ function renderRecords(rows) {
             }
 
             return `
-                <tr class="rec-data-row" data-hujjaj="${sharing ? r.count : 0}" data-amount="${r.total}">
+                <tr class="rec-data-row" data-hujjaj="${sharing ? Number(r.count) || 0 : 0}" data-amount="${Number(r.total) || 0}">
                     <td style="text-align:center;" class="no-print">
-                        <input type="checkbox" onchange="toggleRecordCheck('${r.id}')" ${r.checked ? 'checked' : ''}>
+                        <input type="checkbox" onchange="toggleRecordCheck('${safeId}')" ${r.checked ? 'checked' : ''}>
                     </td>
                     ${voucherCellHtml}
-                    <td>${fd(r.date)}</td>
-                    <td><strong>${r.party}</strong></td>
-                    <td><span class="badge">${r.sector}</span> ${statusBadge}</td>
-                    <td>${r.transport || '—'}</td>
-                    <td style="text-align:center;">${sharing ? `<strong>${r.count}</strong>` : '—'}</td>
-                    ${perms.showAmounts ? `<td style="text-align:right;">${sharing ? sar(r.fare) : '—'}</td>` : ''}
-                    <td style="text-align:left;"><span class="flight-no">${r.flightNo || '—'}</span></td>
-                    ${perms.showAmounts ? `<td style="text-align:right;"><strong class="total-col">${sar(r.total)}</strong></td>` : ''}
+                    <td>${escHtml(fd(r.date))}</td>
+                    <td><strong>${escHtml(r.party)}</strong></td>
+                    <td><span class="badge">${escHtml(r.sector)}</span> ${statusBadge}</td>
+                    <td>${escHtml(r.transport || '—')}</td>
+                    <td style="text-align:center;">${sharing ? `<strong>${escHtml(r.count)}</strong>` : '—'}</td>
+                    ${perms.showAmounts ? `<td style="text-align:right;">${sharing ? escHtml(sar(r.fare)) : '—'}</td>` : ''}
+                    <td style="text-align:left;"><span class="flight-no">${escHtml(r.flightNo || '—')}</span></td>
+                    ${perms.showAmounts ? `<td style="text-align:right;"><strong class="total-col">${escHtml(sar(r.total))}</strong></td>` : ''}
                     <td class="no-print rec-actions-cell">${actionHtml}</td>
                 </tr>
             `;
@@ -380,24 +381,26 @@ function renderTrash() {
 
     const sorted = [...deletedRecords].sort((a, b) => (b.deletedAt || '').localeCompare(a.deletedAt || ''));
 
-    const rows = sorted.map(r => `
+    const rows = sorted.map(r => {
+        const safeId = escJsStr(r.id);
+        return `
         <tr>
-            <td><span class="voucher-tag tag-deleted">${r.voucher || '—'}</span></td>
-            <td>${fd(r.date)}</td>
-            <td><strong>${r.party}</strong></td>
-            <td><span class="badge">${r.sector}</span></td>
-            <td>${r.transport || '—'}</td>
-            <td style="text-align:center;">${r.count || '—'}</td>
-            <td style="text-align:right;"><strong class="total-col">${sar(r.total)}</strong></td>
-            <td style="font-size:11px;color:var(--text-muted);">${r.deletedAt ? new Date(r.deletedAt).toLocaleString('ur-PK') : '—'}</td>
+            <td><span class="voucher-tag tag-deleted">${escHtml(r.voucher || '—')}</span></td>
+            <td>${escHtml(fd(r.date))}</td>
+            <td><strong>${escHtml(r.party)}</strong></td>
+            <td><span class="badge">${escHtml(r.sector)}</span></td>
+            <td>${escHtml(r.transport || '—')}</td>
+            <td style="text-align:center;">${escHtml(r.count || '—')}</td>
+            <td style="text-align:right;"><strong class="total-col">${escHtml(sar(r.total))}</strong></td>
+            <td style="font-size:11px;color:var(--text-muted);">${r.deletedAt ? escHtml(new Date(r.deletedAt).toLocaleString('ur-PK')) : '—'}</td>
             <td class="no-print rec-actions-cell">
                 <div class="rec-action-buttons" style="display:inline-flex;gap:6px;align-items:center;">
-                    ${canEdit ? `<button class="btn btn-sm btn-o" onclick="openEditRecordModal('${r.id}')" title="${L.edit || (lang === 'en' ? 'Edit' : 'ترمیم')}">${L.edit || (lang === 'en' ? 'Edit' : 'ترمیم')}</button>` : ''}
-                    <button class="btn btn-sm btn-p" onclick="restoreRecord('${r.id}')" title="${lang === 'en' ? 'Restore' : 'بحال کریں'}">${lang === 'en' ? 'Restore' : 'بحال کریں'}</button>
+                    ${canEdit ? `<button class="btn btn-sm btn-o" onclick="openEditRecordModal('${safeId}')" title="${L.edit || (lang === 'en' ? 'Edit' : 'ترمیم')}">${L.edit || (lang === 'en' ? 'Edit' : 'ترمیم')}</button>` : ''}
+                    <button class="btn btn-sm btn-p" onclick="restoreRecord('${safeId}')" title="${lang === 'en' ? 'Restore' : 'بحال کریں'}">${lang === 'en' ? 'Restore' : 'بحال کریں'}</button>
                 </div>
             </td>
         </tr>
-    `).join('');
+    `; }).join('');
 
     out.innerHTML = trashTabsHtml + `
     <div class="card records-trash-card">
@@ -420,6 +423,10 @@ function renderTrash() {
 }
 
 async function restoreRecord(id) {
+    if (typeof canDo === 'function' && !canDo('delete')) {
+        alert(T[lang]?.noDelPerm || 'آپ کو ریکارڈ بحال کرنے کی اجازت نہیں ہے');
+        return;
+    }
     const L = T[lang] || T.ur;
     const rec = (deletedRecords || []).find(x => x.id === id);
     if (!rec) return;
@@ -461,16 +468,16 @@ function copyVoucher(id) {
 
     document.getElementById('copy-modal-voucher-label').textContent = `واوچر: ${r.voucher || '—'}  |  پارٹی: ${r.party}`;
     document.getElementById('copy-modal-info').innerHTML =
-        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Date:' : 'تاریخ:'}</strong> ${fd(r.date)}</span>` +
-        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Sector:' : 'سیکٹر:'}</strong> ${r.sector}</span>` +
-        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Transport:' : 'ٹرانسپورٹ:'}</strong> ${r.transport || '—'}</span>` +
-        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Pilgrims:' : 'حجاج:'}</strong> ${r.count || 0}</span>` +
-        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Fare:' : 'کرایہ:'}</strong> ${sar(r.fare || 0)}</span>`;
+        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Date:' : 'تاریخ:'}</strong> ${escHtml(fd(r.date))}</span>` +
+        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Sector:' : 'سیکٹر:'}</strong> ${escHtml(r.sector)}</span>` +
+        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Transport:' : 'ٹرانسپورٹ:'}</strong> ${escHtml(r.transport || '—')}</span>` +
+        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Pilgrims:' : 'حجاج:'}</strong> ${escHtml(r.count || 0)}</span>` +
+        `<span style="margin-inline-end:16px;"><strong>${lang === 'en' ? 'Fare:' : 'کرایہ:'}</strong> ${escHtml(sar(r.fare || 0))}</span>`;
 
     document.getElementById('copy-date').value = today();
 
-    document.getElementById('copy-sector').innerHTML = sectors.map(s => `<option value="${s}" ${s === r.sector ? 'selected' : ''}>${s}</option>`).join('');
-    document.getElementById('copy-transport').innerHTML = transports.map(t => `<option value="${t}" ${t === r.transport ? 'selected' : ''}>${t}</option>`).join('');
+    document.getElementById('copy-sector').innerHTML = sectors.map(s => `<option value="${escAttr(s)}" ${s === r.sector ? 'selected' : ''}>${escHtml(s)}</option>`).join('');
+    document.getElementById('copy-transport').innerHTML = transports.map(t => `<option value="${escAttr(t)}" ${t === r.transport ? 'selected' : ''}>${escHtml(t)}</option>`).join('');
 
     document.getElementById('copy-fare').value = r.fare || 0;
     document.getElementById('copy-count').value = r.count || 0;
@@ -558,7 +565,7 @@ function openEditRecordModal(id) {
         ? ` <span class="badge" style="background:#dc2626;color:#fff;font-size:11px;padding:2px 8px;border-radius:6px;margin-inline-start:6px;">${lang === 'en' ? 'Trash Record' : 'حذف شدہ ریکارڈ'}</span>`
         : '';
     if (vBadge) {
-        vBadge.innerHTML = `${lang === 'en' ? 'Voucher:' : 'واوچر:'} ${r.voucher || '—'}${trashBadge}`;
+        vBadge.innerHTML = `${lang === 'en' ? 'Voucher:' : 'واوچر:'} ${escHtml(r.voucher || '—')}${trashBadge}`;
     }
     const pBadge = document.getElementById('edit-rec-modal-party-badge');
     if (pBadge) pBadge.textContent = r.party ? `|  ${r.party}` : '';
@@ -579,7 +586,7 @@ function openEditRecordModal(id) {
     if (partyEl) {
         const allP = Array.from(new Set([...(typeof parties !== 'undefined' ? parties : []), r.party].filter(Boolean)));
         partyEl.innerHTML = '<option value="">-- منتخب کریں --</option>' + 
-            allP.map(p => `<option value="${p}" ${p === r.party ? 'selected' : ''}>${p}</option>`).join('');
+            allP.map(p => `<option value="${escAttr(p)}" ${p === r.party ? 'selected' : ''}>${escHtml(p)}</option>`).join('');
     }
 
     // Haji Party select
@@ -599,7 +606,7 @@ function openEditRecordModal(id) {
         allHp.sort((a, b) => a.localeCompare(b, 'ur'));
 
         newPartyEl.innerHTML = '<option value="">-- منتخب کریں --</option>' + 
-            allHp.map(hp => `<option value="${hp}" ${hp === (r.newParty || '') ? 'selected' : ''}>${hp}</option>`).join('') +
+            allHp.map(hp => `<option value="${escAttr(hp)}" ${hp === (r.newParty || '') ? 'selected' : ''}>${escHtml(hp)}</option>`).join('') +
             '<option value="__custom__">➕ نیا درج کریں... (Add New)</option>';
         newPartyEl.value = r.newParty || '';
     }
@@ -609,7 +616,7 @@ function openEditRecordModal(id) {
     if (sectorEl) {
         const allSec = Array.from(new Set([...(typeof sectors !== 'undefined' ? sectors : []), r.sector].filter(Boolean)));
         sectorEl.innerHTML = '<option value="">-- منتخب کریں --</option>' +
-            allSec.map(s => `<option value="${s}" ${s === r.sector ? 'selected' : ''}>${s}</option>`).join('');
+            allSec.map(s => `<option value="${escAttr(s)}" ${s === r.sector ? 'selected' : ''}>${escHtml(s)}</option>`).join('');
     }
 
     // Transport select
@@ -617,7 +624,7 @@ function openEditRecordModal(id) {
     if (trEl) {
         const allTr = Array.from(new Set([...(typeof transports !== 'undefined' ? transports : []), r.transport].filter(Boolean)));
         trEl.innerHTML = '<option value="">-- منتخب کریں --</option>' +
-            allTr.map(t => `<option value="${t}" ${t === r.transport ? 'selected' : ''}>${t}</option>`).join('');
+            allTr.map(t => `<option value="${escAttr(t)}" ${t === r.transport ? 'selected' : ''}>${escHtml(t)}</option>`).join('');
     }
 
     // Count, Fare
@@ -643,7 +650,7 @@ function openEditRecordModal(id) {
         const baseNatures = (typeof transportNatures !== 'undefined' && Array.isArray(transportNatures) && transportNatures.length) ? transportNatures : defaultNatures;
         const allNatures = Array.from(new Set([...baseNatures, ...(typeof records !== 'undefined' ? records.map(x => x.transportNature) : []), r.transportNature].filter(Boolean)));
         natureEl.innerHTML = '<option value="">-- منتخب کریں --</option>' +
-            allNatures.map(n => `<option value="${n}" ${n === r.transportNature ? 'selected' : ''}>${n}</option>`).join('');
+            allNatures.map(n => `<option value="${escAttr(n)}" ${n === r.transportNature ? 'selected' : ''}>${escHtml(n)}</option>`).join('');
     }
 
     if (typeof fillAirportDatalist === 'function') fillAirportDatalist();
@@ -1498,15 +1505,15 @@ function processImportFile(file) {
                 tbody.innerHTML = validRows.slice(0, 10).map((r, i) => `
                     <tr style="border-bottom:1px solid var(--border);">
                         <td style="padding:5px 8px;text-align:center;">${i + 1}</td>
-                        <td style="padding:5px 8px;text-align:center;"><span class="voucher-tag">${r.voucher}</span></td>
-                        <td style="padding:5px 8px;text-align:center;">${fd(r.date)}</td>
-                        <td style="padding:5px 8px;"><strong>${r.party}</strong></td>
-                        <td style="padding:5px 8px;">${r.newParty || '—'}</td>
-                        <td style="padding:5px 8px;text-align:center;"><span class="badge">${r.sector}</span></td>
-                        <td style="padding:5px 8px;text-align:center;">${r.transport}</td>
-                        <td style="padding:5px 8px;text-align:center;">${r.count || '—'}</td>
-                        <td style="padding:5px 8px;text-align:right;">${sar(r.fare)}</td>
-                        <td style="padding:5px 8px;text-align:right;"><strong>${sar(r.total)}</strong></td>
+                        <td style="padding:5px 8px;text-align:center;"><span class="voucher-tag">${escHtml(r.voucher)}</span></td>
+                        <td style="padding:5px 8px;text-align:center;">${escHtml(fd(r.date))}</td>
+                        <td style="padding:5px 8px;"><strong>${escHtml(r.party)}</strong></td>
+                        <td style="padding:5px 8px;">${escHtml(r.newParty || '—')}</td>
+                        <td style="padding:5px 8px;text-align:center;"><span class="badge">${escHtml(r.sector)}</span></td>
+                        <td style="padding:5px 8px;text-align:center;">${escHtml(r.transport)}</td>
+                        <td style="padding:5px 8px;text-align:center;">${escHtml(r.count || '—')}</td>
+                        <td style="padding:5px 8px;text-align:right;">${escHtml(sar(r.fare))}</td>
+                        <td style="padding:5px 8px;text-align:right;"><strong>${escHtml(sar(r.total))}</strong></td>
                     </tr>
                 `).join('');
             }
@@ -1519,7 +1526,7 @@ function processImportFile(file) {
         } catch (err) {
             console.error('Import parse error:', err);
             if (alImp) {
-                alImp.innerHTML = `<div class="al er" style="padding:10px 14px;border-radius:8px;background:rgba(220,38,38,0.1);color:#dc2626;border:1px solid rgba(220,38,38,0.25);font-size:13px;font-weight:600;">⚠️ خرابی: ${err.message || 'فائل پڑھنے میں مسئلہ ہوا'}</div>`;
+                alImp.innerHTML = `<div class="al er" style="padding:10px 14px;border-radius:8px;background:rgba(220,38,38,0.1);color:#dc2626;border:1px solid rgba(220,38,38,0.25);font-size:13px;font-weight:600;">⚠️ خرابی: ${escHtml(err.message || 'فائل پڑھنے میں مسئلہ ہوا')}</div>`;
             }
             const btnConfirm = document.getElementById('btn-confirm-import-records');
             if (btnConfirm) btnConfirm.disabled = true;
@@ -1530,6 +1537,10 @@ function processImportFile(file) {
 }
 
 async function confirmImportRecords() {
+    if (typeof canDo === 'function' && !canDo('entry')) {
+        alert('آپ کو ریکارڈ امپورٹ کرنے کی اجازت نہیں ہے');
+        return;
+    }
     if (!_parsedImportRecords || !_parsedImportRecords.length) {
         alert('امپورٹ کرنے کے لیے کوئی ریکارڈ موجود نہیں ہے');
         return;

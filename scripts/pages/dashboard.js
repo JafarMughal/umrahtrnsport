@@ -261,7 +261,7 @@ function renderDashboardSectors(recs, curLang) {
         return `
             <div class="dash-sector-item">
                 <div class="dash-sec-top">
-                    <span class="dash-sec-name">${sec}</span>
+                    <span class="dash-sec-name">${escHtml(sec)}</span>
                     <span class="dash-sec-meta">
                         <strong>${cnt}</strong> ${curLang === 'en' ? 'trips' : curLang === 'ar' ? 'رحلات' : 'سفر'}
                         (${hj} ${curLang === 'en' ? 'pilgrims' : curLang === 'ar' ? 'حاج' : 'حاجی'})
@@ -302,13 +302,13 @@ function renderDashboardRecentRecords(allRecs, curLang) {
         const tot = typeof sar === 'function' ? sar(r.total) : Math.round(Number(r.total || 0)).toLocaleString();
 
         return `
-            <tr onclick="if(typeof editRecord==='function') editRecord('${r.id}')" style="cursor:pointer;" title="${curLang === 'en' ? 'Click to view / edit' : 'دیکھنے یا ترمیم کے لیے کلک کریں'}">
-                <td><strong class="text-primary">${vch}</strong></td>
-                <td>${dt}</td>
-                <td>${pty}</td>
-                <td><span class="sector-tag">${sec}</span></td>
-                <td><strong>${cnt}</strong></td>
-                <td><strong>SAR ${tot}</strong></td>
+            <tr onclick="if(typeof editRecord==='function') editRecord('${escJsStr(r.id)}')" style="cursor:pointer;" title="${curLang === 'en' ? 'Click to view / edit' : 'دیکھنے یا ترمیم کے لیے کلک کریں'}">
+                <td><strong class="text-primary">${escHtml(vch)}</strong></td>
+                <td>${escHtml(dt)}</td>
+                <td>${escHtml(pty)}</td>
+                <td><span class="sector-tag">${escHtml(sec)}</span></td>
+                <td><strong>${escHtml(cnt)}</strong></td>
+                <td><strong>SAR ${escHtml(tot)}</strong></td>
                 <td>${statusBadge}</td>
             </tr>
         `;
@@ -346,15 +346,15 @@ function renderDashboardTodayFlights(allNotes, curToday, curLang) {
         return `
             <div class="dash-flight-item">
                 <div class="flight-item-header">
-                    <span class="flight-no-badge">✈️ ${flightNo}</span>
-                    <span class="flight-time-badge">⏰ ${timeFormatted}</span>
+                    <span class="flight-no-badge">✈️ ${escHtml(flightNo)}</span>
+                    <span class="flight-time-badge">⏰ ${escHtml(timeFormatted)}</span>
                 </div>
                 <div class="flight-item-body">
-                    <div class="flight-party"><strong>${party}</strong> — ${sector}</div>
+                    <div class="flight-party"><strong>${escHtml(party)}</strong> — ${escHtml(sector)}</div>
                     <div class="flight-meta">
-                        <span>👥 <strong>${count}</strong> ${curLang === 'en' ? 'Persons' : 'حجاج'}</span>
-                        <span class="flight-type-pill">${tripType}</span>
-                        ${n.group ? `<span class="flight-group-pill">گروپ: ${n.group}</span>` : ''}
+                        <span>👥 <strong>${escHtml(count)}</strong> ${curLang === 'en' ? 'Persons' : 'حجاج'}</span>
+                        <span class="flight-type-pill">${escHtml(tripType)}</span>
+                        ${n.group ? `<span class="flight-group-pill">گروپ: ${escHtml(n.group)}</span>` : ''}
                     </div>
                 </div>
             </div>
@@ -405,14 +405,14 @@ function renderDashboardLeaderboard(allRecs, allPays, curLang) {
         return `
             <tr>
                 <td style="font-weight:bold; color:var(--muted);">${idx + 1}</td>
-                <td><strong>${p}</strong></td>
+                <td><strong>${escHtml(p)}</strong></td>
                 <td>${s.trips.toLocaleString()}</td>
                 <td>${s.pilgrims.toLocaleString()}</td>
                 <td>SAR ${Math.round(s.billing).toLocaleString()}</td>
                 <td class="text-accent">SAR ${Math.round(s.paid).toLocaleString()}</td>
                 <td style="font-weight:bold; color:${balColor};">${balPrefix}SAR ${Math.round(Math.abs(bal)).toLocaleString()}</td>
                 <td>
-                    <button type="button" class="btn btn-sm btn-o" onclick="openPartyLedgerFromDash('${p.replace(/'/g, "\\'")}')" title="${curLang === 'en' ? 'Open Ledger' : 'لیجر کھاتہ کھولیں'}">
+                    <button type="button" class="btn btn-sm btn-o" onclick="openPartyLedgerFromDash('${escJsStr(p)}')" title="${curLang === 'en' ? 'Open Ledger' : 'لیجر کھاتہ کھولیں'}">
                         📒 ${curLang === 'en' ? 'Ledger' : 'کھاتہ'}
                     </button>
                 </td>

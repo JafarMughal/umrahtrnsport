@@ -257,7 +257,8 @@ function _executeShowPageLogic(p) {
 let _currentUmrahTab = 'booking';
 
 function openUmrahSection(tabId, btn) {
-    _currentUmrahTab = (tabId === 'voucher') ? 'voucher' : 'booking';
+    // Umrah Voucher management is currently hidden; always open Booking section
+    _currentUmrahTab = 'booking';
     showPage('umrah', btn);
 }
 
@@ -280,7 +281,8 @@ window.addEventListener('resize', () => {
 });
 
 function switchUmrahTab(tabId) {
-    _currentUmrahTab = (tabId === 'voucher') ? 'voucher' : 'booking';
+    // Umrah Voucher management is currently hidden; keep Booking active
+    _currentUmrahTab = 'booking';
     const tabs = document.querySelectorAll('#umrah-sub-tabs .tab-btn');
     tabs.forEach(btn => btn.classList.remove('active'));
     const targetBtn = document.getElementById('umrah-tab-' + _currentUmrahTab);
@@ -294,13 +296,9 @@ function switchUmrahTab(tabId) {
     const subBooking = document.getElementById('nav-umrah-booking');
     const subVoucher = document.getElementById('nav-umrah-voucher');
     if (subBooking) subBooking.classList.toggle('active', _currentUmrahTab === 'booking');
-    if (subVoucher) subVoucher.classList.toggle('active', _currentUmrahTab === 'voucher');
+    if (subVoucher) subVoucher.classList.toggle('active', false);
 
-    if (_currentUmrahTab === 'booking') {
-        if (typeof renderUmrahBookings === 'function') renderUmrahBookings();
-    } else if (_currentUmrahTab === 'voucher') {
-        if (typeof renderUmrahVouchers === 'function') renderUmrahVouchers();
-    }
+    if (typeof renderUmrahBookings === 'function') renderUmrahBookings();
 }
 window.switchUmrahTab = switchUmrahTab;
 window.openUmrahSection = openUmrahSection;

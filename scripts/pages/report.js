@@ -194,13 +194,13 @@ function genReport() {
             const balClass = running >= 0 ? 'amt-pos' : 'amt-neg';
 
             return `<tr>
-                <td class="col-date">${(typeof fd === 'function') ? fd(tx.date) : tx.date}</td>
+                <td class="col-date">${escHtml((typeof fd === 'function') ? fd(tx.date) : tx.date)}</td>
                 <td>${typeBadge}</td>
-                <td class="col-code">${tx.voucher}</td>
-                <td>${tx.desc}</td>
-                <td class="col-num amt-debit">${isDebit ? (typeof sar === 'function' ? sar(tx.amount) : tx.amount) : '—'}</td>
-                <td class="col-num amt-credit">${!isDebit ? (typeof sar === 'function' ? sar(tx.amount) : tx.amount) : '—'}</td>
-                <td class="col-num ${balClass}">${sign}${(typeof sar === 'function' ? sar(Math.abs(running)) : Math.abs(running))}</td>
+                <td class="col-code">${escHtml(tx.voucher)}</td>
+                <td>${escHtml(tx.desc)}</td>
+                <td class="col-num amt-debit">${isDebit ? escHtml(typeof sar === 'function' ? sar(tx.amount) : tx.amount) : '—'}</td>
+                <td class="col-num amt-credit">${!isDebit ? escHtml(typeof sar === 'function' ? sar(tx.amount) : tx.amount) : '—'}</td>
+                <td class="col-num ${balClass}">${sign}${escHtml(typeof sar === 'function' ? sar(Math.abs(running)) : Math.abs(running))}</td>
             </tr>`;
         }).join('');
 
@@ -212,7 +212,7 @@ function genReport() {
             <div class="report-group-header">
                 <div class="report-group-title-wrap">
                     <span class="report-group-badge">${lbl[type] || 'رپورٹ'}</span>
-                    <h3 class="report-group-title">${k} ${partyCode ? `<span class="col-code">(${partyCode})</span>` : ''}</h3>
+                    <h3 class="report-group-title">${escHtml(k)} ${partyCode ? `<span class="col-code">(${escHtml(partyCode)})</span>` : ''}</h3>
                 </div>
                 <div class="report-group-balance ${sBal >= 0 ? 'pos' : 'neg'}">
                     <span>${L.balance || 'بیلنس'}:</span>

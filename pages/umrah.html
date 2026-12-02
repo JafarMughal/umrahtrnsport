@@ -6,7 +6,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-inline-end:6px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
             <span>Booking (بکنگ و معتمرین)</span>
         </button>
-        <button class="tab-btn" id="umrah-tab-voucher" onclick="switchUmrahTab('voucher')">
+        <button class="tab-btn" id="umrah-tab-voucher" onclick="switchUmrahTab('voucher')" style="display:none;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-inline-end:6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span>Voucher (عمرہ واؤچر)</span>
         </button>
@@ -183,7 +183,7 @@
                 <div id="ub-bulk-bar" class="no-print" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;margin-bottom:10px;background:var(--surface-alt);border:1px solid var(--accent);border-radius:8px;">
                     <div style="font-size:13px;font-weight:600;color:var(--text);">منتخب معتمرین: <span id="ub-selected-count" class="text-accent">0</span></div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <button type="button" class="btn btn-sm btn-p" id="btn-ub-bulk-voucher" onclick="createUmrahVoucherFromSelection()">منتخب سے واؤچر بنائیں</button>
+                        <button type="button" class="btn btn-sm btn-p" id="btn-ub-bulk-voucher" onclick="createUmrahVoucherFromSelection()" style="display:none;">منتخب سے واؤچر بنائیں</button>
                         <button type="button" class="btn btn-sm btn-p" style="background:var(--primary);" id="btn-ub-bulk-complete" onclick="markSelectedUmrahCompleted(true)">منتخب کی Trip مکمل کریں ✓</button>
                         <button type="button" class="btn btn-sm btn-o" id="btn-ub-bulk-reopen" onclick="markSelectedUmrahCompleted(false)">واپس فعال لسٹ میں بھیجیں</button>
                         <button type="button" class="btn btn-sm btn-d" id="btn-ub-bulk-delete" onclick="deleteSelectedUmrahBookings()">منتخب ڈیلیٹ کریں</button>
@@ -224,8 +224,8 @@
         </div>
     </div>
 
-    <!-- Voucher Tab Content -->
-    <div id="umrah-content-voucher" class="tab-content card" style="border-radius:12px;padding:24px;">
+    <!-- Voucher Tab Content (hidden for now) -->
+    <div id="umrah-content-voucher" class="tab-content card" style="display:none !important;border-radius:12px;padding:24px;">
         <!-- Header Bar -->
         <div class="card-header-bar" style="margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
             <div class="card-title-group" style="display:flex;align-items:center;gap:12px;">

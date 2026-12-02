@@ -1,11 +1,56 @@
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-//  HELPERS
+//  HELPERS & SECURITY SANITIZERS
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 function uid() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 5); }
-function fd(d) { if (!d) return ''; const p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function fd(d) { if (!d) return ''; const p = String(d).split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : String(d); }
 function sar(n) { return Math.round(Number(n || 0)).toLocaleString(); }
 function today() { return new Date().toISOString().split('T')[0]; }
-function t(k) { return T[lang][k] || k; }
+function t(k) { return (T[lang] && T[lang][k]) || k; }
+
+// HTML & Attribute Sanitization (Stored XSS Prevention)
+function escHtml(val) {
+    if (val === null || val === undefined) return '';
+    return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function escAttr(val) {
+    return escHtml(val);
+}
+
+function escJsStr(val) {
+    if (val === null || val === undefined) return '';
+    const jsEscaped = String(val)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\r/g, '\\r')
+        .replace(/\n/g, '\\n');
+    return escHtml(jsEscaped);
+}
+
+function safeImgSrc(src) {
+    if (!src || typeof src !== 'string') return '';
+    const trimmed = src.trim();
+    if (/^data:image\/(png|jpe?g|gif|webp|bmp);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+        return trimmed;
+    }
+    if (/^https:\/\/[^\s"'<>]+$/i.test(trimmed)) {
+        return trimmed;
+    }
+    if (/^[a-zA-Z0-9_./-]+\.(png|jpe?g|gif|webp|ico)$/i.test(trimmed) && !trimmed.includes('..')) {
+        return trimmed;
+    }
+    return '';
+}
+
+window.escHtml = escHtml;
+window.escAttr = escAttr;
+window.escJsStr = escJsStr;
+window.safeImgSrc = safeImgSrc;
 
 function genCode() {
     if (!partyCodes || typeof partyCodes !== 'object') partyCodes = {};
@@ -56,18 +101,26 @@ function getMethodLabel(val) {
 
 function formatTime12(time24) {
     if (!time24) return '';
-    const [h, m] = time24.split(':');
-    let hh = parseInt(h);
+    const [h, m] = String(time24).split(':');
+    let hh = parseInt(h, 10);
+    if (isNaN(hh)) return String(time24);
     const ampm = hh >= 12 ? 'PM' : 'AM';
     hh = hh % 12 || 12;
-    return `${hh}:${m} ${ampm}`;
+    return `${hh}:${m || '00'} ${ampm}`;
 }
 
 function al(id, msg, type) {
     const e = document.getElementById(id);
     if (!e) return;
-    e.innerHTML = `<div class="alert a-${type}">${msg}</div>`;
-    setTimeout(() => e.innerHTML = '', 3000);
+    const safeType = String(type || 'info').replace(/[^a-zA-Z0-9_-]/g, '');
+    const div = document.createElement('div');
+    div.className = `alert a-${safeType}`;
+    div.textContent = msg == null ? '' : String(msg);
+    e.innerHTML = '';
+    e.appendChild(div);
+    setTimeout(() => {
+        if (e.contains(div)) e.innerHTML = '';
+    }, 3000);
 }
 
 function L_arrow() { return document.documentElement.dir === 'rtl' ? '←' : '→'; }

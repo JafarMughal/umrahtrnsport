@@ -541,79 +541,81 @@ function renderEntrySectorsTable() {
     entrySectorsList.forEach((row, index) => {
         const rowNum = index + 1;
         const hasFlight = !!(row.flightNo || row.flightTime || row.airport);
-        const flightBtnText = hasFlight ? `✈️ ${row.flightNo || 'تفصیلات'}` : '✈️ فلائیٹ درج کریں';
+        const safeRowId = escJsStr(row.id);
+        const safeRowAttrId = escAttr(row.id);
+        const flightBtnText = hasFlight ? `✈️ ${escHtml(row.flightNo || 'تفصیلات')}` : '✈️ فلائیٹ درج کریں';
 
         html += `
-        <tr id="sec-row-${row.id}">
+        <tr id="sec-row-${safeRowAttrId}">
             <td style="text-align:center;">
                 <span class="sec-badge-num">${rowNum}</span>
             </td>
             <td>
-                <input type="date" class="sec-input" value="${row.date || ''}" 
-                    onchange="updateSectorRowField('${row.id}', 'date', this.value); recalcSectorRow('${row.id}')" />
+                <input type="date" class="sec-input" value="${escAttr(row.date || '')}" 
+                    onchange="updateSectorRowField('${safeRowId}', 'date', this.value); recalcSectorRow('${safeRowId}')" />
             </td>
             <td>
-                <select class="sec-select" id="sec-sector-${row.id}" onchange="onSectorRowSectorChange('${row.id}', this.value)">
+                <select class="sec-select" id="sec-sector-${safeRowAttrId}" onchange="onSectorRowSectorChange('${safeRowId}', this.value)">
                     <option value="">-- سیکٹر منتخب کریں --</option>
-                    ${allSectors.map(s => `<option value="${s}" ${s === row.sector ? 'selected' : ''}>${s}</option>`).join('')}
-                    ${(row.sector && !allSectors.includes(row.sector)) ? `<option value="${row.sector}" selected>${row.sector}</option>` : ''}
+                    ${allSectors.map(s => `<option value="${escAttr(s)}" ${s === row.sector ? 'selected' : ''}>${escHtml(s)}</option>`).join('')}
+                    ${(row.sector && !allSectors.includes(row.sector)) ? `<option value="${escAttr(row.sector)}" selected>${escHtml(row.sector)}</option>` : ''}
                 </select>
             </td>
             <td>
-                <select class="sec-select" id="sec-transport-${row.id}" onchange="onSectorRowTransportChange('${row.id}', this.value)">
+                <select class="sec-select" id="sec-transport-${safeRowAttrId}" onchange="onSectorRowTransportChange('${safeRowId}', this.value)">
                     <option value="">-- گاڑی منتخب کریں --</option>
-                    ${allTransports.map(t => `<option value="${t}" ${t === row.transport ? 'selected' : ''}>${t}</option>`).join('')}
-                    ${(row.transport && !allTransports.includes(row.transport)) ? `<option value="${row.transport}" selected>${row.transport}</option>` : ''}
+                    ${allTransports.map(t => `<option value="${escAttr(t)}" ${t === row.transport ? 'selected' : ''}>${escHtml(t)}</option>`).join('')}
+                    ${(row.transport && !allTransports.includes(row.transport)) ? `<option value="${escAttr(row.transport)}" selected>${escHtml(row.transport)}</option>` : ''}
                 </select>
             </td>
             <td>
-                <select class="sec-select" id="sec-nature-${row.id}" onchange="updateSectorRowField('${row.id}', 'transportNature', this.value)">
+                <select class="sec-select" id="sec-nature-${safeRowAttrId}" onchange="updateSectorRowField('${safeRowId}', 'transportNature', this.value)">
                     <option value="">-- نوعیت منتخب کریں --</option>
-                    ${allNatures.map(n => `<option value="${n}" ${n === row.transportNature ? 'selected' : ''}>${n}</option>`).join('')}
-                    ${(row.transportNature && !allNatures.includes(row.transportNature)) ? `<option value="${row.transportNature}" selected>${row.transportNature}</option>` : ''}
+                    ${allNatures.map(n => `<option value="${escAttr(n)}" ${n === row.transportNature ? 'selected' : ''}>${escHtml(n)}</option>`).join('')}
+                    ${(row.transportNature && !allNatures.includes(row.transportNature)) ? `<option value="${escAttr(row.transportNature)}" selected>${escHtml(row.transportNature)}</option>` : ''}
                 </select>
             </td>
             <td>
-                <button type="button" class="btn-sec-flight-toggle ${hasFlight ? 'has-flight' : ''}" id="btn-flight-${row.id}" 
-                    onclick="toggleSectorFlightDetails('${row.id}')">
+                <button type="button" class="btn-sec-flight-toggle ${hasFlight ? 'has-flight' : ''}" id="btn-flight-${safeRowAttrId}" 
+                    onclick="toggleSectorFlightDetails('${safeRowId}')">
                     ${flightBtnText}
                 </button>
             </td>
             <td>
-                <input type="number" class="sec-input sec-num-input" id="sec-fare-${row.id}" min="0" placeholder="0" 
-                    value="${row.fare !== undefined ? row.fare : ''}" 
-                    oninput="onSectorRowFareChange('${row.id}', this.value)" />
-                <span class="sec-rate-note" id="sec-note-${row.id}" style="${row.rateNote ? 'display:block;' : 'display:none;'}">${row.rateNote || ''}</span>
+                <input type="number" class="sec-input sec-num-input" id="sec-fare-${safeRowAttrId}" min="0" placeholder="0" 
+                    value="${escAttr(row.fare !== undefined ? row.fare : '')}" 
+                    oninput="onSectorRowFareChange('${safeRowId}', this.value)" />
+                <span class="sec-rate-note" id="sec-note-${safeRowAttrId}" style="${row.rateNote ? 'display:block;' : 'display:none;'}">${escHtml(row.rateNote || '')}</span>
             </td>
             <td>
-                <input type="text" class="sec-input sec-num-input sec-readonly" id="sec-tot-${row.id}" 
-                    value="${row.total || 0}" readonly />
+                <input type="text" class="sec-input sec-num-input sec-readonly" id="sec-tot-${safeRowAttrId}" 
+                    value="${escAttr(row.total || 0)}" readonly />
             </td>
             <td style="text-align:center;">
-                <button type="button" class="btn-sec-del" onclick="removeEntrySectorRow('${row.id}')" title="رو حذف کریں">✕</button>
+                <button type="button" class="btn-sec-del" onclick="removeEntrySectorRow('${safeRowId}')" title="رو حذف کریں">✕</button>
             </td>
         </tr>
         `;
 
         if (row.showFlight) {
             html += `
-            <tr class="itinerary-flight-subrow" id="flight-subrow-${row.id}">
+            <tr class="itinerary-flight-subrow" id="flight-subrow-${safeRowAttrId}">
                 <td colspan="9">
                     <div class="sec-flight-inline-card">
                         <div class="sfg">
                             <label>فلائیٹ نمبر (Flight No)</label>
-                            <input type="text" placeholder="مثلاً: SV-732" value="${row.flightNo || ''}" 
-                                oninput="updateSectorRowField('${row.id}', 'flightNo', this.value)" />
+                            <input type="text" placeholder="مثلاً: SV-732" value="${escAttr(row.flightNo || '')}" 
+                                oninput="updateSectorRowField('${safeRowId}', 'flightNo', this.value)" />
                         </div>
                         <div class="sfg">
                             <label>فلائیٹ وقت (Time)</label>
-                            <input type="time" value="${row.flightTime || ''}" 
-                                oninput="updateSectorRowField('${row.id}', 'flightTime', this.value)" />
+                            <input type="time" value="${escAttr(row.flightTime || '')}" 
+                                oninput="updateSectorRowField('${safeRowId}', 'flightTime', this.value)" />
                         </div>
                         <div class="sfg" style="flex:2;">
                             <label>ائیرپورٹ / ٹرمینل (Airport / Terminal)</label>
-                            <input type="text" list="airport-list" placeholder="ائیرپورٹ منتخب کریں یا لکھیں..." value="${row.airport || ''}" 
-                                oninput="updateSectorRowField('${row.id}', 'airport', this.value)" />
+                            <input type="text" list="airport-list" placeholder="ائیرپورٹ منتخب کریں یا لکھیں..." value="${escAttr(row.airport || '')}" 
+                                oninput="updateSectorRowField('${safeRowId}', 'airport', this.value)" />
                         </div>
                     </div>
                 </td>

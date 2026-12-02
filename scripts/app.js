@@ -352,6 +352,9 @@ function _refreshUiAfterNodes(changedNodes = null) {
     }
 
     if (has('rolePermissions') || has('users')) {
+        if (has('users') && typeof _migratePlaintextUsers === 'function') {
+            _migratePlaintextUsers(true);
+        }
         if (typeof enforcePermissions === 'function') enforcePermissions();
     }
     if (typeof updateFbSyncIndicator === 'function') updateFbSyncIndicator();
@@ -379,6 +382,8 @@ async function _finishDataBoot(changedNodes = null) {
     _ensureLoggedInUserInUsersList();
     if (!_appBootDone && typeof initUsers === 'function') {
         await initUsers();
+    } else if (typeof _migratePlaintextUsers === 'function') {
+        await _migratePlaintextUsers(true);
     }
     isFirebaseReady = true;
     const fbLoader = typeof document !== 'undefined' ? document.getElementById('firebase-loader') : null;
@@ -469,9 +474,6 @@ function syncMetaListenerWithMode() {
 document.addEventListener('DOMContentLoaded', async () => {
     if (typeof loadComponentPages === 'function') {
         await loadComponentPages();
-    }
-    if (!users || !users.length) {
-        users = [{ username: 'admin', role: 'superadmin', disabled: false, createdAt: '2024-01-01', createdBy: 'system' }];
     }
 
     window.loadData = async (options = {}) => {
@@ -614,7 +616,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (user) {
             const email = (typeof user === 'string') ? user : (user.email || '');
             loggedInUser = email.split('@')[0] || 'admin';
-            try { localStorage.setItem('uts_logged_in_user', loggedInUser); } catch (e) { }
             hydrateAllFromLocalCache();
             if (typeof setCurrentUserRole === 'function') setCurrentUserRole(loggedInUser);
 
@@ -624,22 +625,28 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (typeof window.loadData === 'function') window.loadData();
         } else {
-            // Check local persistence
-            const savedUname = (() => {
-                try { return localStorage.getItem('uts_logged_in_user'); } catch (e) { return null; }
-            })();
-            if (savedUname) {
-                loggedInUser = savedUname;
-                hydrateAllFromLocalCache();
+            // Hydrate cached users/settings first so verified session token can be validated safely
+            hydrateAllFromLocalCache();
+            const verifiedUser = (typeof getVerifiedSessionUser === 'function') ? getVerifiedSessionUser() : null;
+            if (verifiedUser) {
+                loggedInUser = verifiedUser;
                 if (typeof setCurrentUserRole === 'function') setCurrentUserRole(loggedInUser);
 
-                // Fast loader dismiss: local data is already active in memory!
                 const fbLoader = typeof document !== 'undefined' ? document.getElementById('firebase-loader') : null;
                 if (fbLoader) fbLoader.style.display = 'none';
 
                 if (typeof window.loadData === 'function') window.loadData();
             } else {
+                // Ensure sensitive state arrays are not left in memory before authentication
+                records = [];
+                deletedRecords = [];
+                payments = [];
+                users = [];
+                dailyNotes = [];
+                umrahBookings = [];
+                umrahVouchers = [];
                 loggedInUser = null;
+                try { localStorage.removeItem('uts_logged_in_user'); } catch (e) { }
                 detachSmartMetaListener();
                 if (!isFirebaseReady) {
                     isFirebaseReady = true;

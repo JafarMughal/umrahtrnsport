@@ -3,6 +3,10 @@
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 function addFromSettings(type) {
+    if (typeof canDo === 'function' && !canDo('settings')) {
+        alert('آپ کو سیٹنگز تبدیل کرنے کی اجازت نہیں ہے');
+        return;
+    }
     try {
         const inpMap = { party: 'sp-in', sector: 'ss-in', transport: 'st-in', hajiParty: 'shp-in', shirka: 'ssh-in', nature: 'snt-in' };
         const alMap = { party: 'al-sp', sector: 'al-ss', transport: 'al-st', hajiParty: 'al-shp', shirka: 'al-ssh', nature: 'al-snt' };
@@ -72,6 +76,10 @@ function addFromSettings(type) {
 }
 
 async function deleteItem(type, idx) {
+    if (typeof canDo === 'function' && !canDo('settings')) {
+        alert('آپ کو سیٹنگز تبدیل کرنے کی اجازت نہیں ہے');
+        return;
+    }
     const L = (typeof T !== 'undefined' && T[lang]) ? T[lang] : ((typeof T !== 'undefined' && T.ur) ? T.ur : {});
     const arr = type === 'party' ? parties : type === 'sector' ? sectors : type === 'transport' ? transports : type === 'shirka' ? shirkas : type === 'nature' ? transportNatures : hajiParties;
     const name = arr[idx];
@@ -119,7 +127,7 @@ function renderPartyList() {
     el.innerHTML = parties.map((p, i) => `
         <tr id="row-party-${i}">
             <td class="col-idx">${i + 1}</td>
-            <td><span class="tag-code">${typeof getCode === 'function' ? getCode(p) : '-'}</span> <span class="tag-name" id="val-party-${i}">${p}</span></td>
+            <td><span class="tag-code">${escHtml(typeof getCode === 'function' ? getCode(p) : '-')}</span> <span class="tag-name" id="val-party-${i}">${escHtml(p)}</span></td>
             <td>
                 <div class="st-actions">
                     <button class="btn btn-o btn-sm" onclick="editItem('party', ${i})">${editLbl}</button>
@@ -143,7 +151,7 @@ function renderSectorList() {
     el.innerHTML = sectors.map((s, i) => `
         <tr id="row-sector-${i}">
             <td class="col-idx">${i + 1}</td>
-            <td><span class="tag-name" id="val-sector-${i}">${s}</span></td>
+            <td><span class="tag-name" id="val-sector-${i}">${escHtml(s)}</span></td>
             <td>
                 <div class="st-actions">
                     <button class="btn btn-o btn-sm" onclick="editItem('sector', ${i})">${editLbl}</button>
@@ -167,7 +175,7 @@ function renderTransportList() {
     el.innerHTML = transports.map((t, i) => `
         <tr id="row-transport-${i}">
             <td class="col-idx">${i + 1}</td>
-            <td><span class="tag-name" id="val-transport-${i}">${t}</span></td>
+            <td><span class="tag-name" id="val-transport-${i}">${escHtml(t)}</span></td>
             <td>
                 <div class="st-actions">
                     <button class="btn btn-o btn-sm" onclick="editItem('transport', ${i})">${editLbl}</button>
@@ -191,7 +199,7 @@ function renderShirkaList() {
     el.innerHTML = shirkas.map((s, i) => `
         <tr id="row-shirka-${i}">
             <td class="col-idx">${i + 1}</td>
-            <td><span class="tag-name" id="val-shirka-${i}">${s}</span></td>
+            <td><span class="tag-name" id="val-shirka-${i}">${escHtml(s)}</span></td>
             <td>
                 <div class="st-actions">
                     <button class="btn btn-o btn-sm" onclick="editItem('shirka', ${i})">${editLbl}</button>
@@ -215,7 +223,7 @@ function renderHajiPartyList() {
     el.innerHTML = hajiParties.map((hp, i) => `
         <tr id="row-hajiParty-${i}">
             <td class="col-idx">${i + 1}</td>
-            <td><span class="tag-name" id="val-hajiParty-${i}">${hp}</span></td>
+            <td><span class="tag-name" id="val-hajiParty-${i}">${escHtml(hp)}</span></td>
             <td>
                 <div class="st-actions">
                     <button class="btn btn-o btn-sm" onclick="editItem('hajiParty', ${i})">${editLbl}</button>
@@ -239,7 +247,7 @@ function renderNatureList() {
     el.innerHTML = transportNatures.map((n, i) => `
         <tr id="row-nature-${i}">
             <td class="col-idx">${i + 1}</td>
-            <td><span class="tag-name" id="val-nature-${i}">${n}</span></td>
+            <td><span class="tag-name" id="val-nature-${i}">${escHtml(n)}</span></td>
             <td>
                 <div class="st-actions">
                     <button class="btn btn-o btn-sm" onclick="editItem('nature', ${i})">${editLbl}</button>
@@ -280,7 +288,7 @@ function editItem(type, idx) {
     const rowEl = document.getElementById(`row-${type}-${idx}`);
     if (!rowEl) return;
     const tdContent = rowEl.cells[1];
-    tdContent.innerHTML = `<input type="text" class="inline-edit-input" id="edit-input-${type}-${idx}" value="${val}">`;
+    tdContent.innerHTML = `<input type="text" class="inline-edit-input" id="edit-input-${type}-${idx}" value="${escAttr(val)}">`;
     const tdAction = rowEl.cells[2];
     tdAction.innerHTML = `
         <div class="st-actions">
@@ -300,6 +308,10 @@ function cancelEditItem(type) {
 }
 
 function saveItemEdit(type, idx) {
+    if (typeof canDo === 'function' && !canDo('settings')) {
+        alert('آپ کو سیٹنگز تبدیل کرنے کی اجازت نہیں ہے');
+        return;
+    }
     const L = (typeof T !== 'undefined' && T[lang]) ? T[lang] : ((typeof T !== 'undefined' && T.ur) ? T.ur : {});
     const arr = type === 'party' ? parties : type === 'sector' ? sectors : type === 'transport' ? transports : type === 'shirka' ? shirkas : type === 'nature' ? transportNatures : hajiParties;
     const oldName = arr[idx];
@@ -545,12 +557,12 @@ function populateRateFormDropdowns() {
     if (secSel && Array.isArray(sectors)) {
         const curSec = secSel.value;
         secSel.innerHTML = '<option value="">-- سیکٹر منتخب کریں --</option>' +
-            sectors.map(s => `<option value="${s}" ${s === curSec ? 'selected' : ''}>${s}</option>`).join('');
+            sectors.map(s => `<option value="${escAttr(s)}" ${s === curSec ? 'selected' : ''}>${escHtml(s)}</option>`).join('');
     }
     if (trSel && Array.isArray(transports)) {
         const curTr = trSel.value;
         trSel.innerHTML = '<option value="">-- گاڑی منتخب کریں --</option>' +
-            transports.map(t => `<option value="${t}" ${t === curTr ? 'selected' : ''}>${t}</option>`).join('');
+            transports.map(t => `<option value="${escAttr(t)}" ${t === curTr ? 'selected' : ''}>${escHtml(t)}</option>`).join('');
     }
 }
 
@@ -602,20 +614,21 @@ function renderRateList() {
 
         const typeText = r.type === 'pilgrim' ? (L.rateTypePilgrim || 'فی حاجی') : (L.rateTypeVehicle || 'پوری گاڑی');
 
+        const safeRateId = escJsStr(r.id || i);
         return `
-            <tr id="row-rate-${r.id || i}">
+            <tr id="row-rate-${escAttr(r.id || i)}">
                 <td class="col-idx" style="text-align:center;">${i + 1}</td>
-                <td style="font-weight:600;">${r.sector || '-'}</td>
-                <td><span class="badge" style="background:var(--border, #e2e8f0); color:var(--text, #1e293b); padding:2px 8px; border-radius:6px; font-size:12px;">${r.transport || '-'}</span></td>
-                <td style="font-weight:700; color:#0d9488; font-size:14.5px;">${r.fare || 0} <small style="font-size:11px; font-weight:normal; color:var(--text-muted, #64748b);">SAR</small></td>
-                <td style="font-size:12.5px;">${typeText}</td>
-                <td style="font-size:12px; direction:ltr; text-align:right;">${validityText}</td>
-                <td style="font-size:12px; color:var(--text-muted, #64748b);">${r.note || '—'}</td>
+                <td style="font-weight:600;">${escHtml(r.sector || '-')}</td>
+                <td><span class="badge" style="background:var(--border, #e2e8f0); color:var(--text, #1e293b); padding:2px 8px; border-radius:6px; font-size:12px;">${escHtml(r.transport || '-')}</span></td>
+                <td style="font-weight:700; color:#0d9488; font-size:14.5px;">${escHtml(r.fare || 0)} <small style="font-size:11px; font-weight:normal; color:var(--text-muted, #64748b);">SAR</small></td>
+                <td style="font-size:12.5px;">${escHtml(typeText)}</td>
+                <td style="font-size:12px; direction:ltr; text-align:right;">${escHtml(validityText)}</td>
+                <td style="font-size:12px; color:var(--text-muted, #64748b);">${escHtml(r.note || '—')}</td>
                 <td style="text-align:center;">${statusHtml}</td>
                 <td>
                     <div class="st-actions" style="justify-content:center;">
-                        <button class="btn btn-o btn-sm" onclick="editRate('${r.id || i}')">${L.edit || 'ترمیم'}</button>
-                        <button class="btn btn-o btn-sm btn-del" onclick="deleteRate('${r.id || i}')">${L.del || 'حذف'}</button>
+                        <button class="btn btn-o btn-sm" onclick="editRate('${safeRateId}')">${L.edit || 'ترمیم'}</button>
+                        <button class="btn btn-o btn-sm btn-del" onclick="deleteRate('${safeRateId}')">${L.del || 'حذف'}</button>
                     </div>
                 </td>
             </tr>
@@ -624,6 +637,10 @@ function renderRateList() {
 }
 
 function addOrUpdateRate() {
+    if (typeof canDo === 'function' && !canDo('settings')) {
+        alert('آپ کو سیٹنگز تبدیل کرنے کی اجازت نہیں ہے');
+        return;
+    }
     const L = (typeof T !== 'undefined' && T[lang]) ? T[lang] : ((typeof T !== 'undefined' && T.ur) ? T.ur : {});
     const idEl = document.getElementById('sr-id');
     const sectorEl = document.getElementById('sr-sector');
@@ -746,6 +763,10 @@ function cancelRateEdit() {
 }
 
 async function deleteRate(rateId) {
+    if (typeof canDo === 'function' && !canDo('settings')) {
+        alert('آپ کو سیٹنگز تبدیل کرنے کی اجازت نہیں ہے');
+        return;
+    }
     const L = (typeof T !== 'undefined' && T[lang]) ? T[lang] : ((typeof T !== 'undefined' && T.ur) ? T.ur : {});
     if (!Array.isArray(vehicleRates)) return;
     const r = vehicleRates.find(x => String(x.id) === String(rateId));

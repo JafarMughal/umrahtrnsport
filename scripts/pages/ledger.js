@@ -321,25 +321,25 @@ function renderLedger() {
                         </span>
                     </td>
                     ${perms.showVoucher ? `<td style="padding:7px 8px;color:#9ca3af;font-family:monospace;">—</td>` : ''}
-                    <td style="padding:7px 8px;font-weight:bold;">${tx.desc}</td>
+                    <td style="padding:7px 8px;font-weight:bold;">${escHtml(tx.desc)}</td>
                     <td style="padding:7px 8px;color:#9ca3af;">—</td>
                     ${perms.showAmounts ? `
-                    <td style="padding:7px 8px;text-align:right;color:#dc2626;">${tx.type === 'Debit' ? (typeof sar === 'function' ? sar(tx.amount) : tx.amount) : ''}</td>
-                    <td style="padding:7px 8px;text-align:right;color:#16a34a;">${tx.type === 'Credit' ? (typeof sar === 'function' ? sar(tx.amount) : tx.amount) : ''}</td>
-                    <td style="padding:7px 8px;text-align:right;font-weight:bold;color:${runColor};">${sign}${typeof sar === 'function' ? sar(Math.abs(running)) : Math.abs(running)}</td>` : ''}
+                    <td style="padding:7px 8px;text-align:right;color:#dc2626;">${tx.type === 'Debit' ? escHtml(typeof sar === 'function' ? sar(tx.amount) : tx.amount) : ''}</td>
+                    <td style="padding:7px 8px;text-align:right;color:#16a34a;">${tx.type === 'Credit' ? escHtml(typeof sar === 'function' ? sar(tx.amount) : tx.amount) : ''}</td>
+                    <td style="padding:7px 8px;text-align:right;font-weight:bold;color:${runColor};">${sign}${escHtml(typeof sar === 'function' ? sar(Math.abs(running)) : Math.abs(running))}</td>` : ''}
                 </tr>`;
             }
 
             return `
             <tr style="border-bottom: 1px solid var(--border-soft, #e5e7eb);">
-                <td style="padding:6px 8px;white-space:nowrap;">${typeof fd === 'function' ? fd(tx.date) : (tx.date || '—')}</td>
+                <td style="padding:6px 8px;white-space:nowrap;">${escHtml(typeof fd === 'function' ? fd(tx.date) : (tx.date || '—'))}</td>
                 <td style="padding:6px 8px;">
                     <span style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold;${tx.type === 'Debit' ? 'background:#fee2e2;color:#b91c1c;' : 'background:#dcfce7;color:#15803d;'}">
                         ${tx.type === 'Debit' ? (L.debitTx || 'Debit') : (L.creditTx || 'Credit')}
                     </span>
                 </td>
-                ${perms.showVoucher ? `<td style="padding:6px 8px;font-family:monospace;font-weight:600;">${tx.voucher}</td>` : ''}
-                <td style="padding:6px 8px;">${tx.desc}</td>
+                ${perms.showVoucher ? `<td style="padding:6px 8px;font-family:monospace;font-weight:600;">${escHtml(tx.voucher)}</td>` : ''}
+                <td style="padding:6px 8px;">${escHtml(tx.desc)}</td>
                 <td style="padding:6px 8px;color:#6b7280;">—</td>
                 ${perms.showAmounts ? `
                 <td style="padding:6px 8px;text-align:right;color:#dc2626;">${tx.type === 'Debit' ? (typeof sar === 'function' ? sar(tx.amount) : tx.amount) : ''}</td>
@@ -372,9 +372,9 @@ function renderLedger() {
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">${L.partyCol || 'پارٹی / ٹرانسپورٹر'}:</td>
-                        <td colspan="${perms.showAmounts ? 1 : 3}" style="font-weight:bold;font-size:14px;">${party}</td>
+                        <td colspan="${perms.showAmounts ? 1 : 3}" style="font-weight:bold;font-size:14px;">${escHtml(party)}</td>
                         ${(perms.showAmounts && from) ? `
-                        <td style="font-weight: bold; text-align: right;">اختتامی بیلنس (${to || 'آج'}):</td>
+                        <td style="font-weight: bold; text-align: right;">اختتامی بیلنس (${escHtml(to || 'آج')}):</td>
                         <td style="text-align: right; font-weight: bold; font-size:13px; color:${closingBalColor};">${closingSign}${typeof sar === 'function' ? sar(Math.abs(closingBal)) : Math.abs(closingBal)}</td>` : ''}
                     </tr>
                     <tr>

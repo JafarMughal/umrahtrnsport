@@ -11,8 +11,8 @@ function sdBuild(prefix) {
     const filtered = parties.filter(p => !q || p.toLowerCase().includes(q) || getCode(p).toLowerCase().includes(q));
     if (!filtered.length) { dd.innerHTML = `<div class="sd-no-result">${L.noMatch}</div>`; return; }
     const cur = document.getElementById(prefix).value;
-    dd.innerHTML = filtered.map(p => `<div class="sd-item${p === cur ? ' active' : ''}" onmousedown="sdSelect('${prefix}','${p.replace(/'/g, "\\'")}')">
-    <span class="sd-code">${getCode(p)}</span><span class="sd-name">${p}</span>
+    dd.innerHTML = filtered.map(p => `<div class="sd-item${p === cur ? ' active' : ''}" onmousedown="sdSelect('${escJsStr(prefix)}','${escJsStr(p)}')">
+    <span class="sd-code">${escHtml(getCode(p))}</span><span class="sd-name">${escHtml(p)}</span>
   </div>`).join('');
 }
 
@@ -46,7 +46,7 @@ function sdShowCode(prefix, partyName) {
         badge.className = 'sd-badge'; // replaced inline style
         document.getElementById('sd-' + prefix).parentElement.appendChild(badge);
     }
-    badge.innerHTML = partyName ? `<span class="party-code">${code}</span> ${partyName}` : '';
+    badge.innerHTML = partyName ? `<span class="party-code">${escHtml(code)}</span> ${escHtml(partyName)}` : '';
 }
 function sdSetValue(prefix, partyName) {
     document.getElementById(prefix).value = partyName || '';
@@ -207,7 +207,7 @@ function fillShirkaDatalist() {
         .filter(s => !_LEGACY_SHIRKA_NAMES.has(s));
     uniqueShirkas.sort((a, b) => a.localeCompare(b, 'ar'));
 
-    const html = uniqueShirkas.map(s => `<option value="${s}">`).join('');
+    const html = uniqueShirkas.map(s => `<option value="${escAttr(s)}">`).join('');
     
     const list = document.getElementById('shirka-list');
     if (list) list.innerHTML = html;
@@ -229,7 +229,7 @@ function fillAirportDatalist() {
     }
     const uniqueAirports = [...new Set(allAirports.map(a => (a || '').trim()).filter(Boolean))];
 
-    const html = uniqueAirports.map(a => `<option value="${a}">`).join('');
+    const html = uniqueAirports.map(a => `<option value="${escAttr(a)}">`).join('');
     
     const list = document.getElementById('airport-list');
     if (list) list.innerHTML = html;
@@ -272,7 +272,7 @@ function fillHajiPartyDatalist() {
     if (selEl && selEl.tagName === 'SELECT') {
         const curVal = selEl.value;
         selEl.innerHTML = '<option value="">-- منتخب کریں --</option>' +
-            uniqueHp.map(hp => `<option value="${hp}" ${hp === curVal ? 'selected' : ''}>${hp}</option>`).join('') +
+            uniqueHp.map(hp => `<option value="${escAttr(hp)}" ${hp === curVal ? 'selected' : ''}>${escHtml(hp)}</option>`).join('') +
             '<option value="__custom__">➕ نیا درج کریں... (Add New)</option>';
         if (curVal && curVal !== '__custom__') selEl.value = curVal;
     }
@@ -304,7 +304,7 @@ function fillHajiPartyDropdown(query = '') {
     } else {
         listEl.innerHTML = filtered.map(hp => {
             const isActive = currentSelected === hp ? 'active' : '';
-            return `<div class="cms-label ${isActive}" onclick="selectHajiParty('${hp.replace(/'/g, "\\'")}', event)">${hp}</div>`;
+            return `<div class="cms-label ${isActive}" onclick="selectHajiParty('${escJsStr(hp)}', event)">${escHtml(hp)}</div>`;
         }).join('');
     }
     

@@ -22,7 +22,6 @@ let fbLogo = null;
 let fbAppName = {};
 let fbAppSub = {};
 let _delResolve = null;
-let deletePassword = localStorage.getItem('uts_delete_pwd') || 'admin123';
 let lang = localStorage.getItem('uts_lang') || 'ur';
 let _sdTimer = {};
 let _mt = 'sector', _mc = 'entry';

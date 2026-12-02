@@ -23,14 +23,15 @@ function printCurrentPage() {
         const dateStr = new Date().toLocaleDateString('en-PK') + ' &nbsp; ' +
                         new Date().toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
 
-        const appTitle = document.getElementById('app-title')
+        const appTitle = escHtml(document.getElementById('app-title')
             ? document.getElementById('app-title').textContent
-            : 'Umrah Transport Management System';
+            : 'Umrah Transport Management System');
 
-        const tableHTML = reportOut.innerHTML;
+        const tableHTML = reportOut.innerHTML.replace(/<script\b[\s\S]*?<\/script>/gi, '');
 
         // Note: Inline styles in the new window are necessary for printing and cannot be replaced with CSS variables.
-        const win = window.open('', '_blank', 'width=1100,height=800');
+        const win = window.open('', '_blank', 'width=1100,height=800,noopener,noreferrer');
+        if (!win) return;
         win.document.write(`<!DOCTYPE html>
 <html dir="ltr" lang="en">
 <head>

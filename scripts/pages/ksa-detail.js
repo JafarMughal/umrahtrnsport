@@ -435,7 +435,7 @@ function ksaDetailFillPartyFilter(curDate, cfg) {
     const curVal = sel.value;
 
     sel.innerHTML = '<option value="">— تمام ٹرانسپورٹرز —</option>' +
-        parties.map(p => `<option value="${p}"${p === curVal ? ' selected' : ''}>${p}</option>`).join('');
+        parties.map(p => `<option value="${escAttr(p)}"${p === curVal ? ' selected' : ''}>${escHtml(p)}</option>`).join('');
 }
 
 // ─── Render Table ───────────────────────────────────────────────
@@ -541,18 +541,18 @@ function renderKsaDetailTable() {
         const total    = safeSar(r.total);
         const time     = safeFormatTime(r.flightTime);
         const countVal = parseInt(r.count) || 0;
-        const safeId   = String(r.id || '').replace(/'/g, "\\'");
+        const safeId   = escJsStr(r.id || '');
 
-        const hajiDisplayName = r.name || r.newParty || 'معتمر / حاجی';
-        const groupBadge = r.group ? `<span style="font-size:11px;background:var(--surface-alt);border:1px solid var(--border);padding:1px 6px;border-radius:4px;color:var(--text);">گروپ: <strong>${r.group}</strong></span>` : '';
-        const mobileBadge = r.mobile ? `<span dir="ltr" style="font-size:11px;color:var(--primary);font-family:monospace;font-weight:600;">📞 ${r.mobile}</span>` : '';
+        const hajiDisplayName = escHtml(r.name || r.newParty || 'معتمر / حاجی');
+        const groupBadge = r.group ? `<span style="font-size:11px;background:var(--surface-alt);border:1px solid var(--border);padding:1px 6px;border-radius:4px;color:var(--text);">گروپ: <strong>${escHtml(r.group)}</strong></span>` : '';
+        const mobileBadge = r.mobile ? `<span dir="ltr" style="font-size:11px;color:var(--primary);font-family:monospace;font-weight:600;">📞 ${escHtml(r.mobile)}</span>` : '';
 
         return `
             <tr class="${cfg.rowClass}" onclick="openKsdVoucherModal('${safeId}')" title="کلک کریں: اس واؤچر کے حجاج کی مکمل تفصیل دیکھیں" style="cursor:pointer;">
                 <td style="color:var(--muted);font-weight:600;text-align:center;">${idx + 1}</td>
                 <td>
                     <span class="voucher-tag" style="background:rgba(20,43,74,0.08);color:var(--primary);font-weight:700;font-family:monospace;padding:3px 8px;border-radius:6px;border:1px solid rgba(20,43,74,0.15);font-size:12.5px;display:inline-block;">
-                        ${r.voucher || '—'}
+                        ${escHtml(r.voucher || '—')}
                     </span>
                 </td>
                 <td>
@@ -562,24 +562,24 @@ function renderKsaDetailTable() {
                         ${mobileBadge}
                     </div>
                 </td>
-                <td style="white-space:nowrap;">${dt}</td>
-                <td><strong>${r.party || '—'}</strong></td>
+                <td style="white-space:nowrap;">${escHtml(dt)}</td>
+                <td><strong>${escHtml(r.party || '—')}</strong></td>
                 <td>
-                    <div style="font-weight:600;">${r.newParty || '—'}</div>
-                    ${r.shirka ? `<div style="font-size:11px;color:var(--text-soft);margin-top:1px;">شرکہ: ${r.shirka}</div>` : ''}
+                    <div style="font-weight:600;">${escHtml(r.newParty || '—')}</div>
+                    ${r.shirka ? `<div style="font-size:11px;color:var(--text-soft);margin-top:1px;">شرکہ: ${escHtml(r.shirka)}</div>` : ''}
                 </td>
-                <td><span class="sector-tag">${r.sector || '—'}</span></td>
-                <td style="font-size:12px;">${r.transport || '—'}</td>
+                <td><span class="sector-tag">${escHtml(r.sector || '—')}</span></td>
+                <td style="font-size:12px;">${escHtml(r.transport || '—')}</td>
                 <td style="text-align:center;">
                     <span style="font-weight:800;font-size:15px;color:var(--primary);background:rgba(20,43,74,0.08);padding:3px 10px;border-radius:6px;display:inline-block;min-width:36px;">
                         ${countVal}
                     </span>
                 </td>
                 <td style="font-size:12px;">
-                    ${r.flightNo ? `<strong style="font-family:monospace;color:var(--primary);">✈ ${r.flightNo}</strong>` : ''}
-                    <div style="font-size:11px;color:var(--text-soft);">${time} ${r.airport ? `| ${r.airport}` : ''}</div>
+                    ${r.flightNo ? `<strong style="font-family:monospace;color:var(--primary);">✈ ${escHtml(r.flightNo)}</strong>` : ''}
+                    <div style="font-size:11px;color:var(--text-soft);">${escHtml(time)} ${r.airport ? `| ${escHtml(r.airport)}` : ''}</div>
                 </td>
-                <td style="font-weight:700;white-space:nowrap;">SAR ${total}</td>
+                <td style="font-weight:700;white-space:nowrap;">SAR ${escHtml(total)}</td>
                 <td>${statusBadge}</td>
                 <td class="no-print" style="text-align:center;white-space:nowrap;">
                     <button type="button" class="btn btn-sm btn-o" onclick="event.stopPropagation();openKsdVoucherModal('${safeId}')" title="حجاج کی مکمل تفصیل دیکھیں" style="padding:3px 8px;font-size:12px;margin-inline-end:4px;">
@@ -653,11 +653,11 @@ function openKsdVoucherModal(id) {
                             ${nusukMatches.map((m, mi) => `
                                 <tr style="border-bottom:1px solid var(--border);">
                                     <td style="padding:6px 8px;text-align:center;color:var(--text-soft);">${mi + 1}</td>
-                                    <td style="padding:6px 8px;font-weight:600;">${m.name}</td>
-                                    <td style="padding:6px 8px;text-align:center;font-family:monospace;font-weight:600;color:var(--primary);">${m.passport}</td>
-                                    <td style="padding:6px 8px;text-align:center;">${m.age || '—'} (${m.mutamerType || 'Adult'})</td>
-                                    <td style="padding:6px 8px;text-align:center;font-family:monospace;">${m.visaNo || '—'}</td>
-                                    <td style="padding:6px 8px;text-align:center;"><span style="background:rgba(34,197,94,0.12);color:#16a34a;padding:2px 6px;border-radius:10px;font-size:11px;">${m.visaStatus || 'Issued'}</span></td>
+                                    <td style="padding:6px 8px;font-weight:600;">${escHtml(m.name)}</td>
+                                    <td style="padding:6px 8px;text-align:center;font-family:monospace;font-weight:600;color:var(--primary);">${escHtml(m.passport)}</td>
+                                    <td style="padding:6px 8px;text-align:center;">${escHtml(m.age || '—')} (${escHtml(m.mutamerType || 'Adult')})</td>
+                                    <td style="padding:6px 8px;text-align:center;font-family:monospace;">${escHtml(m.visaNo || '—')}</td>
+                                    <td style="padding:6px 8px;text-align:center;"><span style="background:rgba(34,197,94,0.12);color:#16a34a;padding:2px 6px;border-radius:10px;font-size:11px;">${escHtml(m.visaStatus || 'Issued')}</span></td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -669,14 +669,14 @@ function openKsdVoucherModal(id) {
 
     bodyEl.innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;background:var(--bg-page);padding:14px;border-radius:var(--radius-lg);border:1px solid var(--border);margin-bottom:14px;">
-            <div><span style="font-size:11px;color:var(--muted);">واؤچر نمبر:</span> <strong style="font-family:monospace;font-size:14.5px;color:var(--primary);">${r.voucher || '—'}</strong></div>
-            <div><span style="font-size:11px;color:var(--muted);">تاریخ:</span> <strong>${safeFd(r.date)}</strong></div>
-            <div><span style="font-size:11px;color:var(--muted);">حجاج کی تعداد:</span> <strong style="color:var(--accent);font-size:15px;">${r.count || 0} افراد</strong></div>
-            <div><span style="font-size:11px;color:var(--muted);">ٹرانسپورٹر:</span> <strong>${r.party || '—'}</strong></div>
-            <div><span style="font-size:11px;color:var(--muted);">حاجی پارٹی:</span> <strong>${r.newParty || '—'}</strong></div>
-            <div><span style="font-size:11px;color:var(--muted);">سیکٹر:</span> <span class="sector-tag">${r.sector || '—'}</span></div>
-            <div><span style="font-size:11px;color:var(--muted);">گاڑی:</span> <strong>${r.transport || '—'}</strong></div>
-            <div><span style="font-size:11px;color:var(--muted);">کل بلنگ رقم:</span> <strong style="color:var(--gold-dark);">SAR ${safeSar(r.total)}</strong></div>
+            <div><span style="font-size:11px;color:var(--muted);">واؤچر نمبر:</span> <strong style="font-family:monospace;font-size:14.5px;color:var(--primary);">${escHtml(r.voucher || '—')}</strong></div>
+            <div><span style="font-size:11px;color:var(--muted);">تاریخ:</span> <strong>${escHtml(safeFd(r.date))}</strong></div>
+            <div><span style="font-size:11px;color:var(--muted);">حجاج کی تعداد:</span> <strong style="color:var(--accent);font-size:15px;">${escHtml(r.count || 0)} افراد</strong></div>
+            <div><span style="font-size:11px;color:var(--muted);">ٹرانسپورٹر:</span> <strong>${escHtml(r.party || '—')}</strong></div>
+            <div><span style="font-size:11px;color:var(--muted);">حاجی پارٹی:</span> <strong>${escHtml(r.newParty || '—')}</strong></div>
+            <div><span style="font-size:11px;color:var(--muted);">سیکٹر:</span> <span class="sector-tag">${escHtml(r.sector || '—')}</span></div>
+            <div><span style="font-size:11px;color:var(--muted);">گاڑی:</span> <strong>${escHtml(r.transport || '—')}</strong></div>
+            <div><span style="font-size:11px;color:var(--muted);">کل بلنگ رقم:</span> <strong style="color:var(--gold-dark);">SAR ${escHtml(safeSar(r.total))}</strong></div>
         </div>
 
         <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;margin-bottom:14px;">
@@ -685,10 +685,10 @@ function openKsdVoucherModal(id) {
                 <span>معتمر / حاجی و رابطہ معلومات</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;font-size:12.5px;">
-                <div><span style="color:var(--muted);">حاجی / لیڈر کا نام:</span> <strong style="color:var(--text);font-size:13.5px;">${r.name || r.newParty || 'درج نہیں'}</strong></div>
-                <div><span style="color:var(--muted);">گروپ نمبر:</span> <strong style="font-family:monospace;color:var(--primary);">${r.group || 'درج نہیں'}</strong></div>
-                <div><span style="color:var(--muted);">رابطہ موبائل:</span> <strong dir="ltr" style="font-family:monospace;color:var(--primary);">${r.mobile || 'درج نہیں'}</strong></div>
-                <div><span style="color:var(--muted);">شرکہ:</span> <strong>${r.shirka || 'درج نہیں'}</strong></div>
+                <div><span style="color:var(--muted);">حاجی / لیڈر کا نام:</span> <strong style="color:var(--text);font-size:13.5px;">${escHtml(r.name || r.newParty || 'درج نہیں')}</strong></div>
+                <div><span style="color:var(--muted);">گروپ نمبر:</span> <strong style="font-family:monospace;color:var(--primary);">${escHtml(r.group || 'درج نہیں')}</strong></div>
+                <div><span style="color:var(--muted);">رابطہ موبائل:</span> <strong dir="ltr" style="font-family:monospace;color:var(--primary);">${escHtml(r.mobile || 'درج نہیں')}</strong></div>
+                <div><span style="color:var(--muted);">شرکہ:</span> <strong>${escHtml(r.shirka || 'درج نہیں')}</strong></div>
             </div>
         </div>
 
@@ -698,12 +698,12 @@ function openKsdVoucherModal(id) {
                 <span>فلائیٹ و ائیرپورٹ تفصیلات</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;font-size:12.5px;">
-                <div><span style="color:var(--muted);">فلائیٹ نمبر:</span> <strong style="font-family:monospace;color:var(--primary);">${r.flightNo || '—'}</strong></div>
-                <div><span style="color:var(--muted);">فلائیٹ وقت:</span> <strong>${safeFormatTime(r.flightTime)}</strong></div>
-                <div><span style="color:var(--muted);">ائیرپورٹ / ٹرمینل:</span> <strong>${r.airport || '—'}</strong></div>
-                <div><span style="color:var(--muted);">ٹرانسپورٹ نوعیت:</span> <strong>${r.transportNature || '—'}</strong></div>
+                <div><span style="color:var(--muted);">فلائیٹ نمبر:</span> <strong style="font-family:monospace;color:var(--primary);">${escHtml(r.flightNo || '—')}</strong></div>
+                <div><span style="color:var(--muted);">فلائیٹ وقت:</span> <strong>${escHtml(safeFormatTime(r.flightTime))}</strong></div>
+                <div><span style="color:var(--muted);">ائیرپورٹ / ٹرمینل:</span> <strong>${escHtml(r.airport || '—')}</strong></div>
+                <div><span style="color:var(--muted);">ٹرانسپورٹ نوعیت:</span> <strong>${escHtml(r.transportNature || '—')}</strong></div>
             </div>
-            ${r.notes ? `<div style="margin-top:10px;font-size:12px;background:var(--bg-page);padding:8px 12px;border-radius:6px;border:1px dashed var(--border);"><strong>نوٹس:</strong> ${r.notes}</div>` : ''}
+            ${r.notes ? `<div style="margin-top:10px;font-size:12px;background:var(--bg-page);padding:8px 12px;border-radius:6px;border:1px dashed var(--border);"><strong>نوٹس:</strong> ${escHtml(r.notes)}</div>` : ''}
         </div>
 
         ${nusukHtml}
@@ -711,7 +711,7 @@ function openKsdVoucherModal(id) {
 
     if (actionsEl) {
         actionsEl.innerHTML = `
-            <button type="button" class="btn btn-p btn-sm" onclick="closeKsdVoucherModal();if(typeof editRecord==='function')editRecord('${r.id}')">
+            <button type="button" class="btn btn-p btn-sm" onclick="closeKsdVoucherModal();if(typeof editRecord==='function')editRecord('${escJsStr(r.id)}')">
                 ✏️ واؤچر ایڈٹ کریں
             </button>
         `;

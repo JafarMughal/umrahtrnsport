@@ -13,7 +13,7 @@ function fillTransportNatureDropdown() {
     if (sel) {
         const cur = sel.value;
         sel.innerHTML = '<option value="">-- منتخب کریں --</option>' +
-            allNatures.map(n => `<option value="${n}"${n === cur ? ' selected' : ''}>${n}</option>`).join('');
+            allNatures.map(n => `<option value="${escAttr(n)}"${n === cur ? ' selected' : ''}>${escHtml(n)}</option>`).join('');
     }
 
     const dnrCb = document.getElementById('dnr-nature-checkboxes');
@@ -22,8 +22,8 @@ function fillTransportNatureDropdown() {
         dnrCb.innerHTML = allNatures.map(n => {
             const isChecked = checkedBoxes.includes(n);
             return `<label class="cms-checkbox-label">
-                <input type="checkbox" value="${n}" class="dnr-cb-item" onchange="onDnrNatureCheckboxChange()" ${isChecked ? 'checked' : ''} />
-                <span>${n}</span>
+                <input type="checkbox" value="${escAttr(n)}" class="dnr-cb-item" onchange="onDnrNatureCheckboxChange()" ${isChecked ? 'checked' : ''} />
+                <span>${escHtml(n)}</span>
             </label>`;
         }).join('');
         updateDnrNatureSelectionText();
@@ -37,8 +37,8 @@ function fillTransportNatureDropdown() {
         dnrTransCb.innerHTML = allTransporters.map(t => {
             const isChecked = checkedTrans.includes(t);
             return `<label class="cms-checkbox-label">
-                <input type="checkbox" value="${t}" class="dnr-transporter-cb-item" onchange="onDnrTransporterCheckboxChange()" ${isChecked ? 'checked' : ''} />
-                <span>${t}</span>
+                <input type="checkbox" value="${escAttr(t)}" class="dnr-transporter-cb-item" onchange="onDnrTransporterCheckboxChange()" ${isChecked ? 'checked' : ''} />
+                <span>${escHtml(t)}</span>
             </label>`;
         }).join('');
         updateDnrTransporterSelectionText();
@@ -265,23 +265,24 @@ function renderDailyNoteReport() {
             const formattedDate = (typeof fd === 'function') ? fd(r.date) : (r.date || '—');
             const formattedTime = (r.flightTime && typeof formatTime12 === 'function') ? formatTime12(r.flightTime) : (r.flightTime || '—');
 
+            const safeId = escJsStr(r.id);
             return `<tr class="dn-data-row" data-hujjaj="${hujjajCount}">
-                <td class="col-voucher"><code>${r.voucher || '—'}</code></td>
-                <td><strong>${r.party || '—'}</strong></td>
-                <td class="col-party-name no-print"><strong>${r.newParty || '—'}</strong></td>
-                <td>${r.name || '—'}</td>
-                <td class="col-date">${formattedDate}</td>
-                <td class="col-time">${formattedTime}</td>
-                <td class="col-flight"><code>${r.flightNo || '—'}</code></td>
+                <td class="col-voucher"><code>${escHtml(r.voucher || '—')}</code></td>
+                <td><strong>${escHtml(r.party || '—')}</strong></td>
+                <td class="col-party-name no-print"><strong>${escHtml(r.newParty || '—')}</strong></td>
+                <td>${escHtml(r.name || '—')}</td>
+                <td class="col-date">${escHtml(formattedDate)}</td>
+                <td class="col-time">${escHtml(formattedTime)}</td>
+                <td class="col-flight"><code>${escHtml(r.flightNo || '—')}</code></td>
                 <td class="col-hujjaj">${hujjajCount}</td>
-                <td>${r.transport || '—'}</td>
-                <td>${r.shirka || '—'}</td>
-                <td class="col-group">${r.group || '—'}</td>
-                <td class="col-mobile" dir="ltr">${r.mobile || '—'}</td>
-                <td class="col-notes">${r.notes || '—'}</td>
+                <td>${escHtml(r.transport || '—')}</td>
+                <td>${escHtml(r.shirka || '—')}</td>
+                <td class="col-group">${escHtml(r.group || '—')}</td>
+                <td class="col-mobile" dir="ltr">${escHtml(r.mobile || '—')}</td>
+                <td class="col-notes">${escHtml(r.notes || '—')}</td>
                 <td class="action-btns no-print">
-                    ${(typeof canDo === 'function' && canDo('edit')) ? `<button class="btn btn-sm btn-o no-print" onclick="editRecord('${r.id}')">${L.edit || 'Edit'}</button>` : ''}
-                    ${(typeof canDo === 'function' && canDo('delete')) ? `<button class="btn btn-sm btn-d no-print" onclick="deleteRecord('${r.id}')">${L.del || 'Del'}</button>` : ''}
+                    ${(typeof canDo === 'function' && canDo('edit')) ? `<button class="btn btn-sm btn-o no-print" onclick="editRecord('${safeId}')">${L.edit || 'Edit'}</button>` : ''}
+                    ${(typeof canDo === 'function' && canDo('delete')) ? `<button class="btn btn-sm btn-d no-print" onclick="deleteRecord('${safeId}')">${L.del || 'Del'}</button>` : ''}
                     ${(typeof canDo === 'function' && !canDo('edit') && !canDo('delete')) ? '—' : ''}
                 </td>
             </tr>`;
@@ -301,9 +302,9 @@ function renderDailyNoteReport() {
                 <div class="dn-title-wrap">
                     <span class="dn-nature-badge ${badgeInfo.cls}">
                         ${badgeInfo.icon}
-                        <span>${nature}</span>
+                        <span>${escHtml(nature)}</span>
                     </span>
-                    <h3 class="dn-nature-title">${nature}</h3>
+                    <h3 class="dn-nature-title">${escHtml(nature)}</h3>
                 </div>
                 <div class="dn-group-stats">
                     <span class="dn-stat-pill">

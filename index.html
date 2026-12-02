@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://qfnbvslbqlwvqnjfqoxf.supabase.co wss://qfnbvslbqlwvqnjfqoxf.supabase.co ws://localhost:* ws://127.0.0.1:* http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Umrah Transport System</title>
     <link rel="icon" type="image/x-icon" href="icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,10 +22,10 @@
     <link rel="stylesheet" href="css/settings.css" />
     <link rel="stylesheet" href="css/admin.css" />
     <link rel="stylesheet" href="css/ksa-detail.css" />
-    <!-- Lucide Icons Library -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+    <!-- Lucide Icons & Excel Libraries (Pinned with Subresource Integrity) -->
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" integrity="sha384-OUW9euuUyxyHcAhTqbhI+Iyb8LMssXt/cpz0yXhs9UWG2/R/uaWdakx/4cfww7Vb" crossorigin="anonymous"></script>
 </head>
 
 <body class="lang-ur">
@@ -174,7 +177,7 @@
                             <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
                             <span class="nav-text">Booking</span>
                         </button>
-                        <button id="nav-umrah-voucher" class="nav-sub-btn" onclick="openUmrahSection('voucher',this)">
+                        <button id="nav-umrah-voucher" class="nav-sub-btn" onclick="openUmrahSection('voucher',this)" style="display:none;">
                             <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                             <span class="nav-text">Voucher</span>
                         </button>
@@ -856,64 +859,64 @@
 
 
     <!-- ===== SUPABASE SDK ===== -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
 
     <!-- ===== SCRIPTS ===== -->
     <script src="scripts/config/translations.js">
     </script>
     <script src="scripts/config/supabase-config.js">
     </script>
-    <script src="scripts/core/state.js">
+    <script src="scripts/core/state.js?v=20261202a">
     </script>
-    <script src="scripts/core/helpers.js">
+    <script src="scripts/core/helpers.js?v=20261202a">
     </script>
     <script src="scripts/core/loader.js">
     </script>
     <script src="scripts/core/db-helpers.js?v=20261112g">
     </script>
-    <script src="scripts/auth/password-modal.js">
+    <script src="scripts/auth/password-modal.js?v=20261202a">
     </script>
-    <script src="scripts/auth/auth.js?v=20261112g">
+    <script src="scripts/auth/auth.js?v=20261202a">
     </script>
-    <script src="scripts/pages/dashboard.js">
+    <script src="scripts/pages/dashboard.js?v=20261202a">
     </script>
-    <script src="scripts/pages/entry.js">
+    <script src="scripts/pages/entry.js?v=20261202a">
     </script>
-    <script src="scripts/pages/payment.js">
+    <script src="scripts/pages/payment.js?v=20261202a">
     </script>
-    <script src="scripts/pages/ledger.js">
+    <script src="scripts/pages/ledger.js?v=20261202a">
     </script>
-    <script src="scripts/pages/records.js">
+    <script src="scripts/pages/records.js?v=20261202a">
     </script>
-    <script src="scripts/pages/report.js">
+    <script src="scripts/pages/report.js?v=20261202a">
     </script>
-    <script src="scripts/pages/umrah.js?v=20261112d">
+    <script src="scripts/pages/umrah.js?v=20261202a">
     </script>
     <script src="scripts/pages/umrah-voucher.js?v=20261112b">
     </script>
-    <script src="scripts/pages/daily-note.js">
+    <script src="scripts/pages/daily-note.js?v=20261202a">
     </script>
-    <script src="scripts/pages/settings.js?v=20261112g">
+    <script src="scripts/pages/settings.js?v=20261202a">
     </script>
-    <script src="scripts/ui/navigation.js?v=20261123a">
+    <script src="scripts/ui/navigation.js?v=20261128a">
     </script>
     <script src="scripts/ui/language.js">
     </script>
-    <script src="scripts/ui/dropdowns.js">
+    <script src="scripts/ui/dropdowns.js?v=20261202a">
     </script>
     <script src="scripts/ui/modal.js">
     </script>
-    <script src="scripts/ui/logo-settings.js">
+    <script src="scripts/ui/logo-settings.js?v=20261202a">
     </script>
-    <script src="scripts/ui/print-export.js">
+    <script src="scripts/ui/print-export.js?v=20261202a">
     </script>
     <script src="scripts/core/permissions.js">
     </script>
-    <script src="scripts/pages/admin-panel.js">
+    <script src="scripts/pages/admin-panel.js?v=20261202a">
     </script>
-    <script src="scripts/pages/ksa-detail.js">
+    <script src="scripts/pages/ksa-detail.js?v=20261202a">
     </script>
-    <script src="scripts/app.js?v=20261112g">
+    <script src="scripts/app.js?v=20261202a">
     </script>
 
 

@@ -89,11 +89,11 @@ function renderAdminUserTable() {
 
         return `
         <tr class="${disabledCls}">
-            <td class="admin-username-cell">${u.username} ${isSelf ? '<span class="admin-current-user-tag">(آپ)</span>' : ''}</td>
+            <td class="admin-username-cell">${escHtml(u.username)} ${isSelf ? '<span class="admin-current-user-tag">(آپ)</span>' : ''}</td>
             <td>${roleDropdown}</td>
             <td class="admin-user-status-cell">${statusToggle}</td>
-            <td class="admin-user-date-cell">${u.createdAt || '—'}</td>
-            <td class="admin-user-date-cell">${u.lastLogin || '—'}</td>
+            <td class="admin-user-date-cell">${escHtml(u.createdAt || '—')}</td>
+            <td class="admin-user-date-cell">${escHtml(u.lastLogin || '—')}</td>
             <td class="admin-user-action-cell">${delBtn}</td>
         </tr>`;
     }).join('');

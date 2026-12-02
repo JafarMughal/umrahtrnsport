@@ -717,7 +717,7 @@ function updateUmrahSelectionUI() {
     if (bar) bar.style.display = _ubSelectedIds.size > 0 ? 'flex' : 'none';
     if (btnComplete) btnComplete.style.display = ubCurrentListTab === 'completed' ? 'none' : 'inline-flex';
     if (btnReopen) btnReopen.style.display = ubCurrentListTab === 'active' ? 'none' : 'inline-flex';
-    if (btnVoucher) btnVoucher.style.display = ubCurrentListTab === 'completed' ? 'none' : 'inline-flex';
+    if (btnVoucher) btnVoucher.style.display = 'none';
 
     if (topDelLbl) {
         topDelLbl.textContent = _ubSelectedIds.size > 0
@@ -870,6 +870,10 @@ async function createUmrahVoucherFromSelection() {
 
 // ── CONFIRM & SAVE IMPORT ──
 async function confirmNusukImport() {
+    if (typeof canDo === 'function' && !canDo('entry')) {
+        await showUmrahAlert('آپ کو ڈیٹا امپورٹ کرنے کی اجازت نہیں ہے', 'اجازت نہیں', 'danger');
+        return;
+    }
     if (!_parsedNusukRecords || !_parsedNusukRecords.length) {
         await showUmrahAlert('امپورٹ کرنے کے لیے کوئی ریکارڈ موجود نہیں ہے', 'انتباہ', 'warning');
         return;
@@ -1044,7 +1048,7 @@ function ensureUbTableDom(container) {
         <div id="ub-bulk-bar" class="no-print" style="display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;margin-bottom:10px;border-radius:10px;background:var(--accent-tint,rgba(20,125,100,0.08));border:1px solid var(--accent,#147d64);">
             <div style="font-size:13px;font-weight:700;color:var(--primary);">منتخب معتمرین: <span id="ub-selected-count">0</span></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                <button type="button" class="btn btn-p btn-sm" id="btn-ub-bulk-voucher" onclick="createUmrahVoucherFromSelection()">واؤچر بنائیں</button>
+                <button type="button" class="btn btn-p btn-sm" id="btn-ub-bulk-voucher" onclick="createUmrahVoucherFromSelection()" style="display:none;">واؤچر بنائیں</button>
                 <button type="button" class="btn btn-p btn-sm" id="btn-ub-bulk-complete" onclick="markSelectedUmrahCompleted(true)">✓ عمرہ / Trip مکمل کریں</button>
                 <button type="button" class="btn btn-o btn-sm" id="btn-ub-bulk-reopen" onclick="markSelectedUmrahCompleted(false)" style="display:none;">↩ واپس فعال لسٹ میں لائیں</button>
                 <button type="button" class="btn btn-d btn-sm" id="btn-ub-bulk-delete" onclick="deleteSelectedUmrahBookings()">منتخب ڈیلیٹ کریں</button>
@@ -1318,6 +1322,10 @@ function filterUmrahBookings() {
 
 // ── DELETE SINGLE BOOKING ──
 async function deleteUmrahBooking(id) {
+    if (typeof canDo === 'function' && !canDo('delete')) {
+        await showUmrahAlert('آپ کو ریکارڈ حذف کرنے کی اجازت نہیں ہے', 'اجازت نہیں', 'danger');
+        return;
+    }
     if (!id) return;
     const item = getCleanUmrahList().find(b => String(b.id) === String(id));
     const name = item ? item.name : 'یہ ریکارڈ';
@@ -1337,6 +1345,10 @@ async function deleteUmrahBooking(id) {
 
 // ── DELETE SELECTED BOOKINGS ──
 async function deleteSelectedUmrahBookings() {
+    if (typeof canDo === 'function' && !canDo('delete')) {
+        await showUmrahAlert('آپ کو ریکارڈ حذف کرنے کی اجازت نہیں ہے', 'اجازت نہیں', 'danger');
+        return;
+    }
     if (!_ubSelectedIds.size) {
         await showUmrahAlert('ڈیلیٹ کرنے کے لیے پہلے ٹیبل سے کم از کم ایک معتمر منتخب کریں', 'انتخاب ضروری ہے', 'warning');
         return;
@@ -1364,6 +1376,10 @@ async function deleteSelectedUmrahBookings() {
 
 // ── CLEAR ALL BOOKINGS ──
 async function clearAllUmrahBookings() {
+    if (typeof canDo === 'function' && !canDo('delete')) {
+        await showUmrahAlert('آپ کو ریکارڈ حذف کرنے کی اجازت نہیں ہے', 'اجازت نہیں', 'danger');
+        return;
+    }
     const list = getCleanUmrahList();
     if (!list.length) return;
     const ok = await showUmrahConfirm(
