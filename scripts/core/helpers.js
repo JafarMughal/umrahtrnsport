@@ -65,7 +65,12 @@ function genCode() {
 function getCode(party) {
     if (!party) return '';
     if (!partyCodes || typeof partyCodes !== 'object') partyCodes = {};
-    if (!partyCodes[party]) { partyCodes[party] = genCode(); if (typeof svC === 'function') svC(); }
+    if (!partyCodes[party]) {
+        partyCodes[party] = genCode();
+        if (typeof svC === 'function' && (typeof canDo !== 'function' || canDo('entry') || canDo('settings'))) {
+            svC();
+        }
+    }
     return partyCodes[party];
 }
 

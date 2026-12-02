@@ -17,6 +17,7 @@ let dailyNotes = [];
 let umrahBookings = [];
 let umrahVouchers = [];
 let loggedInUser = null;
+let currentUserProfile = null;
 let isFirebaseReady = false;
 let fbLogo = null;
 let fbAppName = {};
@@ -98,6 +99,7 @@ if (typeof window !== 'undefined') {
     window.vehicleRates = vehicleRates;
     window.partyCodes = partyCodes;
     window.users = users;
+    window.currentUserProfile = currentUserProfile;
     window.dailyNotes = dailyNotes;
     window.umrahBookings = umrahBookings;
     window.umrahVouchers = umrahVouchers;

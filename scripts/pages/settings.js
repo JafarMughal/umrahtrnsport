@@ -400,7 +400,6 @@ function exportAllDataBackup() {
         hajiParties: hajiParties || [],
         partyCodes: partyCodes || {},
         dailyNotes: dailyNotes || [],
-        users: users || [],
         rolePermissions: rolePermissions || {},
         settings: {
             appName: fbAppName || {},
@@ -440,7 +439,6 @@ function copyBackupToClipboard() {
         hajiParties: hajiParties || [],
         partyCodes: partyCodes || {},
         dailyNotes: dailyNotes || [],
-        users: users || [],
         rolePermissions: rolePermissions || {},
         settings: {
             appName: fbAppName || {},
@@ -508,7 +506,6 @@ function applyBackupData(data) {
     if (Array.isArray(data.hajiParties)) hajiParties = data.hajiParties;
     if (data.partyCodes && typeof data.partyCodes === 'object') partyCodes = data.partyCodes;
     if (Array.isArray(data.dailyNotes)) dailyNotes = data.dailyNotes;
-    if (Array.isArray(data.users)) users = data.users;
     if (data.rolePermissions) rolePermissions = data.rolePermissions;
     if (data.settings) {
         fbAppName = data.settings.appName || fbAppName;
@@ -528,7 +525,6 @@ function applyBackupData(data) {
     if (typeof svSh === 'function') svSh();
     if (typeof svHP === 'function') svHP();
     if (typeof svC === 'function') svC();
-    if (typeof svU === 'function') svU();
     if (typeof svDN === 'function') svDN();
     if (typeof svRP === 'function') svRP();
     if (typeof saveAppSettingsToFb === 'function') saveAppSettingsToFb();

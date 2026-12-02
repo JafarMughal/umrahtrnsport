@@ -45,8 +45,11 @@ if (typeof window !== 'undefined') {
 }
 
 const getEmail = (username) => {
-    if (username && username.includes('@')) return username;
-    return `${(username || 'user').toLowerCase().replace(/[^a-z0-9]/g, '')}@umrahtransport.com`;
+    const raw = String(username || '').trim().toLowerCase();
+    if (!raw) return '';
+    if (raw.includes('@')) return raw;
+    const localPart = raw.replace(/[^a-z0-9._-]/g, '').replace(/^\.+|\.+$/g, '');
+    return localPart ? `${localPart}@umrahtransport.com` : '';
 };
 
 if (typeof window !== 'undefined') {

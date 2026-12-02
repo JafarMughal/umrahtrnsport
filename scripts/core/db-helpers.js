@@ -3,7 +3,7 @@
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const FB_SYNC_NODES = [
     'records', 'deletedRecords', 'payments', 'parties', 'sectors', 'shirkas',
-    'transports', 'vehicleRates', 'transportNatures', 'partyCodes', 'users',
+    'transports', 'vehicleRates', 'transportNatures', 'partyCodes',
     'dailyNotes', 'hajiParties', 'umrahBookings', 'umrahVouchers',
     'rolePermissions', 'settings'
 ];
@@ -41,6 +41,18 @@ let _metaDisabled = false;
 let _dirtyFbNodes = _readJsonStorage(_FB_LS_KEYS.dirty, {});
 let _localFbMeta = _readJsonStorage(_FB_LS_KEYS.meta, {});
 const FB_MAX_RETRY_ATTEMPTS = 5;
+
+// Purge any legacy client-cached user credentials node from localStorage
+try {
+    if (typeof localStorage !== 'undefined') {
+        localStorage.removeItem('uts_users');
+        localStorage.removeItem('uts_delete_pwd');
+        localStorage.removeItem('uts_delete_pwd_hash');
+    }
+    if (_dirtyFbNodes && Object.prototype.hasOwnProperty.call(_dirtyFbNodes, 'users')) {
+        delete _dirtyFbNodes.users;
+    }
+} catch (e) { }
 
 function _readStorageStr(key, fallback = '') {
     try {
@@ -262,23 +274,41 @@ async function flushPendingFbWrites() {
     }
     if (_fbFlushInFlight) return _fbFlushInFlight;
 
+    // Never sync legacy 'users' node to app_data
+    delete _pendingFbWrites.users;
+    if (_dirtyFbNodes.users) {
+        delete _dirtyFbNodes.users;
+        _persistDirtyMap();
+    }
+
     // Hydrate any leftover dirty nodes saved in localStorage from an interrupted session
     Object.keys(_dirtyFbNodes).forEach(node => {
+        if (node === 'users') return;
         if (_dirtyFbNodes[node] && _pendingFbWrites[node] === undefined) {
             const raw = _readStorageStr('uts_' + node, '');
             if (raw) _pendingFbWrites[node] = raw;
         }
     });
 
-    const nodes = Object.keys(_pendingFbWrites);
+    const nodes = Object.keys(_pendingFbWrites).filter(n => n !== 'users');
     if (!nodes.length) return true;
-    if (typeof sbClient === 'undefined' || !sbClient) {
+    if (typeof sbClient === 'undefined' || !sbClient || !sbClient.auth) {
         _fbQuotaStats.lastError = 'Supabase client unavailable';
         updateFbSyncIndicator();
         return false;
     }
     if (!_isOnline()) {
         updateFbSyncIndicator();
+        return false;
+    }
+
+    try {
+        const { data: sessionRes } = await sbClient.auth.getSession();
+        if (!sessionRes || !sessionRes.session) {
+            updateFbSyncIndicator();
+            return false;
+        }
+    } catch (e) {
         return false;
     }
 
@@ -367,6 +397,7 @@ async function flushPendingFbWrites() {
 }
 
 function _safeFbSet(node, val) {
+    if (node === 'users') return false;
     let json = '';
     try {
         json = JSON.stringify(val === undefined ? null : val);
@@ -425,7 +456,6 @@ function svTr() { _safeFbSet('transports', transports); }
 function svTN() { _safeFbSet('transportNatures', transportNatures); }
 function svVR() { _safeFbSet('vehicleRates', vehicleRates); }
 function svC() { _safeFbSet('partyCodes', partyCodes); }
-function svU() { _safeFbSet('users', users); }
 function svHP() { _safeFbSet('hajiParties', hajiParties); }
 function svDN() { _safeFbSet('dailyNotes', dailyNotes); }
 function svRP() { _safeFbSet('rolePermissions', rolePermissions); }

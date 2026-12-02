@@ -1,5 +1,5 @@
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-//  PASSWORD VERIFICATION MODAL
+//  PASSWORD VERIFICATION MODAL (SUPABASE AUTH)
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 function verifyPassword(confirmMsg) {
     const L = T[lang] || T.ur;
@@ -8,6 +8,12 @@ function verifyPassword(confirmMsg) {
         document.getElementById('del-m-title').textContent = L.enterPassword || 'Enter Password';
         const inp = document.getElementById('del-m-input');
         inp.value = '';
+        inp.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                confirmDeleteModal();
+            }
+        };
 
         document.getElementById('del-modal').classList.add('active');
         inp.focus();
@@ -18,51 +24,47 @@ function verifyPassword(confirmMsg) {
 
 async function confirmDeleteModal() {
     const L = T[lang] || T.ur;
-    const pwd = document.getElementById('del-m-input').value;
+    const inp = document.getElementById('del-m-input');
+    const pwd = inp ? inp.value : '';
     if (!pwd) return;
 
-    let verified = false;
+    const btnConfirm = document.getElementById('btn-del-confirm');
+    if (btnConfirm) btnConfirm.disabled = true;
 
-    // 1. Check against active user's cryptographic password hash
-    if (typeof _verifyPasswordRecord === 'function' && Array.isArray(users)) {
-        const currentUserObj = loggedInUser
-            ? users.find(u => u && u.username && u.username.toLowerCase() === loggedInUser.toLowerCase())
-            : null;
-        if (currentUserObj) {
-            verified = await _verifyPasswordRecord(pwd, currentUserObj);
-        }
-        // Fallback to any active superadmin/admin account hash if current user lacks a local hash
-        if (!verified) {
-            const admins = users.filter(u => u && !u.disabled && (u.role === 'superadmin' || u.role === 'admin'));
-            for (const adm of admins) {
-                if (await _verifyPasswordRecord(pwd, adm)) {
+    let verified = false;
+    try {
+        if (typeof sbClient !== 'undefined' && sbClient && sbClient.auth) {
+            let email = '';
+            try {
+                const { data: sessionData } = await sbClient.auth.getSession();
+                email = sessionData && sessionData.session && sessionData.session.user
+                    ? (sessionData.session.user.email || '')
+                    : '';
+            } catch (e) { }
+
+            if (!email && typeof currentUserProfile !== 'undefined' && currentUserProfile && currentUserProfile.email) {
+                email = currentUserProfile.email;
+            }
+            if (!email && typeof loggedInUser === 'string' && loggedInUser && typeof getEmail === 'function') {
+                email = getEmail(loggedInUser);
+            }
+
+            if (email) {
+                // Verify password strictly against Supabase Auth server-side.
+                // Prefer non-persisting secondarySbClient so the active session isn't disrupted.
+                const verifyClient = (typeof secondarySbClient !== 'undefined' && secondarySbClient && secondarySbClient.auth)
+                    ? secondarySbClient
+                    : sbClient;
+                const { data, error } = await verifyClient.auth.signInWithPassword({ email, password: pwd });
+                if (!error && data && data.user) {
                     verified = true;
-                    break;
                 }
             }
         }
-    }
-
-    // 2. Check custom hashed delete password if set in localStorage
-    if (!verified) {
-        try {
-            const customRaw = localStorage.getItem('uts_delete_pwd_hash');
-            if (customRaw && typeof _verifyPasswordRecord === 'function') {
-                const customRec = JSON.parse(customRaw);
-                verified = await _verifyPasswordRecord(pwd, customRec);
-            }
-        } catch (e) { }
-    }
-
-    // 3. Re-authenticate via Supabase Auth if active email session exists
-    if (!verified && typeof sbClient !== 'undefined' && sbClient && sbClient.auth && loggedInUser) {
-        try {
-            const email = typeof getEmail === 'function' ? getEmail(loggedInUser) : '';
-            if (email) {
-                const { data, error } = await sbClient.auth.signInWithPassword({ email, password: pwd });
-                if (!error && data && data.user) verified = true;
-            }
-        } catch (e) { }
+    } catch (e) {
+        verified = false;
+    } finally {
+        if (btnConfirm) btnConfirm.disabled = false;
     }
 
     if (verified) {
@@ -71,8 +73,10 @@ async function confirmDeleteModal() {
         _delResolve = null;
     } else {
         alert(L.incorrectPassword || 'پاس ورڈ غلط ہے!');
-        document.getElementById('del-m-input').value = '';
-        document.getElementById('del-m-input').focus();
+        if (inp) {
+            inp.value = '';
+            inp.focus();
+        }
     }
 }
 

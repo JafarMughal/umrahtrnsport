@@ -96,14 +96,6 @@ function _applySingleFbNode(node, rawVal, { isRemote = false, serverTs = 0, merg
             partyCodes = (rawVal && typeof rawVal === 'object' && !Array.isArray(rawVal)) ? rawVal : {};
             normalizedVal = partyCodes;
             break;
-        case 'users': {
-            const nextUsers = _toFbArray(rawVal);
-            users = nextUsers.length
-                ? nextUsers
-                : [{ username: 'admin', role: 'superadmin', disabled: false, createdAt: '2024-01-01', createdBy: 'system' }];
-            normalizedVal = users;
-            break;
-        }
         case 'dailyNotes': {
             const incoming = _toFbArray(rawVal);
             const isDirty = (typeof isFbNodeDirty === 'function' && isFbNodeDirty('dailyNotes'));
@@ -200,12 +192,13 @@ function _applySingleFbNode(node, rawVal, { isRemote = false, serverTs = 0, merg
 function hydrateAllFromLocalCache() {
     const nodes = typeof FB_SYNC_NODES !== 'undefined' ? FB_SYNC_NODES : [
         'records', 'deletedRecords', 'payments', 'parties', 'sectors', 'shirkas',
-        'transports', 'vehicleRates', 'transportNatures', 'partyCodes', 'users',
+        'transports', 'vehicleRates', 'transportNatures', 'partyCodes',
         'dailyNotes', 'hajiParties', 'umrahBookings', 'umrahVouchers',
         'rolePermissions', 'settings'
     ];
     let foundAny = false;
     nodes.forEach(node => {
+        if (node === 'users') return;
         try {
             const raw = localStorage.getItem('uts_' + node);
             if (raw !== null) {
@@ -226,6 +219,7 @@ function hydrateAllFromLocalCache() {
 }
 
 function _applyDefaultsAndCleanup(allowWrite) {
+    const canPersistDefaults = Boolean(allowWrite) && (typeof canDo !== 'function' || canDo('entry') || canDo('settings'));
     const L = (typeof T !== 'undefined' && (T[lang] || T.ur)) ? (T[lang] || T.ur) : { defaultParties: [], defaultSectors: [] };
 
     // Auto-discover parties from existing records/payments; filter out any fake/dummy names
@@ -235,7 +229,7 @@ function _applyDefaultsAndCleanup(allowWrite) {
         .filter(p => !_LEGACY_PARTY_NAMES.has((p || '').trim()));
     if (combinedP.length !== (parties || []).length || (parties || []).some(p => _LEGACY_PARTY_NAMES.has((p || '').trim()))) {
         parties = combinedP;
-        if (allowWrite && typeof svP === 'function') svP();
+        if (canPersistDefaults && typeof svP === 'function') svP();
     }
 
     // Auto-discover sectors from records if sectors is empty or smaller
@@ -243,7 +237,7 @@ function _applyDefaultsAndCleanup(allowWrite) {
     const combinedS = Array.from(new Set([...(sectors || []), ...recSectors]));
     if (combinedS.length !== (sectors || []).length) {
         sectors = combinedS;
-        if (allowWrite && typeof svS === 'function') svS();
+        if (canPersistDefaults && typeof svS === 'function') svS();
     }
 
     // Auto-discover transports from records; filter out fake/dummy transports if not in records
@@ -256,13 +250,13 @@ function _applyDefaultsAndCleanup(allowWrite) {
     });
     if (cleanedTr.length !== (transports || []).length) {
         transports = cleanedTr;
-        if (allowWrite && typeof svTr === 'function') svTr();
+        if (canPersistDefaults && typeof svTr === 'function') svTr();
     }
 
     if (!transportNatures || !transportNatures.length) {
         const saved = (records || []).map(r => r && r.transportNature).filter(Boolean);
         transportNatures = Array.from(new Set([..._defaultNaturesList(), ...saved]));
-        if (allowWrite && typeof svTN === 'function') svTN();
+        if (canPersistDefaults && typeof svTN === 'function') svTN();
     }
 
     // Clean out fake/dummy shirkas; keep only user-defined shirkas and real records shirkas
@@ -271,7 +265,7 @@ function _applyDefaultsAndCleanup(allowWrite) {
         .filter(s => !_LEGACY_SHIRKA_NAMES.has((s || '').trim()));
     if (combinedSh.length !== (shirkas || []).length || (shirkas || []).some(s => _LEGACY_SHIRKA_NAMES.has((s || '').trim()))) {
         shirkas = combinedSh;
-        if (allowWrite && typeof svSh === 'function') svSh();
+        if (canPersistDefaults && typeof svSh === 'function') svSh();
     }
 
     if (typeof getCode === 'function') {
@@ -281,7 +275,7 @@ function _applyDefaultsAndCleanup(allowWrite) {
     const cleanedHp = (hajiParties || []).filter(hp => !_LEGACY_HAJI_NAMES.has(hp));
     if (cleanedHp.length !== (hajiParties || []).length) {
         hajiParties = cleanedHp;
-        if (allowWrite && typeof svHP === 'function') svHP();
+        if (canPersistDefaults && typeof svHP === 'function') svHP();
     } else if ((!hajiParties || !hajiParties.length) && Array.isArray(records) && records.length > 0) {
         const hSet = new Set();
         records.forEach(r => {
@@ -292,7 +286,7 @@ function _applyDefaultsAndCleanup(allowWrite) {
             }
         });
         hajiParties = Array.from(hSet);
-        if (hajiParties.length && allowWrite && typeof svHP === 'function') svHP();
+        if (hajiParties.length && canPersistDefaults && typeof svHP === 'function') svHP();
     }
 }
 
@@ -351,39 +345,15 @@ function _refreshUiAfterNodes(changedNodes = null) {
         }
     }
 
-    if (has('rolePermissions') || has('users')) {
-        if (has('users') && typeof _migratePlaintextUsers === 'function') {
-            _migratePlaintextUsers(true);
-        }
+    if (has('rolePermissions')) {
         if (typeof enforcePermissions === 'function') enforcePermissions();
     }
     if (typeof updateFbSyncIndicator === 'function') updateFbSyncIndicator();
 }
 
-function _ensureLoggedInUserInUsersList() {
-    if (!loggedInUser) return;
-    if (!Array.isArray(users)) users = [];
-    const found = users.find(x => x && x.username && x.username.toLowerCase() === loggedInUser.toLowerCase());
-    if (!found) {
-        const isFirstAdmin = (loggedInUser === 'admin' || loggedInUser === 'jafarmughal');
-        users.push({
-            username: loggedInUser,
-            role: isFirstAdmin ? 'superadmin' : 'operator',
-            disabled: false,
-            createdAt: new Date().toISOString().slice(0, 10),
-            createdBy: 'system'
-        });
-        if (typeof svU === 'function') svU();
-    }
-    if (typeof setCurrentUserRole === 'function') setCurrentUserRole(loggedInUser);
-}
-
 async function _finishDataBoot(changedNodes = null) {
-    _ensureLoggedInUserInUsersList();
-    if (!_appBootDone && typeof initUsers === 'function') {
-        await initUsers();
-    } else if (typeof _migratePlaintextUsers === 'function') {
-        await _migratePlaintextUsers(true);
+    if (typeof setCurrentUserRole === 'function' && loggedInUser) {
+        setCurrentUserRole(loggedInUser, typeof currentUserProfile !== 'undefined' ? currentUserProfile : null);
     }
     isFirebaseReady = true;
     const fbLoader = typeof document !== 'undefined' ? document.getElementById('firebase-loader') : null;
@@ -484,17 +454,34 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (_loadDataPromise) return _loadDataPromise;
 
         _loadDataPromise = (async () => {
+            if (typeof sbClient === 'undefined' || !sbClient || !sbClient.auth) {
+                if (typeof clearSessionState === 'function') clearSessionState();
+                await _finishDataBoot(null);
+                return;
+            }
+
+            let session = null;
+            try {
+                const { data: sessionRes } = await sbClient.auth.getSession();
+                session = sessionRes ? sessionRes.session : null;
+            } catch (e) {
+                session = null;
+            }
+
+            if (!session || !session.user || !loggedInUser) {
+                if (typeof clearSessionState === 'function') clearSessionState();
+                isFirebaseReady = true;
+                const fbLoader = typeof document !== 'undefined' ? document.getElementById('firebase-loader') : null;
+                if (fbLoader) fbLoader.style.display = 'none';
+                if (typeof checkAuth === 'function') checkAuth();
+                return;
+            }
+
             const hasCache = hydrateAllFromLocalCache();
             const syncMode = typeof getFbSyncMode === 'function' ? getFbSyncMode() : 'eco';
             const ttlMs = (typeof getFbCacheTtlSec === 'function' ? getFbCacheTtlSec() : 180) * 1000;
             const lastCheck = typeof getFbLastCheckAt === 'function' ? getFbLastCheckAt() : 0;
             const cacheFresh = hasCache && ttlMs > 0 && (Date.now() - lastCheck) < ttlMs;
-
-            if (typeof sbClient === 'undefined' || !sbClient) {
-                _applyDefaultsAndCleanup(false);
-                await _finishDataBoot(null);
-                return;
-            }
 
             // Eco/Manual cache hit: 0 remote reads!
             if (!force && !forceFull && hasCache && (syncMode === 'manual' || (syncMode === 'eco' && cacheFresh))) {
@@ -527,7 +514,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
 
                 const { data: rows, error } = await withTimeout(
-                    sbClient.from('app_data').select('node_name, data, updated_at'),
+                    sbClient.from('app_data').select('node_name, data, updated_at').neq('node_name', 'users'),
                     12000
                 );
 
@@ -537,26 +524,32 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 if (typeof _fbQuotaStats !== 'undefined') _fbQuotaStats.nodeReads += (rows ? rows.length : 1);
 
-                // Sync any local nodes that don't exist in Supabase yet
+                // Sync any local nodes that don't exist in Supabase yet (only for roles allowed to write)
+                const canWriteMissing = typeof canDo !== 'function' || canDo('entry') || canDo('settings');
                 const remoteNodeSet = new Set((rows || []).map(r => r && r.node_name));
                 const missingRows = [];
                 const nowIso = new Date().toISOString();
                 const nodes = typeof FB_SYNC_NODES !== 'undefined' ? FB_SYNC_NODES : [];
 
-                nodes.forEach(node => {
-                    if (!remoteNodeSet.has(node)) {
-                        const raw = localStorage.getItem('uts_' + node);
-                        if (raw !== null) {
-                            try {
-                                missingRows.push({
-                                    node_name: node,
-                                    data: JSON.parse(raw),
-                                    updated_at: nowIso
-                                });
-                            } catch (e) { }
+                if (canWriteMissing) {
+                    nodes.forEach(node => {
+                        if (node === 'users') return;
+                        if (node === 'rolePermissions' && typeof isSuperAdmin !== 'undefined' && !isSuperAdmin) return;
+                        if (node === 'settings' && typeof canDo === 'function' && !canDo('settings')) return;
+                        if (!remoteNodeSet.has(node)) {
+                            const raw = localStorage.getItem('uts_' + node);
+                            if (raw !== null) {
+                                try {
+                                    missingRows.push({
+                                        node_name: node,
+                                        data: JSON.parse(raw),
+                                        updated_at: nowIso
+                                    });
+                                } catch (e) { }
+                            }
                         }
-                    }
-                });
+                    });
+                }
 
                 if (missingRows.length > 0) {
                     console.log('Syncing missing local nodes to Supabase:', missingRows.map(r => r.node_name));
@@ -569,7 +562,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 const changed = new Set();
                 (rows || []).forEach(r => {
-                    if (!r || !r.node_name) return;
+                    if (!r || !r.node_name || r.node_name === 'users') return;
                     const rTs = r.updated_at ? new Date(r.updated_at).getTime() : Date.now();
                     _applySingleFbNode(r.node_name, r.data, {
                         isRemote: true,
@@ -589,6 +582,24 @@ document.addEventListener('DOMContentLoaded', async () => {
             } catch (error) {
                 console.info("Supabase sync note: " + ((error && error.message) || 'Cloud pending') + " — Using local data.");
                 if (typeof _fbQuotaStats !== 'undefined') _fbQuotaStats.lastError = (error && error.message) || 'Read error';
+
+                // Check if user was disabled or session invalidated server-side
+                const isAuthErr = Boolean(error && (error.status === 401 || error.status === 403 || error.code === '42501' || /jwt|auth|permission|row-level/i.test(error.message || '')));
+                if (isAuthErr && typeof fetchCurrentUserProfile === 'function') {
+                    try {
+                        const { profile } = await fetchCurrentUserProfile(session.user);
+                        if (!profile || profile.disabled === true) {
+                            await sbClient.auth.signOut().catch(() => {});
+                            if (typeof clearSessionState === 'function') clearSessionState();
+                            if (typeof checkAuth === 'function') checkAuth();
+                            if (profile && profile.disabled === true) {
+                                al('al-login', 'یہ اکاؤنٹ غیر فعال ہے۔ ایڈمن سے رابطہ کریں', 'er');
+                            }
+                            return;
+                        }
+                    } catch (e) { }
+                }
+
                 if (!hasCache) {
                     showFirebaseStatusNotice(error);
                 }
@@ -612,41 +623,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.syncMetaListenerWithMode = syncMetaListenerWithMode;
     window.hydrateAllFromLocalCache = hydrateAllFromLocalCache;
 
-    const setupAuthAndBoot = (user) => {
-        if (user) {
-            const email = (typeof user === 'string') ? user : (user.email || '');
-            loggedInUser = email.split('@')[0] || 'admin';
-            hydrateAllFromLocalCache();
-            if (typeof setCurrentUserRole === 'function') setCurrentUserRole(loggedInUser);
+    const setupAuthAndBoot = async (user) => {
+        if (user && typeof sbClient !== 'undefined' && sbClient && sbClient.auth && typeof fetchCurrentUserProfile === 'function') {
+            const { profile, error } = await fetchCurrentUserProfile(user);
+            const isDisabled = Boolean(profile && profile.disabled === true);
+            const isAuthReject = Boolean(error && (error.status === 401 || error.status === 403 || /jwt|auth|expired|invalid/i.test(error.message || '')));
 
-            // Fast loader dismiss: local data is already active in memory!
-            const fbLoader = typeof document !== 'undefined' ? document.getElementById('firebase-loader') : null;
-            if (fbLoader) fbLoader.style.display = 'none';
-
-            if (typeof window.loadData === 'function') window.loadData();
-        } else {
-            // Hydrate cached users/settings first so verified session token can be validated safely
-            hydrateAllFromLocalCache();
-            const verifiedUser = (typeof getVerifiedSessionUser === 'function') ? getVerifiedSessionUser() : null;
-            if (verifiedUser) {
-                loggedInUser = verifiedUser;
-                if (typeof setCurrentUserRole === 'function') setCurrentUserRole(loggedInUser);
-
-                const fbLoader = typeof document !== 'undefined' ? document.getElementById('firebase-loader') : null;
-                if (fbLoader) fbLoader.style.display = 'none';
-
-                if (typeof window.loadData === 'function') window.loadData();
-            } else {
-                // Ensure sensitive state arrays are not left in memory before authentication
-                records = [];
-                deletedRecords = [];
-                payments = [];
-                users = [];
-                dailyNotes = [];
-                umrahBookings = [];
-                umrahVouchers = [];
-                loggedInUser = null;
-                try { localStorage.removeItem('uts_logged_in_user'); } catch (e) { }
+            if (isDisabled || (!error && !profile) || isAuthReject) {
+                await sbClient.auth.signOut().catch(() => {});
+                if (typeof clearSessionState === 'function') clearSessionState();
                 detachSmartMetaListener();
                 if (!isFirebaseReady) {
                     isFirebaseReady = true;
@@ -654,8 +639,55 @@ document.addEventListener('DOMContentLoaded', async () => {
                     if (fbLoader) fbLoader.style.display = 'none';
                 }
                 if (typeof checkAuth === 'function') checkAuth();
+                if (isDisabled && typeof al === 'function') {
+                    al('al-login', 'یہ اکاؤنٹ غیر فعال ہے۔ ایڈمن سے رابطہ کریں', 'er');
+                }
+                return;
+            }
+
+            if (profile) {
+                currentUserProfile = profile;
+                if (typeof window !== 'undefined') window.currentUserProfile = profile;
+                loggedInUser = typeof extractUsernameFromAuth === 'function'
+                    ? extractUsernameFromAuth(user, profile)
+                    : (profile.username || (user.email || '').split('@')[0]);
+                hydrateAllFromLocalCache();
+                if (typeof setCurrentUserRole === 'function') setCurrentUserRole(loggedInUser, profile);
+
+                const fbLoader = typeof document !== 'undefined' ? document.getElementById('firebase-loader') : null;
+                if (fbLoader) fbLoader.style.display = 'none';
+
+                if (isSuperAdmin && typeof fetchAllProfiles === 'function') {
+                    fetchAllProfiles().catch(() => {});
+                }
+                if (typeof window.loadData === 'function') window.loadData();
+                return;
             }
         }
+
+        // Unauthenticated or unverified state: keep sensitive arrays empty and show login screen
+        if (typeof clearSessionState === 'function') {
+            clearSessionState();
+        } else {
+            records = [];
+            deletedRecords = [];
+            payments = [];
+            users = [];
+            dailyNotes = [];
+            umrahBookings = [];
+            umrahVouchers = [];
+            loggedInUser = null;
+            currentUserRole = null;
+            isSuperAdmin = false;
+        }
+        if (typeof _cleanupLegacyAuthStorage === 'function') _cleanupLegacyAuthStorage();
+        detachSmartMetaListener();
+        if (!isFirebaseReady) {
+            isFirebaseReady = true;
+            const fbLoader = document.getElementById('firebase-loader');
+            if (fbLoader) fbLoader.style.display = 'none';
+        }
+        if (typeof checkAuth === 'function') checkAuth();
     };
 
     // Safety watchdog: guarantee loader is hidden within 2.5s even if network or auth hangs
@@ -678,9 +710,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (typeof sbClient !== 'undefined' && sbClient && sbClient.auth) {
         sbClient.auth.onAuthStateChange((event, session) => {
-            triggerBootOnce(session ? session.user : null);
+            if (event === 'INITIAL_SESSION') {
+                triggerBootOnce(session ? session.user : null);
+            } else if (event === 'SIGNED_OUT') {
+                if ((typeof _interactiveLoginInProgress === 'undefined' || !_interactiveLoginInProgress) && loggedInUser) {
+                    if (typeof clearSessionState === 'function') clearSessionState();
+                    detachSmartMetaListener();
+                    if (typeof checkAuth === 'function') checkAuth();
+                }
+            } else if (event === 'SIGNED_IN') {
+                if ((typeof _interactiveLoginInProgress === 'undefined' || !_interactiveLoginInProgress) && !loggedInUser && session && session.user) {
+                    setupAuthAndBoot(session.user);
+                }
+            }
         });
-        // Fallback: If onAuthStateChange does not fire within 350ms, proceed immediately
+        // Fallback: If INITIAL_SESSION does not fire within 350ms, check getSession directly
         setTimeout(() => {
             if (!authBootTriggered) {
                 if (typeof sbClient.auth.getSession === 'function') {
@@ -817,7 +861,10 @@ window.onKsaDetailPageShow = typeof onKsaDetailPageShow !== 'undefined' ? onKsaD
 //  FIREBASE STATUS NOTICE
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 function showFirebaseStatusNotice(error) {
-    let msg = '⚠️ سپابیس (Supabase) ڈیٹا بیس سے رابطہ نہیں ہو سکا — لوکل ڈیٹا استعمال ہو رہا ہے۔';
+    const isPerm = Boolean(error && (error.code === '42501' || error.status === 401 || error.status === 403 || /permission|rls|row-level|jwt|auth/i.test(error.message || '')));
+    let msg = isPerm
+        ? '🔒 سپابیس (Supabase) اجازت یا سیشن کی تصدیق نہیں ہو سکی — براہ کرم دوبارہ لاگ ان کریں۔'
+        : '⚠️ سپابیس (Supabase) ڈیٹا بیس سے رابطہ نہیں ہو سکا — لوکل ڈیٹا استعمال ہو رہا ہے۔';
     let el = document.getElementById('fb-status-banner');
     if (!el) {
         el = document.createElement('div');

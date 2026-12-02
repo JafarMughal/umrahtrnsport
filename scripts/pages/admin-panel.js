@@ -7,6 +7,9 @@ function renderAdminPanel() {
     renderAdminDashboard();
     renderAdminUserTable();
     renderPermissionsPanel();
+    if (typeof fetchAllProfiles === 'function') {
+        fetchAllProfiles();
+    }
 }
 
 // ───────────────────────────────────────────
@@ -71,7 +74,7 @@ function renderAdminUserTable() {
         const disabledCls = u.disabled ? 'user-row-disabled' : '';
 
         const roleDropdown = `
-            <select class="role-select" onchange="changeUserRole(${i}, this.value)" ${isSA && !isSelf ? '' : ''}>
+            <select class="role-select" onchange="changeUserRole(${i}, this.value)" ${isSelf ? 'disabled' : ''}>
                 ${roleOpts.map(r => `<option value="${r.v}" ${u.role === r.v ? 'selected' : ''}>${r.l}</option>`).join('')}
             </select>`;
 
@@ -102,11 +105,13 @@ function renderAdminUserTable() {
     renderAdminDashboard();
 }
 
-function saveAdminUsers() {
+async function saveAdminUsers() {
     if (!canDo('adminPanel')) { alert('اجازت نہیں'); return; }
-    svU();
+    if (typeof fetchAllProfiles === 'function') {
+        await fetchAllProfiles();
+    }
     renderAdminUserTable();
-    al('adm-al-su', 'صارفین کی فہرست اور تبدیلیاں کامیابی سے محفوظ ہوگئیں', 'ok');
+    al('adm-al-su', 'صارفین کی فہرست Supabase Profiles کے ساتھ سنک ہوگئی', 'ok');
 }
 
 // ───────────────────────────────────────────
