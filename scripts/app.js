@@ -31,20 +31,70 @@ function _applySingleFbNode(node, rawVal, { isRemote = false, serverTs = 0, merg
 
     switch (node) {
         case 'records': {
-            const incoming = _toFbArray(rawVal);
+            const incomingRaw = _toFbArray(rawVal);
+            // Deduplicate incoming by id in case remote already contains duplicate entries
+            const incomingSeen = new Set();
+            const incoming = incomingRaw.filter(r => {
+                if (!r || !r.id) return Boolean(r);
+                if (incomingSeen.has(r.id)) return false;
+                incomingSeen.add(r.id);
+                return true;
+            });
+
             const isDirty = (typeof isFbNodeDirty === 'function' && isFbNodeDirty('records'));
-            if (Array.isArray(records) && records.length && (mergeRecords || isDirty)) {
-                const fbIds = new Set(incoming.map(r => r && r.id).filter(Boolean));
-                const localOnly = records.filter(r => r && r.id && !fbIds.has(r.id));
-                if (localOnly.length > 0) {
-                    records = [...incoming, ...localOnly];
-                    if (typeof _dirtyFbNodes !== 'undefined') _dirtyFbNodes['records'] = true;
-                    if (typeof _pendingFbWrites !== 'undefined') _pendingFbWrites['records'] = JSON.stringify(records);
-                    if (typeof _persistDirtyMap === 'function') _persistDirtyMap();
-                    if (typeof _scheduleFbFlush === 'function') _scheduleFbFlush();
-                } else {
-                    records = incoming;
-                }
+            if (isRemote && isDirty && Array.isArray(records) && records.length) {
+                // Only merge when local browser actually has unsaved changes (isDirty === true).
+                // Never resurrect locally-deleted records or duplicate locally-edited vouchers.
+                const deletedIds = new Set(
+                    (Array.isArray(deletedRecords) ? deletedRecords : [])
+                        .map(d => d && d.id)
+                        .filter(Boolean)
+                );
+                const localById = new Map();
+                const localVoucherMaxTs = new Map();
+                records.forEach(r => {
+                    if (!r) return;
+                    if (r.id) localById.set(r.id, r);
+                    const vNorm = (r.voucher || '').trim().toLowerCase();
+                    if (vNorm && vNorm !== '—') {
+                        const ts = Date.parse(r.updatedAt || r.createdAt || '') || 0;
+                        if (!localVoucherMaxTs.has(vNorm) || ts > localVoucherMaxTs.get(vNorm)) {
+                            localVoucherMaxTs.set(vNorm, ts);
+                        }
+                    }
+                });
+
+                const remoteVoucherMaxTs = new Map();
+                incoming.forEach(r => {
+                    if (!r) return;
+                    const vNorm = (r.voucher || '').trim().toLowerCase();
+                    if (vNorm && vNorm !== '—') {
+                        const ts = Date.parse(r.updatedAt || r.createdAt || '') || 0;
+                        if (!remoteVoucherMaxTs.has(vNorm) || ts > remoteVoucherMaxTs.get(vNorm)) {
+                            remoteVoucherMaxTs.set(vNorm, ts);
+                        }
+                    }
+                });
+
+                // Keep remote records that weren't deleted locally and don't belong to a voucher edited more recently locally
+                const keptIncoming = incoming.filter(r => {
+                    if (!r) return false;
+                    if (r.id && deletedIds.has(r.id)) return false;
+                    if (r.id && localById.has(r.id)) return false;
+                    const vNorm = (r.voucher || '').trim().toLowerCase();
+                    if (vNorm && vNorm !== '—' && localVoucherMaxTs.has(vNorm)) {
+                        const lTs = localVoucherMaxTs.get(vNorm) || 0;
+                        const rTs = remoteVoucherMaxTs.get(vNorm) || 0;
+                        if (lTs >= rTs) return false;
+                    }
+                    return true;
+                });
+
+                records = [...keptIncoming, ...records];
+                if (typeof _dirtyFbNodes !== 'undefined') _dirtyFbNodes['records'] = true;
+                if (typeof _pendingFbWrites !== 'undefined') _pendingFbWrites['records'] = JSON.stringify(records);
+                if (typeof _persistDirtyMap === 'function') _persistDirtyMap();
+                if (typeof _scheduleFbFlush === 'function') _scheduleFbFlush();
             } else {
                 records = incoming;
             }
@@ -421,7 +471,7 @@ function attachSmartMetaListener() {
                 _applySingleFbNode(node, row.data, {
                     isRemote: true,
                     serverTs: rTs,
-                    mergeRecords: node === 'records'
+                    mergeRecords: false
                 });
                 if (typeof setFbLastCheckAt === 'function') setFbLastCheckAt(Date.now());
                 _refreshUiAfterNodes(updated);
@@ -561,13 +611,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
 
                 const changed = new Set();
-                (rows || []).forEach(r => {
+                // Apply deletedRecords before records so record merging sees up-to-date deletions
+                const orderedRows = [...(rows || [])].sort((a, b) => {
+                    if (a?.node_name === 'deletedRecords' && b?.node_name !== 'deletedRecords') return -1;
+                    if (b?.node_name === 'deletedRecords' && a?.node_name !== 'deletedRecords') return 1;
+                    return 0;
+                });
+                orderedRows.forEach(r => {
                     if (!r || !r.node_name || r.node_name === 'users') return;
                     const rTs = r.updated_at ? new Date(r.updated_at).getTime() : Date.now();
                     _applySingleFbNode(r.node_name, r.data, {
                         isRemote: true,
                         serverTs: rTs,
-                        mergeRecords: true
+                        mergeRecords: false
                     });
                     changed.add(r.node_name);
                 });

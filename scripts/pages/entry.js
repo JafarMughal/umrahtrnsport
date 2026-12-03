@@ -652,7 +652,11 @@ function setNextVoucher() {
     }
 }
 
+let _isSavingEntry = false;
+
 async function addEntry() {
+    if (_isSavingEntry) return;
+
     const idEl = document.getElementById('e-id');
     const editId = idEl ? idEl.value : '';
 
@@ -725,106 +729,138 @@ async function addEntry() {
     }
 
     const savedSectorCount = entrySectorsList.length;
+    const vNorm = (voucher || '').trim().toLowerCase();
+    const existingVoucherMatches = (!editId && vNorm && vNorm !== '—' && Array.isArray(records))
+        ? records.filter(r => r && (r.voucher || '').trim().toLowerCase() === vNorm)
+        : [];
 
-    if (editId) {
-        // Editing: Check if this record had a voucher with other legs
-        const existingRec = (typeof records !== 'undefined' && Array.isArray(records)) ? records.find(r => r.id === editId) : null;
-        const oldVoucher = (existingRec && existingRec.voucher) ? existingRec.voucher : '';
-        const oldNorm = (oldVoucher || '').trim().toLowerCase();
-
-        if (oldNorm && oldNorm !== '—') {
-            // Remove existing records sharing this old voucher to update the complete itinerary
-            records = records.filter(r => (r.voucher || '').trim().toLowerCase() !== oldNorm);
-        } else {
-            records = records.filter(r => r.id !== editId);
+    if (existingVoucherMatches.length > 0) {
+        const msg = `واؤچر ${voucher} پہلے سے موجود ہے (${existingVoucherMatches.length} سیکٹرز)!\n\nکیا آپ پرانے ریکارڈ کو انہی نئے سیکٹرز سے اپڈیٹ کرنا چاہتے ہیں؟\n(Cancel دبانے پر ڈبل انٹری محفوظ نہیں ہوگی)`;
+        if (!confirm(msg)) {
+            return;
         }
-
-        // Re-insert all updated sectors for this voucher
-        entrySectorsList.forEach(sec => {
-            const newId = typeof uid === 'function' ? uid() : ('r_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 6));
-            records.push({
-                id: newId,
-                voucher: voucher,
-                date: sec.date || voucherDate,
-                party: party,
-                newParty: newParty,
-                count: count,
-                sector: sec.sector,
-                transport: sec.transport || '',
-                mode: sec.mode || (isEconomyBus(sec.transport, sec.sector) ? 'sharing' : 'vehicle'),
-                fare: parseFloat(sec.fare) || 0,
-                vehicleTotal: sec.total,
-                total: sec.total,
-                notes: notes,
-                name: name,
-                flightTime: sec.flightTime || '',
-                flightNo: sec.flightNo || '',
-                airport: sec.airport || '',
-                transportNature: sec.transportNature || '',
-                shirka: shirka,
-                group: group,
-                mobile: mobile,
-                updatedAt: new Date().toISOString()
-            });
-        });
-
-    } else {
-        // New Entry: Save all sector rows as records under this master voucher
-        entrySectorsList.forEach(sec => {
-            const newId = typeof uid === 'function' ? uid() : ('r_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 6));
-            records.push({
-                id: newId,
-                voucher: voucher,
-                date: sec.date || voucherDate,
-                party: party,
-                newParty: newParty,
-                count: count,
-                sector: sec.sector,
-                transport: sec.transport || '',
-                mode: sec.mode || (isEconomyBus(sec.transport, sec.sector) ? 'sharing' : 'vehicle'),
-                fare: parseFloat(sec.fare) || 0,
-                vehicleTotal: sec.total,
-                total: sec.total,
-                notes: notes,
-                name: name,
-                flightTime: sec.flightTime || '',
-                flightNo: sec.flightNo || '',
-                airport: sec.airport || '',
-                transportNature: sec.transportNature || '',
-                shirka: shirka,
-                group: group,
-                mobile: mobile,
-                createdAt: new Date().toISOString()
-            });
-        });
-
     }
 
-    const savedLocally = typeof svR === 'function' ? svR() : false;
+    _isSavingEntry = true;
     const saveButton = document.getElementById('btn-save');
     if (saveButton) saveButton.disabled = true;
-    let syncedToSupabase = false;
-    if (typeof flushPendingFbWrites === 'function') {
-        try {
-            syncedToSupabase = await flushPendingFbWrites();
-        } catch (error) {
-            console.error('Entry Supabase sync error:', error);
-        }
-    }
-    if (saveButton) saveButton.disabled = false;
-    if (typeof fillShirkaDatalist === 'function') fillShirkaDatalist();
-    if (typeof fillAirportDatalist === 'function') fillAirportDatalist();
-    if (typeof fillHajiPartyDatalist === 'function') fillHajiPartyDatalist();
 
-    clearEntryForm();
-    todayStats();
-    if (typeof al === 'function') {
-        const message = syncedToSupabase
-            ? `واؤچر ${voucher} کے ${savedSectorCount} سیکٹرز Supabase میں محفوظ ہو گئے`
-            : savedLocally
-                ? `واؤچر ${voucher} اس ڈیوائس پر محفوظ ہے، مگر Supabase sync pending/failed ہے۔ دوبارہ انٹری نہ کریں؛ sync status چیک کریں۔`
-                : `واؤچر ${voucher} کی local save بھی ناکام ہوئی اور Supabase sync مکمل نہیں ہوا۔ صفحہ بند نہ کریں؛ ریکارڈ محفوظ کرنے میں مدد لیں۔`;
-        al('al-entry', message, syncedToSupabase ? 'ok' : 'er');
+    try {
+        if (editId || existingVoucherMatches.length > 0) {
+            // Editing (or replacing existing voucher): Match by old voucher to update the complete itinerary
+            const existingRec = editId && Array.isArray(records) ? records.find(r => r.id === editId) : existingVoucherMatches[0];
+            const oldVoucher = (existingRec && existingRec.voucher) ? existingRec.voucher : voucher;
+            const oldNorm = (oldVoucher || '').trim().toLowerCase();
+
+            const prevLegsMap = new Map();
+            if (Array.isArray(records)) {
+                records.forEach(r => {
+                    if (r && r.id) prevLegsMap.set(r.id, r);
+                });
+            }
+
+            if (oldNorm && oldNorm !== '—') {
+                records = records.filter(r => (r.voucher || '').trim().toLowerCase() !== oldNorm);
+            } else if (editId) {
+                records = records.filter(r => r.id !== editId);
+            }
+
+            const usedIds = new Set(records.map(r => r && r.id).filter(Boolean));
+            const nowIso = new Date().toISOString();
+
+            // Re-insert all updated sectors while preserving existing record IDs
+            entrySectorsList.forEach(sec => {
+                const canReuseId = sec.id && !String(sec.id).startsWith('sec_') && !usedIds.has(sec.id);
+                const recId = canReuseId
+                    ? sec.id
+                    : (typeof uid === 'function' ? uid() : ('r_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 6)));
+                usedIds.add(recId);
+                const prev = prevLegsMap.get(recId);
+                records.push({
+                    id: recId,
+                    voucher: voucher,
+                    date: sec.date || voucherDate,
+                    party: party,
+                    newParty: newParty,
+                    count: count,
+                    sector: sec.sector,
+                    transport: sec.transport || '',
+                    mode: sec.mode || (isEconomyBus(sec.transport, sec.sector) ? 'sharing' : 'vehicle'),
+                    fare: parseFloat(sec.fare) || 0,
+                    vehicleTotal: sec.total,
+                    total: sec.total,
+                    notes: notes,
+                    name: name,
+                    flightTime: sec.flightTime || '',
+                    flightNo: sec.flightNo || '',
+                    airport: sec.airport || '',
+                    transportNature: sec.transportNature || '',
+                    shirka: shirka,
+                    group: group,
+                    mobile: mobile,
+                    createdAt: (prev && prev.createdAt) ? prev.createdAt : nowIso,
+                    updatedAt: nowIso
+                });
+            });
+
+        } else {
+            // New Entry: Save all sector rows as records under this master voucher
+            const nowIso = new Date().toISOString();
+            entrySectorsList.forEach(sec => {
+                const newId = typeof uid === 'function' ? uid() : ('r_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 6));
+                records.push({
+                    id: newId,
+                    voucher: voucher,
+                    date: sec.date || voucherDate,
+                    party: party,
+                    newParty: newParty,
+                    count: count,
+                    sector: sec.sector,
+                    transport: sec.transport || '',
+                    mode: sec.mode || (isEconomyBus(sec.transport, sec.sector) ? 'sharing' : 'vehicle'),
+                    fare: parseFloat(sec.fare) || 0,
+                    vehicleTotal: sec.total,
+                    total: sec.total,
+                    notes: notes,
+                    name: name,
+                    flightTime: sec.flightTime || '',
+                    flightNo: sec.flightNo || '',
+                    airport: sec.airport || '',
+                    transportNature: sec.transportNature || '',
+                    shirka: shirka,
+                    group: group,
+                    mobile: mobile,
+                    createdAt: nowIso
+                });
+            });
+        }
+
+        const savedLocally = typeof svR === 'function' ? svR() : false;
+        let syncedToSupabase = false;
+        if (typeof flushPendingFbWrites === 'function') {
+            try {
+                syncedToSupabase = await flushPendingFbWrites();
+            } catch (error) {
+                console.error('Entry Supabase sync error:', error);
+            }
+        }
+        if (typeof fillShirkaDatalist === 'function') fillShirkaDatalist();
+        if (typeof fillAirportDatalist === 'function') fillAirportDatalist();
+        if (typeof fillHajiPartyDatalist === 'function') fillHajiPartyDatalist();
+
+        clearEntryForm();
+        todayStats();
+        if (typeof al === 'function') {
+            const message = syncedToSupabase
+                ? `واؤچر ${voucher} کے ${savedSectorCount} سیکٹرز Supabase میں محفوظ ہو گئے`
+                : savedLocally
+                    ? `واؤچر ${voucher} اس ڈیوائس پر محفوظ ہے، مگر Supabase sync pending/failed ہے۔ دوبارہ انٹری نہ کریں؛ sync status چیک کریں۔`
+                    : `واؤچر ${voucher} کی local save بھی ناکام ہوئی اور Supabase sync مکمل نہیں ہوا۔ صفحہ بند نہ کریں؛ ریکارڈ محفوظ کرنے میں مدد لیں۔`;
+            al('al-entry', message, syncedToSupabase ? 'ok' : 'er');
+        }
+    } finally {
+        _isSavingEntry = false;
+        if (saveButton) saveButton.disabled = false;
     }
 }
 

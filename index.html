@@ -4,14 +4,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://qfnbvslbqlwvqnjfqoxf.supabase.co wss://qfnbvslbqlwvqnjfqoxf.supabase.co ws://localhost:* ws://127.0.0.1:* http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://qfnbvslbqlwvqnjfqoxf.supabase.co wss://qfnbvslbqlwvqnjfqoxf.supabase.co ws://localhost:* ws://127.0.0.1:* http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Umrah Transport System</title>
     <link rel="icon" type="image/x-icon" href="icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="css/entry.css" />
     <link rel="stylesheet" href="css/payment.css" />
@@ -23,9 +26,15 @@
     <link rel="stylesheet" href="css/admin.css" />
     <link rel="stylesheet" href="css/ksa-detail.css" />
     <!-- Lucide Icons & Excel Libraries (Pinned with Subresource Integrity) -->
-    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" integrity="sha384-OUW9euuUyxyHcAhTqbhI+Iyb8LMssXt/cpz0yXhs9UWG2/R/uaWdakx/4cfww7Vb" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"
+        integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
+        integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"
+        integrity="sha384-OUW9euuUyxyHcAhTqbhI+Iyb8LMssXt/cpz0yXhs9UWG2/R/uaWdakx/4cfww7Vb"
+        crossorigin="anonymous"></script>
 </head>
 
 <body class="lang-ur">
@@ -35,16 +44,24 @@
         <div class="loader-container">
             <div class="spinner-ring">
                 <svg class="spinner-outer" width="70" height="70" viewBox="0 0 70 70">
-                    <circle cx="35" cy="35" r="28" fill="none" stroke="var(--gold)" stroke-width="4" stroke-dasharray="60 130" stroke-linecap="round" />
-                    <circle cx="35" cy="35" r="28" fill="none" stroke="var(--gold-light)" stroke-width="4" stroke-dasharray="40 150" stroke-linecap="round" stroke-dashoffset="-40" />
-                    <circle cx="35" cy="35" r="28" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="20 170" stroke-linecap="round" stroke-dashoffset="-80" />
+                    <circle cx="35" cy="35" r="28" fill="none" stroke="var(--gold)" stroke-width="4"
+                        stroke-dasharray="60 130" stroke-linecap="round" />
+                    <circle cx="35" cy="35" r="28" fill="none" stroke="var(--gold-light)" stroke-width="4"
+                        stroke-dasharray="40 150" stroke-linecap="round" stroke-dashoffset="-40" />
+                    <circle cx="35" cy="35" r="28" fill="none" stroke="var(--accent)" stroke-width="3"
+                        stroke-dasharray="20 170" stroke-linecap="round" stroke-dashoffset="-80" />
                 </svg>
                 <div class="loader-icon">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
                 </div>
             </div>
             <div class="loader-text">ڈیٹا لوڈ ہو رہا ہے...</div>
-            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+            <div class="loader-bar">
+                <div class="loader-bar-fill"></div>
+            </div>
             <div class="loader-sub">U M R A H &nbsp; T R A N S P O R T</div>
         </div>
     </div>
@@ -54,17 +71,21 @@
         <div class="login-card">
             <!-- Language Pills Bar -->
             <div class="login-lang-bar">
-                <button type="button" class="login-lang-pill" data-lang="ur" onclick="switchLoginLang('ur')">اردو</button>
-                <button type="button" class="login-lang-pill" data-lang="en" onclick="switchLoginLang('en')">English</button>
-                <button type="button" class="login-lang-pill" data-lang="ar" onclick="switchLoginLang('ar')">العربية</button>
+                <button type="button" class="login-lang-pill" data-lang="ur"
+                    onclick="switchLoginLang('ur')">اردو</button>
+                <button type="button" class="login-lang-pill" data-lang="en"
+                    onclick="switchLoginLang('en')">English</button>
+                <button type="button" class="login-lang-pill" data-lang="ar"
+                    onclick="switchLoginLang('ar')">العربية</button>
             </div>
 
             <!-- Brand Logo -->
             <div class="login-logo-container">
                 <div class="login-logo" id="login-brand-logo">
                     <img id="login-custom-logo" src="" alt="Logo" style="display:none;" />
-                    <svg id="login-default-svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    <svg id="login-default-svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
                     </svg>
                 </div>
             </div>
@@ -77,35 +98,65 @@
             <!-- Username Field -->
             <div class="login-fg">
                 <label id="lbl-li-username" for="li-username">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
                     <span>صارف نام</span>
                 </label>
                 <div class="login-input-wrap">
                     <span class="login-field-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
                     </span>
-                    <input type="text" id="li-username" class="login-input with-prefix-icon" autocomplete="username" placeholder="صارف نام درج کریں..." onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('li-password').focus();}" />
+                    <input type="text" id="li-username" class="login-input with-prefix-icon" autocomplete="username"
+                        placeholder="صارف نام درج کریں..."
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('li-password').focus();}" />
                 </div>
             </div>
 
             <!-- Password Field -->
             <div class="login-fg">
                 <label id="lbl-li-password" for="li-password">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
                     <span>پاس ورڈ</span>
                 </label>
                 <div class="login-input-wrap login-password-wrap">
                     <span class="login-field-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
                     </span>
-                    <input type="password" id="li-password" class="login-input login-password-input with-prefix-icon" autocomplete="current-password" placeholder="پاس ورڈ درج کریں..." onkeydown="if(event.key==='Enter'){event.preventDefault();login();}" onkeyup="checkCapsLock(event)" onkeydown="checkCapsLock(event)" />
-                    <button type="button" id="toggle-password" class="password-toggle-btn" onclick="togglePasswordVisibility()" title="Show Password" tabindex="-1">
-                        <svg id="icon-eye" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <input type="password" id="li-password" class="login-input login-password-input with-prefix-icon"
+                        autocomplete="current-password" placeholder="پاس ورڈ درج کریں..."
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();login();}"
+                        onkeyup="checkCapsLock(event)" onkeydown="checkCapsLock(event)" />
+                    <button type="button" id="toggle-password" class="password-toggle-btn"
+                        onclick="togglePasswordVisibility()" title="Show Password" tabindex="-1">
+                        <svg id="icon-eye" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor"
+                            stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
                     </button>
                 </div>
                 <!-- Caps Lock Warning -->
                 <div id="caps-lock-warning" class="caps-warning" style="display:none;">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
                     <span id="lbl-caps-warning">کیپس لاک (Caps Lock) آن ہے</span>
                 </div>
             </div>
@@ -117,7 +168,10 @@
                     <span id="lbl-remember-me">مجھے یاد رکھیں</span>
                 </label>
                 <span class="login-secure-badge" title="Supabase Database Connection Active">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
                     <span id="lbl-secure-text">محفوظ کلاؤڈ</span>
                 </span>
             </div>
@@ -126,7 +180,10 @@
             <button class="btn btn-login-submit" id="btn-login-submit" onclick="login()">
                 <span class="btn-spinner" id="login-spinner" style="display:none;"></span>
                 <span id="btn-login-text">لاگ ان کریں</span>
-                <svg id="btn-login-arrow" class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                <svg id="btn-login-arrow" class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
             </button>
         </div>
     </div>
@@ -144,70 +201,136 @@
                 <div class="sidebar-brand" onclick="showPage('home')" style="cursor:pointer;" title="ڈیش بورڈ / ہوم">
                     <div class="header-icon" id="header-logo-wrap" title="ڈیش بورڈ / ہوم">
                         <span id="header-logo-emoji" style="display:flex;align-items:center;justify-content:center;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                style="color:var(--gold);">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                            </svg>
                         </span>
                         <img id="header-logo-img" src="" alt="" style="display:none;" />
                     </div>
-                    <input type="file" id="logo-file-input" accept="image/*" style="display:none;" onchange="handleLogoUpload(this)" />
+                    <input type="file" id="logo-file-input" accept="image/*" style="display:none;"
+                        onchange="handleLogoUpload(this)" />
                     <div class="sidebar-brand-text">
                         <h1 id="app-title">عمرہ ٹرانسپورٹ</h1>
                         <p id="app-sub">مینجمنٹ سسٹم</p>
                     </div>
                 </div>
-                <button class="sidebar-close-btn no-print" onclick="toggleSidebar(false)" aria-label="Close sidebar">✕</button>
+                <button class="sidebar-close-btn no-print" onclick="toggleSidebar(false)"
+                    aria-label="Close sidebar">✕</button>
             </div>
 
             <div class="sidebar-scrollable">
                 <div class="sidebar-section-title" id="lbl-sidebar-nav">نیویگیشن</div>
                 <nav id="main-nav" class="sidebar-nav">
                     <button class="active" id="nav-home" onclick="showPage('home',this)">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
                         <span class="nav-text">ڈیش بورڈ</span>
                     </button>
                     <button id="nav-entry" onclick="showPage('entry',this)">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                        </svg>
                         <span class="nav-text">نئی انٹری</span>
                     </button>
                     <button id="nav-umrah" onclick="showPage('umrah',this)">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
                         <span class="nav-text">UMRAH</span>
                     </button>
-                    <div id="nav-umrah-sub" style="padding-inline-start:20px;display:flex;flex-direction:column;gap:2px;margin-top:1px;margin-bottom:3px;">
+                    <div id="nav-umrah-sub"
+                        style="padding-inline-start:20px;display:flex;flex-direction:column;gap:2px;margin-top:1px;margin-bottom:3px;">
                         <button id="nav-umrah-booking" class="nav-sub-btn" onclick="openUmrahSection('booking',this)">
-                            <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                            <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                            </svg>
                             <span class="nav-text">Booking</span>
                         </button>
-                        <button id="nav-umrah-voucher" class="nav-sub-btn" onclick="openUmrahSection('voucher',this)" style="display:none;">
-                            <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <button id="nav-umrah-voucher" class="nav-sub-btn" onclick="openUmrahSection('voucher',this)"
+                            style="display:none;">
+                            <svg class="nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                            </svg>
                             <span class="nav-text">Voucher</span>
                         </button>
                     </div>
                     <button id="nav-payment" onclick="showPage('payment',this)">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg>
                         <span class="nav-text">ادائیگی</span>
                     </button>
                     <button id="nav-ledger" onclick="showPage('ledger',this)">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
                         <span class="nav-text">لیجر</span>
                     </button>
                     <button id="nav-records" onclick="showPage('records',this)">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="8" y1="6" x2="21" y2="6" />
+                            <line x1="8" y1="12" x2="21" y2="12" />
+                            <line x1="8" y1="18" x2="21" y2="18" />
+                            <line x1="3" y1="6" x2="3.01" y2="6" />
+                            <line x1="3" y1="12" x2="3.01" y2="12" />
+                            <line x1="3" y1="18" x2="3.01" y2="18" />
+                        </svg>
                         <span class="nav-text">تمام ریکارڈز</span>
                     </button>
                     <button id="nav-report" onclick="showPage('report',this)">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
                         <span class="nav-text">رپورٹس</span>
                     </button>
                     <button id="nav-dailynote" onclick="showPage('dailynote',this)">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
                         <span class="nav-text">ڈیلی رپورٹ</span>
                     </button>
                     <button id="nav-settings" onclick="showPage('settings',this)">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
                         <span class="nav-text">سیٹنگز</span>
                     </button>
                     <button id="nav-admin-panel" onclick="showPage('admin',this)" style="display:none;">
-                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
                         <span class="nav-text">ایڈمن پینل</span>
                     </button>
                 </nav>
@@ -233,7 +356,12 @@
             <header class="app-topbar no-print">
                 <div class="topbar-start">
                     <button class="topbar-menu-toggle" onclick="toggleSidebar()" aria-label="Toggle Navigation">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg>
                     </button>
                     <div class="topbar-breadcrumb">
                         <span class="topbar-breadcrumb-title" id="topbar-current-page">نئی انٹری</span>
@@ -242,7 +370,8 @@
 
                 <div class="topbar-end">
                     <!-- Global Dark/Light Mode Switcher -->
-                    <button class="topbar-theme-btn" id="theme-toggle-btn" onclick="toggleAppTheme()" title="تبدیل تھیم (Light / Dark)">
+                    <button class="topbar-theme-btn" id="theme-toggle-btn" onclick="toggleAppTheme()"
+                        title="تبدیل تھیم (Light / Dark)">
                         <span id="theme-toggle-icon">🌙</span>
                         <span class="theme-btn-text" id="theme-btn-text">ڈارک</span>
                     </button>
@@ -252,7 +381,13 @@
                         <button class="lang-btn" id="lb-ar" onclick="setLang('ar')">ع</button>
                     </div>
                     <button class="btn-logout" id="btn-logout" onclick="logout()" title="لاگ آؤٹ">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;margin-inline-end:4px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="display:inline-block;vertical-align:-2px;margin-inline-end:4px;">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
                         <span class="logout-text">لاگ آؤٹ</span>
                     </button>
                 </div>
@@ -267,88 +402,93 @@
                 <div id="page-umrah" class="page"></div>
                 <div id="page-payment" class="page"></div>
                 <div id="page-ledger" class="page"><!-- ===== PARTY LEDGER ===== -->
-<div class="card ledger-filter-card">
-    <!-- Card Header -->
-    <div class="card-header-bar">
-        <div class="card-title-group">
-            <div class="card-title-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                </svg>
-            </div>
-            <div class="card-title-text">
-                <h2 class="card-title" id="lbl-ledgerTitle">پارٹی لیجر</h2>
-                <div class="card-subtitle">پارٹی کے تمام لین دین، بیلنس اور تفصیلات</div>
-            </div>
-        </div>
-        <!-- Header Actions: Print / Export / Reset -->
-        <div class="card-header-actions ledger-hdr-actions">
-            <button type="button" class="btn btn-o btn-hdr no-print" id="btn-print" onclick="printCurrentPage()" title="پرنٹ">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 6 2 18 2 18 9" />
-                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                    <rect x="6" y="14" width="12" height="8" />
-                </svg>
-                <span id="lbl-btn-print">پرنٹ</span>
-            </button>
-            <button type="button" class="btn btn-o btn-hdr no-print" id="btn-exportledger" onclick="exportLedgerExcel()" title="Excel ایکسپورٹ">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span id="lbl-btn-excel">Excel</span>
-            </button>
-            <button type="button" class="btn btn-o btn-hdr no-print" id="btn-resetled" onclick="clearLedgerFilter()" title="فلٹر صاف کریں">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-                    <path d="M21 3v5h-5" />
-                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-                    <path d="M8 16H3v5" />
-                </svg>
-                <span id="lbl-btn-reset">صاف</span>
-            </button>
-        </div>
-    </div>
-    <!-- Filter Row -->
-    <div class="grid ledger-filter-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 14px; margin-bottom: 4px;">
-        <div class="fg">
-            <label id="lbl-ledparty">پارٹی</label>
-            <div class="ddr">
-                <select id="l-party" onchange="filterLedger()" style="flex:1;">
-                    <option value="">-- تمام پارٹیاں --</option>
-                </select>
-            </div>
-        </div>
-        <div class="fg">
-            <label id="lbl-ledfrom">تاریخ سے</label>
-            <input type="date" id="l-from" onchange="filterLedger()" />
-        </div>
-        <div class="fg">
-            <label id="lbl-ledto">تاریخ تک</label>
-            <input type="date" id="l-to" onchange="filterLedger()" />
-        </div>
-    </div>
-</div>
-<!-- Print Header (only for printing) -->
-<div class="print-header">
-    <div class="ph-title">Umrah Transport Management System</div>
-    <div class="ph-sub ph-sub-text">پارٹی لیجر – Party Ledger</div>
-    <div class="ph-meta">
-        <span class="ph-range"></span>
-        <span class="ph-printed-on"></span>
-    </div>
-</div>
-<!-- Ledger Output -->
-<div id="ledger-output" style="margin-top: 16px;"></div>
-<!-- Print Footer -->
-<div class="print-footer">Umrah Transport Management System – Generated Report</div>
-</div>
+                    <div class="card ledger-filter-card">
+                        <!-- Card Header -->
+                        <div class="card-header-bar">
+                            <div class="card-title-group">
+                                <div class="card-title-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                                    </svg>
+                                </div>
+                                <div class="card-title-text">
+                                    <h2 class="card-title" id="lbl-ledgerTitle">پارٹی لیجر</h2>
+                                    <div class="card-subtitle">پارٹی کے تمام لین دین، بیلنس اور تفصیلات</div>
+                                </div>
+                            </div>
+                            <!-- Header Actions: Print / Export / Reset -->
+                            <div class="card-header-actions ledger-hdr-actions">
+                                <button type="button" class="btn btn-o btn-hdr no-print" id="btn-print"
+                                    onclick="printCurrentPage()" title="پرنٹ">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 6 2 18 2 18 9" />
+                                        <path
+                                            d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                                        <rect x="6" y="14" width="12" height="8" />
+                                    </svg>
+                                    <span id="lbl-btn-print">پرنٹ</span>
+                                </button>
+                                <button type="button" class="btn btn-o btn-hdr no-print" id="btn-exportledger"
+                                    onclick="exportLedgerExcel()" title="Excel ایکسپورٹ">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="7 10 12 15 17 10" />
+                                        <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg>
+                                    <span id="lbl-btn-excel">Excel</span>
+                                </button>
+                                <button type="button" class="btn btn-o btn-hdr no-print" id="btn-resetled"
+                                    onclick="clearLedgerFilter()" title="فلٹر صاف کریں">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                                        <path d="M21 3v5h-5" />
+                                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                                        <path d="M8 16H3v5" />
+                                    </svg>
+                                    <span id="lbl-btn-reset">صاف</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Filter Row -->
+                        <div class="grid ledger-filter-grid"
+                            style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 14px; margin-bottom: 4px;">
+                            <div class="fg">
+                                <label id="lbl-ledparty">پارٹی</label>
+                                <div class="ddr">
+                                    <select id="l-party" onchange="filterLedger()" style="flex:1;">
+                                        <option value="">-- تمام پارٹیاں --</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="fg">
+                                <label id="lbl-ledfrom">تاریخ سے</label>
+                                <input type="date" id="l-from" onchange="filterLedger()" />
+                            </div>
+                            <div class="fg">
+                                <label id="lbl-ledto">تاریخ تک</label>
+                                <input type="date" id="l-to" onchange="filterLedger()" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Print Header (only for printing) -->
+                    <div class="print-header">
+                        <div class="ph-title">Umrah Transport Management System</div>
+                        <div class="ph-sub ph-sub-text">پارٹی لیجر – Party Ledger</div>
+                        <div class="ph-meta">
+                            <span class="ph-range"></span>
+                            <span class="ph-printed-on"></span>
+                        </div>
+                    </div>
+                    <!-- Ledger Output -->
+                    <div id="ledger-output" style="margin-top: 16px;"></div>
+                    <!-- Print Footer -->
+                    <div class="print-footer">Umrah Transport Management System – Generated Report</div>
+                </div>
                 <div id="page-records" class="page"></div>
 
                 <div id="page-report" class="page"></div>
@@ -361,18 +501,48 @@
     </div><!-- /main-app-container -->
 
     <!-- ===== MODALS ===== -->
-    <div class="mo" id="modal"><div class="md"><h3 id="m-title"></h3><input type="text" id="m-input" placeholder="" /><div class="md-btns"><button class="btn btn-p" id="btn-msave" onclick="confirmModal()">شامل کریں</button><button class="btn btn-o" id="btn-mcancel" onclick="closeModal()">منسوخ</button></div></div></div>
-    <div class="mo" id="del-modal"><div class="md del-md"><div class="del-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--red);"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><h3 id="del-m-title"></h3><p id="del-m-msg"></p><input type="password" id="del-m-input" placeholder="" /><div class="md-btns" style="justify-content:center;margin-top:20px;"><button class="btn btn-d" id="btn-del-confirm" onclick="confirmDeleteModal()">حذف کریں</button><button class="btn btn-o" id="btn-del-cancel" onclick="closeDeleteModal()">منسوخ</button></div></div></div>
+    <div class="mo" id="modal">
+        <div class="md">
+            <h3 id="m-title"></h3><input type="text" id="m-input" placeholder="" />
+            <div class="md-btns"><button class="btn btn-p" id="btn-msave" onclick="confirmModal()">شامل
+                    کریں</button><button class="btn btn-o" id="btn-mcancel" onclick="closeModal()">منسوخ</button></div>
+        </div>
+    </div>
+    <div class="mo" id="del-modal">
+        <div class="md del-md">
+            <div class="del-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" style="color:var(--red);">
+                    <path
+                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg></div>
+            <h3 id="del-m-title"></h3>
+            <p id="del-m-msg"></p><input type="password" id="del-m-input" placeholder="" />
+            <div class="md-btns" style="justify-content:center;margin-top:20px;"><button class="btn btn-d"
+                    id="btn-del-confirm" onclick="confirmDeleteModal()">حذف کریں</button><button class="btn btn-o"
+                    id="btn-del-cancel" onclick="closeDeleteModal()">منسوخ</button></div>
+        </div>
+    </div>
 
     <!-- ===== UMRAH CUSTOM ALERT / CONFIRM MODAL ===== -->
-    <div class="mo" id="ub-custom-modal" style="z-index:10050;" onclick="if(event.target===this)resolveUmrahDialog(false)">
-        <div class="md" id="ub-cm-box" style="max-width:420px;width:92%;text-align:center;border-top:5px solid var(--red);padding:24px 22px;">
-            <div id="ub-cm-icon" style="width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(220,38,38,0.12);color:var(--red,#dc2626);"></div>
-            <h3 id="ub-cm-title" style="margin:0 0 8px 0;font-size:17px;font-weight:700;color:var(--primary);">تصدیق کریں</h3>
-            <p id="ub-cm-msg" style="margin:0 0 18px 0;font-size:13.5px;line-height:1.6;color:var(--text-soft);white-space:pre-line;"></p>
+    <div class="mo" id="ub-custom-modal" style="z-index:10050;"
+        onclick="if(event.target===this)resolveUmrahDialog(false)">
+        <div class="md" id="ub-cm-box"
+            style="max-width:420px;width:92%;text-align:center;border-top:5px solid var(--red);padding:24px 22px;">
+            <div id="ub-cm-icon"
+                style="width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(220,38,38,0.12);color:var(--red,#dc2626);">
+            </div>
+            <h3 id="ub-cm-title" style="margin:0 0 8px 0;font-size:17px;font-weight:700;color:var(--primary);">تصدیق
+                کریں</h3>
+            <p id="ub-cm-msg"
+                style="margin:0 0 18px 0;font-size:13.5px;line-height:1.6;color:var(--text-soft);white-space:pre-line;">
+            </p>
             <div class="md-btns" style="justify-content:center;gap:10px;">
-                <button type="button" class="btn btn-d" id="ub-cm-confirm" onclick="resolveUmrahDialog(true)">ہاں، تصدیق کریں</button>
-                <button type="button" class="btn btn-o" id="ub-cm-cancel" onclick="resolveUmrahDialog(false)">منسوخ</button>
+                <button type="button" class="btn btn-d" id="ub-cm-confirm" onclick="resolveUmrahDialog(true)">ہاں، تصدیق
+                    کریں</button>
+                <button type="button" class="btn btn-o" id="ub-cm-cancel"
+                    onclick="resolveUmrahDialog(false)">منسوخ</button>
             </div>
         </div>
     </div>
@@ -381,15 +551,21 @@
     <div class="mo" id="copy-modal" onclick="if(event.target===this)closeCopyModal()">
         <div class="md" style="max-width:520px;width:95%;padding:0;overflow:hidden;border-radius:16px;">
             <!-- Header -->
-            <div style="background:linear-gradient(135deg, var(--charcoal-blue) 0%, var(--dark-slate-grey) 100%);padding:18px 22px;display:flex;align-items:center;gap:12px;">
+            <div
+                style="background:linear-gradient(135deg, var(--charcoal-blue) 0%, var(--dark-slate-grey) 100%);padding:18px 22px;display:flex;align-items:center;gap:12px;">
                 <div>
                     <h3 style="margin:0;color:#fff;font-size:16px;">واوچر کاپی کریں</h3>
-                    <p style="margin:0;color:rgba(255,255,255,0.75);font-size:12px;" id="copy-modal-voucher-label">واوچر: —</p>
+                    <p style="margin:0;color:rgba(255,255,255,0.75);font-size:12px;" id="copy-modal-voucher-label">
+                        واوچر: —</p>
                 </div>
-                <button onclick="closeCopyModal()" style="margin-inline-start:auto;background:rgba(255,255,255,0.15);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
+                <button onclick="closeCopyModal()"
+                    style="margin-inline-start:auto;background:rgba(255,255,255,0.15);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.3)'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
             </div>
             <!-- Original Record Info -->
-            <div style="background:var(--surface-alt);border-bottom:1px solid var(--border);padding:12px 22px;font-size:12px;color:var(--text);" id="copy-modal-info"></div>
+            <div style="background:var(--surface-alt);border-bottom:1px solid var(--border);padding:12px 22px;font-size:12px;color:var(--text);"
+                id="copy-modal-info"></div>
             <!-- Form -->
             <div style="padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                 <div class="fg" style="grid-column:1/-1;">
@@ -405,17 +581,20 @@
                     <select id="copy-transport" style="width:100%;box-sizing:border-box;"></select>
                 </div>
                 <div class="fg">
-                    <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">فی کس کرایہ</label>
+                    <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">فی کس
+                        کرایہ</label>
                     <input type="number" id="copy-fare" style="width:100%;box-sizing:border-box;" min="0" />
                 </div>
                 <div class="fg">
-                    <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">حجاج کی تعداد</label>
+                    <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">حجاج کی
+                        تعداد</label>
                     <input type="number" id="copy-count" style="width:100%;box-sizing:border-box;" min="0" />
                 </div>
             </div>
             <div id="al-copy" style="padding:0 22px;"></div>
             <!-- Footer Buttons -->
-            <div style="padding:14px 22px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--border);background:var(--bg-page);">
+            <div
+                style="padding:14px 22px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--border);background:var(--bg-page);">
                 <button class="btn btn-o" onclick="closeCopyModal()" id="btn-copy-cancel">منسوخ</button>
                 <button class="btn btn-p" onclick="confirmCopyVoucher()" id="btn-copy-confirm">کاپی کریں</button>
             </div>
@@ -424,25 +603,36 @@
 
     <!-- ===== EDIT RECORD MODAL ===== -->
     <div class="mo" id="edit-record-modal" onclick="if(event.target===this)closeEditRecordModal()">
-        <div class="md edit-record-md" style="max-width:760px;width:95%;padding:0;overflow:hidden;border-radius:16px;max-height:90vh;display:flex;flex-direction:column;border-top:none;box-shadow:0 20px 60px rgba(0,0,0,0.35);">
+        <div class="md edit-record-md"
+            style="max-width:760px;width:95%;padding:0;overflow:hidden;border-radius:16px;max-height:90vh;display:flex;flex-direction:column;border-top:none;box-shadow:0 20px 60px rgba(0,0,0,0.35);">
             <!-- Modal Header -->
-            <div class="edit-modal-hdr" style="background:linear-gradient(135deg, var(--charcoal-blue, #2f3e46) 0%, var(--dark-slate-grey, #354f52) 100%);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;color:#fff;border-bottom:1px solid rgba(255,255,255,0.1);">
+            <div class="edit-modal-hdr"
+                style="background:linear-gradient(135deg, var(--charcoal-blue, #2f3e46) 0%, var(--dark-slate-grey, #354f52) 100%);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;color:#fff;border-bottom:1px solid rgba(255,255,255,0.1);">
                 <div style="display:flex;align-items:center;gap:12px;">
-                    <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    <div
+                        style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                         </svg>
                     </div>
                     <div>
-                        <h3 style="margin:0;color:#fff;font-size:16px;font-weight:700;" id="edit-rec-m-title">ریکارڈ میں تبدیلی کریں (Edit Record)</h3>
+                        <h3 style="margin:0;color:#fff;font-size:16px;font-weight:700;" id="edit-rec-m-title">ریکارڈ میں
+                            تبدیلی کریں (Edit Record)</h3>
                         <div style="display:flex;align-items:center;gap:8px;margin-top:3px;">
-                            <span class="voucher-tag" id="edit-rec-modal-voucher-badge" style="background:rgba(255,255,255,0.2);color:#fff;font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600;">واوچر: —</span>
-                            <span id="edit-rec-modal-party-badge" style="color:rgba(255,255,255,0.8);font-size:11.5px;"></span>
+                            <span class="voucher-tag" id="edit-rec-modal-voucher-badge"
+                                style="background:rgba(255,255,255,0.2);color:#fff;font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600;">واوچر:
+                                —</span>
+                            <span id="edit-rec-modal-party-badge"
+                                style="color:rgba(255,255,255,0.8);font-size:11.5px;"></span>
                         </div>
                     </div>
                 </div>
-                <button type="button" onclick="closeEditRecordModal()" aria-label="Close" style="background:rgba(255,255,255,0.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
+                <button type="button" onclick="closeEditRecordModal()" aria-label="Close"
+                    style="background:rgba(255,255,255,0.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.3)'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
             </div>
 
             <!-- Modal Scrollable Body -->
@@ -452,84 +642,118 @@
 
                 <!-- Group 1: Booking Essentials -->
                 <div style="margin-bottom:18px;">
-                    <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+                    <div
+                        style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:12px;display:flex;align-items:center;gap:6px;">
                         <span>📋</span> <span>بنیادی بکنگ معلومات</span>
                     </div>
-                    <div class="grid edit-modal-grid-3" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:12px;margin-bottom:12px;">
+                    <div class="grid edit-modal-grid-3"
+                        style="display:grid;grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:12px;margin-bottom:12px;">
                         <div class="fg">
-                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">تاریخ</label>
+                            <label
+                                style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">تاریخ</label>
                             <input type="date" id="edit-rec-date" style="width:100%;box-sizing:border-box;" />
                         </div>
                         <div class="fg">
-                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">واوچر نمبر</label>
-                            <input type="text" id="edit-rec-voucher" style="width:100%;box-sizing:border-box;font-weight:700;color:var(--primary);" />
+                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">واوچر
+                                نمبر</label>
+                            <input type="text" id="edit-rec-voucher"
+                                style="width:100%;box-sizing:border-box;font-weight:700;color:var(--primary);" />
                         </div>
                         <div class="fg">
-                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">ٹرانسپورٹر</label>
+                            <label
+                                style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">ٹرانسپورٹر</label>
                             <select id="edit-rec-party" style="width:100%;box-sizing:border-box;"></select>
                         </div>
                     </div>
 
-                    <div class="grid edit-modal-grid-3" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:12px;margin-bottom:12px;">
+                    <div class="grid edit-modal-grid-3"
+                        style="display:grid;grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:12px;margin-bottom:12px;">
                         <div class="fg">
-                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">حاجی پارٹی</label>
-                            <select id="edit-rec-new-party" onchange="onEditRecHajiPartyChange()" style="width:100%;box-sizing:border-box;">
+                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">حاجی
+                                پارٹی</label>
+                            <select id="edit-rec-new-party" onchange="onEditRecHajiPartyChange()"
+                                style="width:100%;box-sizing:border-box;">
                                 <option value="">-- منتخب کریں --</option>
                             </select>
                         </div>
                         <div class="fg">
-                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">سیکٹر</label>
-                            <select id="edit-rec-sector" onchange="calcEditRecordTotal()" style="width:100%;box-sizing:border-box;"></select>
+                            <label
+                                style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">سیکٹر</label>
+                            <select id="edit-rec-sector" onchange="calcEditRecordTotal()"
+                                style="width:100%;box-sizing:border-box;"></select>
                         </div>
                         <div class="fg">
-                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">ٹرانسپورٹ</label>
-                            <select id="edit-rec-transport" onchange="calcEditRecordTotal()" style="width:100%;box-sizing:border-box;"></select>
+                            <label
+                                style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">ٹرانسپورٹ</label>
+                            <select id="edit-rec-transport" onchange="calcEditRecordTotal()"
+                                style="width:100%;box-sizing:border-box;"></select>
                         </div>
                     </div>
 
-                    <div class="grid edit-modal-grid-3" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:12px;">
+                    <div class="grid edit-modal-grid-3"
+                        style="display:grid;grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:12px;">
                         <div class="fg">
-                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">حاجیوں کی تعداد</label>
-                            <input type="number" id="edit-rec-count" min="1" oninput="calcEditRecordTotal()" style="width:100%;box-sizing:border-box;" />
+                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">حاجیوں کی
+                                تعداد</label>
+                            <input type="number" id="edit-rec-count" min="1" oninput="calcEditRecordTotal()"
+                                style="width:100%;box-sizing:border-box;" />
                         </div>
                         <div class="fg">
-                            <label id="lbl-edit-rec-fare" style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">کرایہ (SAR)</label>
-                            <input type="number" id="edit-rec-fare" min="0" oninput="calcEditRecordTotal()" style="width:100%;box-sizing:border-box;" />
+                            <label id="lbl-edit-rec-fare"
+                                style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">کرایہ
+                                (SAR)</label>
+                            <input type="number" id="edit-rec-fare" min="0" oninput="calcEditRecordTotal()"
+                                style="width:100%;box-sizing:border-box;" />
                         </div>
                         <div class="fg">
-                            <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;font-weight:700;">کل رقم (SAR)</label>
-                            <input type="number" id="edit-rec-total" readonly style="width:100%;box-sizing:border-box;font-weight:700;background:var(--cream-dark);color:var(--text);" />
+                            <label
+                                style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;font-weight:700;">کل
+                                رقم (SAR)</label>
+                            <input type="number" id="edit-rec-total" readonly
+                                style="width:100%;box-sizing:border-box;font-weight:700;background:var(--cream-dark);color:var(--text);" />
                         </div>
                     </div>
                 </div>
 
                 <!-- Group 2: Flight & Passenger Details (Collapsible/Toggle) -->
-                <div style="background:var(--surface-alt, rgba(0,0,0,0.02));border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:18px;">
-                    <label style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--primary);cursor:pointer;margin-bottom:0;">
+                <div
+                    style="background:var(--surface-alt, rgba(0,0,0,0.02));border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:18px;">
+                    <label
+                        style="display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--primary);cursor:pointer;margin-bottom:0;">
                         <div style="display:flex;align-items:center;gap:8px;">
                             <input type="checkbox" id="edit-rec-show-flight" onchange="toggleEditFlightDetails()" />
                             <span>✈️ فلائیٹ اور ائیرپورٹ تفصیلات</span>
                         </div>
-                        <span style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--cream-dark);color:var(--muted);font-weight:500;">اختیاری</span>
+                        <span
+                            style="font-size:11px;padding:2px 8px;border-radius:4px;background:var(--cream-dark);color:var(--muted);font-weight:500;">اختیاری</span>
                     </label>
 
                     <div id="edit-rec-flight-section" style="display:none;margin-top:14px;">
-                        <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:12px;">
+                        <div class="grid"
+                            style="display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:12px;">
                             <div class="fg">
-                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">نام (Name)</label>
+                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">نام
+                                    (Name)</label>
                                 <input type="text" id="edit-rec-name" style="width:100%;box-sizing:border-box;" />
                             </div>
                             <div class="fg">
-                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">وقت آمد (Arrival Time)</label>
-                                <input type="time" id="edit-rec-flight-time" style="width:100%;box-sizing:border-box;" />
+                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">وقت
+                                    آمد (Arrival Time)</label>
+                                <input type="time" id="edit-rec-flight-time"
+                                    style="width:100%;box-sizing:border-box;" />
                             </div>
                             <div class="fg">
-                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">فلائیٹ نمبر (Flight No)</label>
+                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">فلائیٹ
+                                    نمبر (Flight No)</label>
                                 <input type="text" id="edit-rec-flight-no" style="width:100%;box-sizing:border-box;" />
                             </div>
                             <div class="fg">
-                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">ائیرپورٹ (Airport)</label>
-                                <input type="text" id="edit-rec-airport" list="edit-rec-airport-list" autocomplete="off" placeholder="ائیرپورٹ منتخب کریں یا لکھیں..." style="width:100%;box-sizing:border-box;" />
+                                <label
+                                    style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">ائیرپورٹ
+                                    (Airport)</label>
+                                <input type="text" id="edit-rec-airport" list="edit-rec-airport-list" autocomplete="off"
+                                    placeholder="ائیرپورٹ منتخب کریں یا لکھیں..."
+                                    style="width:100%;box-sizing:border-box;" />
                                 <datalist id="edit-rec-airport-list">
                                     <option value="Jeddah Airport - Terminal 1 (KAIA T1)"></option>
                                     <option value="Jeddah Airport - North Terminal (شمالی ٹرمینل)"></option>
@@ -546,23 +770,31 @@
                             </div>
                         </div>
 
-                        <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:12px;margin-top:10px;">
+                        <div class="grid"
+                            style="display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:12px;margin-top:10px;">
                             <div class="fg">
-                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">نوعیت (Nature)</label>
+                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">نوعیت
+                                    (Nature)</label>
                                 <select id="edit-rec-nature" style="width:100%;box-sizing:border-box;"></select>
                             </div>
                             <div class="fg">
-                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">شرکہ (Shirka)</label>
-                                <input type="text" id="edit-rec-shirka" list="edit-rec-shirka-list" autocomplete="off" placeholder="شرکہ منتخب کریں یا لکھیں..." style="width:100%;box-sizing:border-box;" />
+                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">شرکہ
+                                    (Shirka)</label>
+                                <input type="text" id="edit-rec-shirka" list="edit-rec-shirka-list" autocomplete="off"
+                                    placeholder="شرکہ منتخب کریں یا لکھیں..."
+                                    style="width:100%;box-sizing:border-box;" />
                                 <datalist id="edit-rec-shirka-list"></datalist>
                             </div>
                             <div class="fg">
-                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">گروپ نمبر (Group No)</label>
+                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">گروپ
+                                    نمبر (Group No)</label>
                                 <input type="text" id="edit-rec-group" style="width:100%;box-sizing:border-box;" />
                             </div>
                             <div class="fg">
-                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">موبائل (Mobile)</label>
-                                <input type="text" id="edit-rec-mobile" style="width:100%;box-sizing:border-box;direction:ltr;text-align:right;" />
+                                <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">موبائل
+                                    (Mobile)</label>
+                                <input type="text" id="edit-rec-mobile"
+                                    style="width:100%;box-sizing:border-box;direction:ltr;text-align:right;" />
                             </div>
                         </div>
                     </div>
@@ -570,26 +802,35 @@
 
                 <!-- Group 3: Notes -->
                 <div class="fg">
-                    <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">نوٹس (Notes)</label>
-                    <textarea id="edit-rec-notes" rows="2" placeholder="اضافی ہدایات یا نوٹس..." style="width:100%;box-sizing:border-box;resize:vertical;"></textarea>
+                    <label style="font-size:12px;color:var(--muted);margin-bottom:4px;display:block;">نوٹس
+                        (Notes)</label>
+                    <textarea id="edit-rec-notes" rows="2" placeholder="اضافی ہدایات یا نوٹس..."
+                        style="width:100%;box-sizing:border-box;resize:vertical;"></textarea>
                 </div>
             </div>
 
             <!-- Modal Footer -->
-            <div class="edit-modal-footer" style="padding:14px 22px;display:flex;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid var(--border);background:var(--bg-page);">
-                <button type="button" class="btn btn-o" onclick="closeEditRecordModal()" id="btn-cancel-edit-rec">منسوخ</button>
-                <button type="button" class="btn btn-o" id="btn-save-restore-edit-rec" onclick="saveAndRestoreRecordEditModal()" style="display:none;align-items:center;gap:6px;border-color:var(--primary);color:var(--primary);">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="1 4 1 10 7 10"/>
-                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            <div class="edit-modal-footer"
+                style="padding:14px 22px;display:flex;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid var(--border);background:var(--bg-page);">
+                <button type="button" class="btn btn-o" onclick="closeEditRecordModal()"
+                    id="btn-cancel-edit-rec">منسوخ</button>
+                <button type="button" class="btn btn-o" id="btn-save-restore-edit-rec"
+                    onclick="saveAndRestoreRecordEditModal()"
+                    style="display:none;align-items:center;gap:6px;border-color:var(--primary);color:var(--primary);">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10" />
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
                     </svg>
                     <span>محفوظ اور بحال کریں</span>
                 </button>
-                <button type="button" class="btn btn-p" onclick="saveRecordEditModal()" id="btn-save-edit-rec" style="display:inline-flex;align-items:center;gap:6px;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-                        <polyline points="17 21 17 13 7 13 7 21"/>
-                        <polyline points="7 3 7 8 15 8"/>
+                <button type="button" class="btn btn-p" onclick="saveRecordEditModal()" id="btn-save-edit-rec"
+                    style="display:inline-flex;align-items:center;gap:6px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                        <polyline points="17 21 17 13 7 13 7 21" />
+                        <polyline points="7 3 7 8 15 8" />
                     </svg>
                     <span>تبدیلی محفوظ کریں</span>
                 </button>
@@ -598,89 +839,120 @@
     </div>
 
 
-    
+
     <!-- ===== IMPORT RECORDS MODAL ===== -->
     <div class="mo" id="import-records-modal" onclick="if(event.target===this)closeImportRecordsModal()">
-        <div class="md import-records-md" style="max-width:840px;width:95%;padding:0;overflow:hidden;border-radius:16px;max-height:90vh;display:flex;flex-direction:column;border-top:none;box-shadow:0 20px 60px rgba(0,0,0,0.35);">
+        <div class="md import-records-md"
+            style="max-width:840px;width:95%;padding:0;overflow:hidden;border-radius:16px;max-height:90vh;display:flex;flex-direction:column;border-top:none;box-shadow:0 20px 60px rgba(0,0,0,0.35);">
             <!-- Modal Header -->
-            <div class="import-modal-hdr" style="background:linear-gradient(135deg, var(--charcoal-blue, #2f3e46) 0%, var(--dark-slate-grey, #354f52) 100%);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;color:#fff;border-bottom:1px solid rgba(255,255,255,0.1);">
+            <div class="import-modal-hdr"
+                style="background:linear-gradient(135deg, var(--charcoal-blue, #2f3e46) 0%, var(--dark-slate-grey, #354f52) 100%);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;color:#fff;border-bottom:1px solid rgba(255,255,255,0.1);">
                 <div style="display:flex;align-items:center;gap:12px;">
-                    <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="17 8 12 3 7 8"/>
-                            <line x1="12" y1="3" x2="12" y2="15"/>
+                    <div
+                        style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
                         </svg>
                     </div>
                     <div>
-                        <h3 style="margin:0;color:#fff;font-size:16px;font-weight:700;">ایکسل سے ریکارڈز امپورٹ کریں</h3>
-                        <p style="margin:0;color:rgba(255,255,255,0.8);font-size:12px;">Excel فائل (.xlsx / .xls / .csv) منتخب کر کے ٹرانسپورٹ ریکارڈز سسٹم میں شامل کریں</p>
+                        <h3 style="margin:0;color:#fff;font-size:16px;font-weight:700;">ایکسل سے ریکارڈز امپورٹ کریں
+                        </h3>
+                        <p style="margin:0;color:rgba(255,255,255,0.8);font-size:12px;">Excel فائل (.xlsx / .xls / .csv)
+                            منتخب کر کے ٹرانسپورٹ ریکارڈز سسٹم میں شامل کریں</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeImportRecordsModal()" aria-label="Close" style="background:rgba(255,255,255,0.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
+                <button type="button" onclick="closeImportRecordsModal()" aria-label="Close"
+                    style="background:rgba(255,255,255,0.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.3)'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
             </div>
 
             <!-- Modal Scrollable Body -->
             <div class="import-modal-body" style="padding:20px 22px;overflow-y:auto;flex:1;background:var(--white);">
                 <!-- Step 1: Template Callout -->
-                <div class="import-template-box" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;margin-bottom:16px;flex-wrap:wrap;">
+                <div class="import-template-box"
+                    style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;margin-bottom:16px;flex-wrap:wrap;">
                     <div style="display:flex;align-items:center;gap:10px;">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <line x1="12" y1="16" x2="12" y2="12"/>
-                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="12" y1="16" x2="12" y2="12" />
+                            <line x1="12" y1="8" x2="12.01" y2="8" />
                         </svg>
                         <div>
                             <strong style="font-size:13px;display:block;">کیا آپ کو ایکسل ٹیمپلیٹ کی ضرورت ہے؟</strong>
-                            <span style="font-size:11.5px;color:var(--text-soft);">درست کالمز اور نمونہ ڈیٹا والی فائل ڈاؤنلوڈ کر کے ڈیٹا بھریں</span>
+                            <span style="font-size:11.5px;color:var(--text-soft);">درست کالمز اور نمونہ ڈیٹا والی فائل
+                                ڈاؤنلوڈ کر کے ڈیٹا بھریں</span>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-sm btn-o" onclick="downloadRecordsTemplate()" style="display:inline-flex;align-items:center;gap:6px;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="7 10 12 15 17 10"/>
-                            <line x1="12" y1="15" x2="12" y2="3"/>
+                    <button type="button" class="btn btn-sm btn-o" onclick="downloadRecordsTemplate()"
+                        style="display:inline-flex;align-items:center;gap:6px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
                         </svg>
                         <span>نمونہ ٹیمپلیٹ ڈاؤنلوڈ کریں</span>
                     </button>
                 </div>
 
                 <!-- Step 2: Drop Zone -->
-                <div class="import-drop-zone" id="import-drop-zone" onclick="document.getElementById('import-file-input').click()" ondragover="handleImportDragOver(event)" ondragleave="handleImportDragLeave(event)" ondrop="handleImportDrop(event)" style="border:2px dashed var(--border);border-radius:12px;padding:26px 20px;text-align:center;cursor:pointer;background:var(--surface-alt);transition:all 0.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
-                    <input type="file" id="import-file-input" accept=".xlsx, .xls, .csv" style="display:none;" onchange="handleImportFileSelect(this)" />
-                    <div style="width:48px;height:48px;border-radius:50%;background:rgba(20,125,100,0.1);display:flex;align-items:center;justify-content:center;color:var(--accent);">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="12" y1="18" x2="12" y2="12"/>
-                            <line x1="9" y1="15" x2="12" y2="12"/>
-                            <line x1="15" y1="15" x2="12" y2="12"/>
+                <div class="import-drop-zone" id="import-drop-zone"
+                    onclick="document.getElementById('import-file-input').click()"
+                    ondragover="handleImportDragOver(event)" ondragleave="handleImportDragLeave(event)"
+                    ondrop="handleImportDrop(event)"
+                    style="border:2px dashed var(--border);border-radius:12px;padding:26px 20px;text-align:center;cursor:pointer;background:var(--surface-alt);transition:all 0.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+                    <input type="file" id="import-file-input" accept=".xlsx, .xls, .csv" style="display:none;"
+                        onchange="handleImportFileSelect(this)" />
+                    <div
+                        style="width:48px;height:48px;border-radius:50%;background:rgba(20,125,100,0.1);display:flex;align-items:center;justify-content:center;color:var(--accent);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="12" y1="18" x2="12" y2="12" />
+                            <line x1="9" y1="15" x2="12" y2="12" />
+                            <line x1="15" y1="15" x2="12" y2="12" />
                         </svg>
                     </div>
                     <div>
-                        <strong style="font-size:14px;color:var(--text);display:block;" id="import-zone-title">Excel یا CSV فائل یہاں ڈراپ کریں یا کلک کر کے منتخب کریں</strong>
-                        <span style="font-size:12px;color:var(--text-soft);" id="import-zone-sub">فارمیٹس: .xlsx, .xls, .csv</span>
+                        <strong style="font-size:14px;color:var(--text);display:block;" id="import-zone-title">Excel یا
+                            CSV فائل یہاں ڈراپ کریں یا کلک کر کے منتخب کریں</strong>
+                        <span style="font-size:12px;color:var(--text-soft);" id="import-zone-sub">فارمیٹس: .xlsx, .xls,
+                            .csv</span>
                     </div>
                 </div>
 
                 <!-- Step 3: Preview Area (hidden until file parsed) -->
                 <div id="import-preview-area" style="display:none;margin-top:18px;">
                     <div class="rec-stats-strip" style="margin-bottom:12px;">
-                        <div class="rec-stat-item"><span class="lbl">کل قطاریں:</span> <span class="val" id="imp-stat-total">0</span></div>
-                        <div class="rec-stat-item"><span class="lbl">درست ریکارڈز:</span> <span class="val text-accent" id="imp-stat-valid">0</span></div>
-                        <div class="rec-stat-item"><span class="lbl">کل حجاج:</span> <span class="val" id="imp-stat-hujjaj">0</span></div>
-                        <div class="rec-stat-item"><span class="lbl">کل رقم:</span> <span class="val text-accent" id="imp-stat-amount">0 SAR</span></div>
+                        <div class="rec-stat-item"><span class="lbl">کل قطاریں:</span> <span class="val"
+                                id="imp-stat-total">0</span></div>
+                        <div class="rec-stat-item"><span class="lbl">درست ریکارڈز:</span> <span class="val text-accent"
+                                id="imp-stat-valid">0</span></div>
+                        <div class="rec-stat-item"><span class="lbl">کل حجاج:</span> <span class="val"
+                                id="imp-stat-hujjaj">0</span></div>
+                        <div class="rec-stat-item"><span class="lbl">کل رقم:</span> <span class="val text-accent"
+                                id="imp-stat-amount">0 SAR</span></div>
                     </div>
 
                     <!-- Import Mode Selection -->
-                    <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px;">
-                        <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;color:var(--text);">امپورٹ کا طریقہ منتخب کریں:</div>
+                    <div
+                        style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px;">
+                        <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;color:var(--text);">امپورٹ کا
+                            طریقہ منتخب کریں:</div>
                         <div style="display:flex;gap:20px;flex-wrap:wrap;">
-                            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+                            <label
+                                style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
                                 <input type="radio" name="import-mode" value="append" checked />
                                 <span>موجودہ ریکارڈز میں شامل کریں (Append)</span>
                             </label>
-                            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--red);">
+                            <label
+                                style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--red);">
                                 <input type="radio" name="import-mode" value="replace" />
                                 <span>پرانے تمام ریکارڈز ختم کر کے نئے شامل کریں (Replace)</span>
                             </label>
@@ -688,24 +960,46 @@
                     </div>
 
                     <!-- Table Preview -->
-                    <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+                    <div
+                        style="font-size:12.5px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
                         <span>پری ویو (پہلے چند ریکارڈز):</span>
                         <span id="imp-preview-count" style="font-size:11.5px;color:var(--text-soft);"></span>
                     </div>
-                    <div class="tbl-wrap" style="max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;">
+                    <div class="tbl-wrap"
+                        style="max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;">
                         <table style="width:100%;border-collapse:collapse;font-size:12px;">
                             <thead>
                                 <tr>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">#</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">واوچر</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">تاریخ</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">ٹرانسپورٹر</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">پارٹی/کلائنٹ</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">سیکٹر</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">گاڑی</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">حجاج</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:right;">کرایہ</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:right;">ٹوٹل (SAR)</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        #</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        واوچر</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        تاریخ</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">
+                                        ٹرانسپورٹر</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">
+                                        پارٹی/کلائنٹ</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        سیکٹر</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        گاڑی</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        حجاج</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:right;">
+                                        کرایہ</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:right;">
+                                        ٹوٹل (SAR)</th>
                                 </tr>
                             </thead>
                             <tbody id="import-preview-tbody"></tbody>
@@ -717,13 +1011,16 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="import-modal-footer" style="padding:14px 22px;display:flex;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid var(--border);background:var(--bg-page);">
+            <div class="import-modal-footer"
+                style="padding:14px 22px;display:flex;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid var(--border);background:var(--bg-page);">
                 <button type="button" class="btn btn-o" onclick="closeImportRecordsModal()">منسوخ</button>
-                <button type="button" class="btn btn-p" id="btn-confirm-import-records" onclick="confirmImportRecords()" disabled style="display:inline-flex;align-items:center;gap:6px;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="17 8 12 3 7 8"/>
-                        <line x1="12" y1="3" x2="12" y2="15"/>
+                <button type="button" class="btn btn-p" id="btn-confirm-import-records" onclick="confirmImportRecords()"
+                    disabled style="display:inline-flex;align-items:center;gap:6px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
                     </svg>
                     <span>امپورٹ محفوظ کریں</span>
                 </button>
@@ -731,59 +1028,84 @@
         </div>
     </div>
 
-
     <!-- ===== NUSUK IMPORT MODAL ===== -->
     <div class="mo" id="nusuk-import-modal" onclick="if(event.target===this)closeNusukImportModal()">
-        <div class="md nusuk-import-md" style="max-width:880px;width:95%;padding:0;overflow:hidden;border-radius:16px;max-height:92vh;display:flex;flex-direction:column;border-top:none;box-shadow:0 20px 60px rgba(0,0,0,0.35);">
+        <div class="md nusuk-import-md"
+            style="max-width:880px;width:95%;padding:0;overflow:hidden;border-radius:16px;max-height:92vh;display:flex;flex-direction:column;border-top:none;box-shadow:0 20px 60px rgba(0,0,0,0.35);">
             <!-- Modal Header -->
-            <div class="nusuk-modal-hdr" style="background:linear-gradient(135deg, var(--charcoal-blue, #2f3e46) 0%, var(--dark-slate-grey, #354f52) 100%);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;color:#fff;border-bottom:1px solid rgba(255,255,255,0.1);">
+            <div class="nusuk-modal-hdr"
+                style="background:linear-gradient(135deg, var(--charcoal-blue, #2f3e46) 0%, var(--dark-slate-grey, #354f52) 100%);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;color:#fff;border-bottom:1px solid rgba(255,255,255,0.1);">
                 <div style="display:flex;align-items:center;gap:12px;">
-                    <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="17 8 12 3 7 8"/>
-                            <line x1="12" y1="3" x2="12" y2="15"/>
+                    <div
+                        style="width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
                         </svg>
                     </div>
                     <div>
-                        <h3 style="margin:0;color:#fff;font-size:16px;font-weight:700;">Nusuk Import (نسک معتمرین و بکنگ امپورٹ)</h3>
-                        <p style="margin:0;color:rgba(255,255,255,0.85);font-size:12px;">نسک پورٹل سے ڈاؤنلوڈ کردہ Excel / CSV فائل کے ذریعے ڈیٹا امپورٹ کریں</p>
+                        <h3 style="margin:0;color:#fff;font-size:16px;font-weight:700;">Nusuk Import (نسک معتمرین و بکنگ
+                            امپورٹ)</h3>
+                        <p style="margin:0;color:rgba(255,255,255,0.85);font-size:12px;">نسک پورٹل سے ڈاؤنلوڈ کردہ Excel
+                            / CSV فائل کے ذریعے ڈیٹا امپورٹ کریں</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeNusukImportModal()" aria-label="Close" style="background:rgba(255,255,255,0.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
+                <button type="button" onclick="closeNusukImportModal()" aria-label="Close"
+                    style="background:rgba(255,255,255,0.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:0.2s;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.3)'"
+                    onmouseout="this.style.background='rgba(255,255,255,0.15)'">✕</button>
             </div>
 
             <!-- Modal Body -->
-            <div class="nusuk-modal-body" style="padding:20px 22px;overflow-y:auto;flex:1;background:var(--surface,#ffffff);">
+            <div class="nusuk-modal-body"
+                style="padding:20px 22px;overflow-y:auto;flex:1;background:var(--surface,#ffffff);">
                 <!-- Step 1: Info & Template Banner -->
-                <div class="import-template-box" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                <div class="import-template-box"
+                    style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
                     <div>
-                        <strong style="font-size:13px;display:block;margin-bottom:3px;color:var(--text);">نسک کالمز ٹیمپلیٹ (Nusuk Format)</strong>
-                        <span style="font-size:12px;color:var(--text-soft);line-height:1.5;">فائل میں معتمر نام، پاسپورٹ، ویزا، موفا، عمر، گروپ، پیکیج وغیرہ کے 15 کالمز شامل ہونے چاہئیں۔</span>
+                        <strong style="font-size:13px;display:block;margin-bottom:3px;color:var(--text);">نسک کالمز
+                            ٹیمپلیٹ (Nusuk Format)</strong>
+                        <span style="font-size:12px;color:var(--text-soft);line-height:1.5;">فائل میں معتمر نام،
+                            پاسپورٹ، ویزا، موفا، عمر، گروپ، پیکیج وغیرہ کے 15 کالمز شامل ہونے چاہئیں۔</span>
                     </div>
-                    <button type="button" class="btn btn-o btn-sm" onclick="downloadNusukTemplate()" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <button type="button" class="btn btn-o btn-sm" onclick="downloadNusukTemplate()"
+                        style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
                         <span>ٹیمپلیٹ ڈاؤنلوڈ کریں (.xlsx)</span>
                     </button>
                 </div>
 
                 <!-- Step 2: Drag & Drop Zone -->
-                <input type="file" id="nusuk-file-input" accept=".xlsx, .xls, .csv" style="display:none;" onchange="handleNusukFileSelect(this)" />
-                <div id="nusuk-drop-zone" class="import-drop-zone" onclick="document.getElementById('nusuk-file-input').click()"
-                     ondragover="handleNusukDragOver(event)" ondragleave="handleNusukDragLeave(event)" ondrop="handleNusukDrop(event)"
-                     style="border:2px dashed var(--border-strong, #84a98c);border-radius:12px;padding:28px 20px;text-align:center;cursor:pointer;background:var(--surface-alt);transition:all 0.2s ease;">
-                    <div style="width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:rgba(20,125,100,0.1);display:flex;align-items:center;justify-content:center;color:var(--accent,#147d64);">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="12" y1="18" x2="12" y2="12"/>
-                            <line x1="9" y1="15" x2="12" y2="12"/>
-                            <line x1="15" y1="15" x2="12" y2="12"/>
+                <input type="file" id="nusuk-file-input" accept=".xlsx, .xls, .csv" style="display:none;"
+                    onchange="handleNusukFileSelect(this)" />
+                <div id="nusuk-drop-zone" class="import-drop-zone"
+                    onclick="document.getElementById('nusuk-file-input').click()"
+                    ondragover="handleNusukDragOver(event)" ondragleave="handleNusukDragLeave(event)"
+                    ondrop="handleNusukDrop(event)"
+                    style="border:2px dashed var(--border-strong, #84a98c);border-radius:12px;padding:28px 20px;text-align:center;cursor:pointer;background:var(--surface-alt);transition:all 0.2s ease;">
+                    <div
+                        style="width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:rgba(20,125,100,0.1);display:flex;align-items:center;justify-content:center;color:var(--accent,#147d64);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="12" y1="18" x2="12" y2="12" />
+                            <line x1="9" y1="15" x2="12" y2="12" />
+                            <line x1="15" y1="15" x2="12" y2="12" />
                         </svg>
                     </div>
                     <div>
-                        <strong style="font-size:14px;color:var(--text);display:block;" id="nusuk-zone-title">نسک Excel یا CSV فائل یہاں ڈراپ کریں یا منتخب کریں</strong>
-                        <span style="font-size:12px;color:var(--text-soft);" id="nusuk-zone-sub">فائل فارمیٹس: .xlsx, .xls, .csv</span>
+                        <strong style="font-size:14px;color:var(--text);display:block;" id="nusuk-zone-title">نسک Excel
+                            یا CSV فائل یہاں ڈراپ کریں یا منتخب کریں</strong>
+                        <span style="font-size:12px;color:var(--text-soft);" id="nusuk-zone-sub">فائل فارمیٹس: .xlsx,
+                            .xls, .csv</span>
                     </div>
                 </div>
 
@@ -791,22 +1113,31 @@
                 <div id="nusuk-preview-area" style="display:none;margin-top:18px;">
                     <!-- Stats Strip -->
                     <div class="rec-stats-strip" style="margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;">
-                        <div class="rec-stat-item"><span class="lbl">کل معتمرین:</span> <span class="val text-accent" id="nusuk-stat-total">0</span></div>
-                        <div class="rec-stat-item"><span class="lbl">گروپس تعداد:</span> <span class="val" id="nusuk-stat-groups">0</span></div>
-                        <div class="rec-stat-item"><span class="lbl">ویزا جاری شدہ:</span> <span class="val" style="color:var(--green, #22c55e);" id="nusuk-stat-visas">0</span></div>
-                        <div class="rec-stat-item"><span class="lbl">قومیتیں:</span> <span class="val" id="nusuk-stat-nationalities">0</span></div>
-                        <div class="rec-stat-item"><span class="lbl">افراد (Adult/Child/Infant):</span> <span class="val" id="nusuk-stat-pax">0</span></div>
+                        <div class="rec-stat-item"><span class="lbl">کل معتمرین:</span> <span class="val text-accent"
+                                id="nusuk-stat-total">0</span></div>
+                        <div class="rec-stat-item"><span class="lbl">گروپس تعداد:</span> <span class="val"
+                                id="nusuk-stat-groups">0</span></div>
+                        <div class="rec-stat-item"><span class="lbl">ویزا جاری شدہ:</span> <span class="val"
+                                style="color:var(--green, #22c55e);" id="nusuk-stat-visas">0</span></div>
+                        <div class="rec-stat-item"><span class="lbl">قومیتیں:</span> <span class="val"
+                                id="nusuk-stat-nationalities">0</span></div>
+                        <div class="rec-stat-item"><span class="lbl">افراد (Adult/Child/Infant):</span> <span
+                                class="val" id="nusuk-stat-pax">0</span></div>
                     </div>
 
                     <!-- Import Mode Selection -->
-                    <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px;">
-                        <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;color:var(--text);">امپورٹ کا طریقہ منتخب کریں:</div>
+                    <div
+                        style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px;">
+                        <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;color:var(--text);">امپورٹ کا
+                            طریقہ منتخب کریں:</div>
                         <div style="display:flex;gap:20px;flex-wrap:wrap;">
-                            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+                            <label
+                                style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
                                 <input type="radio" name="nusuk-import-mode" value="append" checked />
                                 <span>موجودہ بکنگ لسٹ میں شامل کریں (Append)</span>
                             </label>
-                            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--red);">
+                            <label
+                                style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--red);">
                                 <input type="radio" name="nusuk-import-mode" value="replace" />
                                 <span>پرانا ڈیٹا ختم کر کے صرف یہ فائل رکھیں (Replace)</span>
                             </label>
@@ -814,24 +1145,46 @@
                     </div>
 
                     <!-- Table Preview -->
-                    <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+                    <div
+                        style="font-size:12.5px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
                         <span>فائل کا پیش منظر (Preview):</span>
                         <span id="nusuk-preview-count" style="font-size:11.5px;color:var(--text-soft);"></span>
                     </div>
-                    <div class="tbl-wrap" style="max-height:240px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;">
+                    <div class="tbl-wrap"
+                        style="max-height:240px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;">
                         <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
                             <thead>
                                 <tr>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">#</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">معتمر کا نام</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">عمر</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">پاسپورٹ نمبر</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">قومیت</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">گروپ</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">پیکیج</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">ویزا اسٹیٹس</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">ویزا نمبر</th>
-                                    <th style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">موفا نمبر</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        #</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">
+                                        معتمر کا نام</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        عمر</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        پاسپورٹ نمبر</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">
+                                        قومیت</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        گروپ</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);">
+                                        پیکیج</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        ویزا اسٹیٹس</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        ویزا نمبر</th>
+                                    <th
+                                        style="padding:6px 8px;background:var(--surface-alt);border:1px solid var(--border);text-align:center;">
+                                        موفا نمبر</th>
                                 </tr>
                             </thead>
                             <tbody id="nusuk-preview-tbody"></tbody>
@@ -843,13 +1196,16 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="nusuk-modal-footer" style="padding:14px 22px;display:flex;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid var(--border);background:var(--bg-page);">
+            <div class="nusuk-modal-footer"
+                style="padding:14px 22px;display:flex;align-items:center;justify-content:flex-end;gap:10px;border-top:1px solid var(--border);background:var(--bg-page);">
                 <button type="button" class="btn btn-o" onclick="closeNusukImportModal()">منسوخ</button>
-                <button type="button" class="btn btn-p" id="btn-confirm-import-nusuk" onclick="confirmNusukImport()" disabled style="display:inline-flex;align-items:center;gap:6px;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="17 8 12 3 7 8"/>
-                        <line x1="12" y1="3" x2="12" y2="15"/>
+                <button type="button" class="btn btn-p" id="btn-confirm-import-nusuk" onclick="confirmNusukImport()"
+                    disabled style="display:inline-flex;align-items:center;gap:6px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
                     </svg>
                     <span>امپورٹ محفوظ کریں (Save Import)</span>
                 </button>
@@ -859,7 +1215,9 @@
 
 
     <!-- ===== SUPABASE SDK ===== -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"
+        integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil"
+        crossorigin="anonymous"></script>
 
     <!-- ===== SCRIPTS ===== -->
     <script src="scripts/config/translations.js">
@@ -872,7 +1230,7 @@
     </script>
     <script src="scripts/core/loader.js">
     </script>
-    <script src="scripts/core/db-helpers.js?v=20261202sec">
+    <script src="scripts/core/db-helpers.js?v=20261203a">
     </script>
     <script src="scripts/auth/password-modal.js?v=20261202sec">
     </script>
@@ -880,13 +1238,13 @@
     </script>
     <script src="scripts/pages/dashboard.js?v=20261202a">
     </script>
-    <script src="scripts/pages/entry.js?v=20261202a">
+    <script src="scripts/pages/entry.js?v=20261203a">
     </script>
     <script src="scripts/pages/payment.js?v=20261202a">
     </script>
     <script src="scripts/pages/ledger.js?v=20261202a">
     </script>
-    <script src="scripts/pages/records.js?v=20261202a">
+    <script src="scripts/pages/records.js?v=20261203b">
     </script>
     <script src="scripts/pages/report.js?v=20261202a">
     </script>
@@ -916,7 +1274,7 @@
     </script>
     <script src="scripts/pages/ksa-detail.js?v=20261202a">
     </script>
-    <script src="scripts/app.js?v=20261202sec">
+    <script src="scripts/app.js?v=20261203a">
     </script>
 
 

@@ -272,7 +272,15 @@ async function flushPendingFbWrites() {
         clearTimeout(_fbRetryTimer);
         _fbRetryTimer = null;
     }
-    if (_fbFlushInFlight) return _fbFlushInFlight;
+    if (_fbFlushInFlight) {
+        const prevResult = await _fbFlushInFlight;
+        // If new writes were queued while the previous flush was in flight, flush them now
+        const remaining = Object.keys(_pendingFbWrites).filter(n => n !== 'users');
+        if (remaining.length && prevResult) {
+            return flushPendingFbWrites();
+        }
+        return prevResult;
+    }
 
     // Never sync legacy 'users' node to app_data
     delete _pendingFbWrites.users;
