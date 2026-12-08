@@ -159,10 +159,51 @@ function getNatureBadgeInfo(nature) {
     };
 }
 
+let _dnPrintPartyInit = false;
+
+function isDnPrintPartyEnabled() {
+    const cb = document.getElementById('dn-print-show-party');
+    if (cb) {
+        if (!_dnPrintPartyInit) {
+            _dnPrintPartyInit = true;
+            try {
+                cb.checked = localStorage.getItem('uts_dn_print_party') === '1';
+            } catch (e) { }
+        }
+        return Boolean(cb.checked);
+    }
+    try {
+        return localStorage.getItem('uts_dn_print_party') === '1';
+    } catch (e) {
+        return false;
+    }
+}
+
+function onDnPrintPartyToggle() {
+    const cb = document.getElementById('dn-print-show-party');
+    const enabled = Boolean(cb && cb.checked);
+    _dnPrintPartyInit = true;
+    try {
+        localStorage.setItem('uts_dn_print_party', enabled ? '1' : '0');
+    } catch (e) { }
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.classList.toggle('dn-show-party-print', enabled);
+    }
+    document.querySelectorAll('#dn-report-out .dn-total-print-label').forEach(td => {
+        td.colSpan = enabled ? 7 : 6;
+    });
+}
+if (typeof window !== 'undefined') window.onDnPrintPartyToggle = onDnPrintPartyToggle;
+
 function renderDailyNoteReport() {
     const L = (typeof T !== 'undefined' && T[lang]) ? T[lang] : ((typeof T !== 'undefined' && T.ur) ? T.ur : {});
     const out = document.getElementById('dn-report-out');
     if (!out) return;
+
+    const showPartyInPrint = isDnPrintPartyEnabled();
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.classList.toggle('dn-show-party-print', showPartyInPrint);
+    }
 
     const from = document.getElementById('dnr-from') ? document.getElementById('dnr-from').value : '';
     const to = document.getElementById('dnr-to') ? document.getElementById('dnr-to').value : '';
@@ -269,7 +310,7 @@ function renderDailyNoteReport() {
             return `<tr class="dn-data-row" data-hujjaj="${hujjajCount}">
                 <td class="col-voucher"><code>${escHtml(r.voucher || '—')}</code></td>
                 <td><strong>${escHtml(r.party || '—')}</strong></td>
-                <td class="col-party-name no-print"><strong>${escHtml(r.newParty || '—')}</strong></td>
+                <td class="col-party-name"><strong>${escHtml(r.newParty || '—')}</strong></td>
                 <td>${escHtml(r.name || '—')}</td>
                 <td class="col-date">${escHtml(formattedDate)}</td>
                 <td class="col-time">${escHtml(formattedTime)}</td>
@@ -290,7 +331,7 @@ function renderDailyNoteReport() {
 
         const totalRow = `<tr class="dn-total-row">
             <td colspan="7" class="dn-total-label no-print">${L.totalHujjaj || 'کل حاجی'}:</td>
-            <td colspan="6" class="dn-total-label print-only">${L.totalHujjaj || 'کل حاجی'}:</td>
+            <td colspan="${showPartyInPrint ? 7 : 6}" class="dn-total-label print-only dn-total-print-label">${L.totalHujjaj || 'کل حاجی'}:</td>
             <td class="dn-total-hujjaj">${groupTotalHujjaj}</td>
             <td colspan="5"></td>
             <td class="no-print"></td>
@@ -324,7 +365,7 @@ function renderDailyNoteReport() {
                         <tr>
                             <th style="min-width:110px;">${L.voucherCol || L.dnRef || 'Voucher #'}</th>
                             <th>${L.partyCol || L.dnParty || 'Transporter'}</th>
-                            <th class="col-party-name no-print">${L.dnNewParty || L.hajiParty || 'Party Name'}</th>
+                            <th class="col-party-name">${L.dnNewParty || L.hajiParty || 'Party Name'}</th>
                             <th>${L.nameCol || 'NAME'}</th>
                             <th style="min-width:105px;">${dateHeader}</th>
                             <th style="min-width:95px;">${timeHeader}</th>
@@ -340,7 +381,7 @@ function renderDailyNoteReport() {
                         <tr class="dn-col-filter-row no-print">
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
-                            <td class="col-party-name no-print"><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
+                            <td class="col-party-name"><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>

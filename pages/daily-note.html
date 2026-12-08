@@ -24,6 +24,10 @@
 
         <!-- Header Actions: Print / Excel / Reset -->
         <div class="card-header-actions dn-hdr-actions">
+            <label class="dn-print-party-toggle no-print" for="dn-print-show-party" title="پرنٹ رپورٹ میں Party Name شامل کریں">
+                <input type="checkbox" id="dn-print-show-party" onchange="onDnPrintPartyToggle()" />
+                <span id="lbl-dn-print-party">پرنٹ میں Party Name</span>
+            </label>
             <button type="button" class="btn btn-o btn-hdr no-print" id="btn-print-dn" onclick="printCurrentPage()" title="پرنٹ">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 6 2 18 2 18 9" />

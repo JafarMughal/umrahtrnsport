@@ -57,6 +57,41 @@
   flex-wrap: wrap;
 }
 
+.dn-print-party-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--surface, #ffffff);
+  color: var(--text, #1e293b);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.dn-print-party-toggle:hover {
+  border-color: var(--accent, #52796f);
+}
+
+.dn-print-party-toggle input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent, #52796f);
+  cursor: pointer;
+}
+
+[data-theme="dark"] .dn-print-party-toggle {
+  background: var(--surface, #2f3e46);
+  border-color: var(--border, #425861);
+  color: var(--text, #f0f4f1);
+}
+
 .dn-filter-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -721,6 +756,10 @@ tr.dn-total-row td {
   }
 
   .print-only {
+    display: table-cell !important;
+  }
+
+  body.dn-show-party-print .col-party-name {
     display: table-cell !important;
   }
 

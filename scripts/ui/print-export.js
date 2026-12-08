@@ -27,6 +27,14 @@ function printCurrentPage() {
             ? document.getElementById('app-title').textContent
             : 'Umrah Transport Management System');
 
+        const showPartyInPrint = Boolean(document.getElementById('dn-print-show-party')?.checked);
+        if (document.body) {
+            document.body.classList.toggle('dn-show-party-print', showPartyInPrint);
+        }
+        reportOut.querySelectorAll('.dn-total-print-label').forEach(td => {
+            td.colSpan = showPartyInPrint ? 7 : 6;
+        });
+
         const tableHTML = reportOut.innerHTML.replace(/<script\b[\s\S]*?<\/script>/gi, '');
 
         // Note: Do NOT pass noopener/noreferrer here because the HTML spec forces window.open() to return null,
@@ -239,7 +247,7 @@ function printCurrentPage() {
   }
   
   .no-print { display: none !important; }
-  .col-party-name { display: none !important; }
+  .col-party-name { display: ${showPartyInPrint ? 'table-cell' : 'none'} !important; }
   .print-only { display: table-cell !important; }
 </style>
 </head>
