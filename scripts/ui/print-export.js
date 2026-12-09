@@ -32,7 +32,8 @@ function printCurrentPage() {
             document.body.classList.toggle('dn-show-party-print', showPartyInPrint);
         }
         reportOut.querySelectorAll('.dn-total-print-label').forEach(td => {
-            td.colSpan = showPartyInPrint ? 7 : 6;
+            const baseSpan = parseInt(td.getAttribute('data-base-span') || '6', 10);
+            td.colSpan = baseSpan + (showPartyInPrint ? 1 : 0);
         });
 
         const tableHTML = reportOut.innerHTML.replace(/<script\b[\s\S]*?<\/script>/gi, '');

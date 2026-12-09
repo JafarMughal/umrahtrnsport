@@ -190,7 +190,8 @@ function onDnPrintPartyToggle() {
         document.body.classList.toggle('dn-show-party-print', enabled);
     }
     document.querySelectorAll('#dn-report-out .dn-total-print-label').forEach(td => {
-        td.colSpan = enabled ? 7 : 6;
+        const baseSpan = parseInt(td.getAttribute('data-base-span') || '6', 10);
+        td.colSpan = baseSpan + (enabled ? 1 : 0);
     });
 }
 if (typeof window !== 'undefined') window.onDnPrintPartyToggle = onDnPrintPartyToggle;
@@ -292,10 +293,19 @@ function renderDailyNoteReport() {
         const groupRecs = grouped[nature];
         let groupTotalHujjaj = 0;
 
-        const isDeparture = nature.toLowerCase().includes('dep');
+        const natureLower = nature.toLowerCase();
+        const isDeparture = natureLower.includes('dep');
+        const hideFlightCols = (
+            natureLower.includes('mak') &&
+            (natureLower.includes('mad') || natureLower.includes('med')) &&
+            !natureLower.includes('arr') &&
+            !isDeparture
+        );
         const dateHeader = isDeparture ? (L.deptDateCol || 'Departure Date') : (L.arrDateCol || 'Arrival Date');
         const timeHeader = isDeparture ? (L.deptTimeCol || 'Departure Time') : (L.arrTimeCol || 'Arrival Time');
         const badgeInfo = getNatureBadgeInfo(nature);
+        const screenTotalSpan = hideFlightCols ? 5 : 7;
+        const basePrintSpan = hideFlightCols ? 4 : 6;
 
         const tbody = groupRecs.map(r => {
             const hujjajCount = parseInt(r.count, 10) || 0;
@@ -313,8 +323,8 @@ function renderDailyNoteReport() {
                 <td class="col-party-name"><strong>${escHtml(r.newParty || '—')}</strong></td>
                 <td>${escHtml(r.name || '—')}</td>
                 <td class="col-date">${escHtml(formattedDate)}</td>
-                <td class="col-time">${escHtml(formattedTime)}</td>
-                <td class="col-flight"><code>${escHtml(r.flightNo || '—')}</code></td>
+                ${hideFlightCols ? '' : `<td class="col-time">${escHtml(formattedTime)}</td>
+                <td class="col-flight"><code>${escHtml(r.flightNo || '—')}</code></td>`}
                 <td class="col-hujjaj">${hujjajCount}</td>
                 <td>${escHtml(r.transport || '—')}</td>
                 <td>${escHtml(r.shirka || '—')}</td>
@@ -330,8 +340,8 @@ function renderDailyNoteReport() {
         }).join('');
 
         const totalRow = `<tr class="dn-total-row">
-            <td colspan="7" class="dn-total-label no-print">${L.totalHujjaj || 'کل حاجی'}:</td>
-            <td colspan="${showPartyInPrint ? 7 : 6}" class="dn-total-label print-only dn-total-print-label">${L.totalHujjaj || 'کل حاجی'}:</td>
+            <td colspan="${screenTotalSpan}" class="dn-total-label no-print">${L.totalHujjaj || 'کل حاجی'}:</td>
+            <td colspan="${basePrintSpan + (showPartyInPrint ? 1 : 0)}" data-base-span="${basePrintSpan}" class="dn-total-label print-only dn-total-print-label">${L.totalHujjaj || 'کل حاجی'}:</td>
             <td class="dn-total-hujjaj">${groupTotalHujjaj}</td>
             <td colspan="5"></td>
             <td class="no-print"></td>
@@ -368,8 +378,8 @@ function renderDailyNoteReport() {
                             <th class="col-party-name">${L.dnNewParty || L.hajiParty || 'Party Name'}</th>
                             <th>${L.nameCol || 'NAME'}</th>
                             <th style="min-width:105px;">${dateHeader}</th>
-                            <th style="min-width:95px;">${timeHeader}</th>
-                            <th>${L.flightNoCol || L.dnFlightNo || 'Flight No'}</th>
+                            ${hideFlightCols ? '' : `<th style="min-width:95px;">${timeHeader}</th>
+                            <th>${L.flightNoCol || L.dnFlightNo || 'Flight No'}</th>`}
                             <th style="min-width:70px;">${L.countCol || L.dnCount || 'T (Hujjaj)'}</th>
                             <th>${L.transportCol || L.dnTripType || 'Transport'}</th>
                             <th>${L.shirkaCol || 'Shirka'}</th>
@@ -384,8 +394,8 @@ function renderDailyNoteReport() {
                             <td class="col-party-name"><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
-                            <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
-                            <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
+                            ${hideFlightCols ? '' : `<td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
+                            <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>`}
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>
                             <td><input type="text" onkeyup="filterDailyNoteTable(this)" class="dn-col-filter" placeholder="Search..." /></td>

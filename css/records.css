@@ -733,3 +733,89 @@
   background: rgba(132, 169, 140, 0.15) !important;
   border-color: var(--muted-teal) !important;
 }
+
+/* ═══════════════════════════════════════════
+   DUPLICATE VOUCHER / SECTOR HIGHLIGHTING
+═══════════════════════════════════════════ */
+.rec-subtab-btn.dup-tab {
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.rec-subtab-btn.dup-tab:hover,
+.rec-subtab-btn.active-dup {
+  background: #d97706 !important;
+  color: #ffffff !important;
+  border-color: #d97706 !important;
+}
+
+[data-theme="dark"] .rec-subtab-btn.dup-tab {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.rec-dup-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-num, sans-serif);
+  line-height: 1.4;
+}
+
+.rec-subtab-btn.active-dup .rec-dup-pill {
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+}
+
+.tbl-wrap tbody tr.rec-duplicate-row {
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.tbl-wrap tbody tr.rec-duplicate-row td:first-child {
+  box-shadow: inset 4px 0 0 #d97706;
+}
+
+[dir="rtl"] .tbl-wrap tbody tr.rec-duplicate-row td:first-child {
+  box-shadow: inset -4px 0 0 #d97706;
+}
+
+.tbl-wrap tbody tr.rec-duplicate-row:hover {
+  background: rgba(245, 158, 11, 0.24);
+}
+
+[data-theme="dark"] .tbl-wrap tbody tr.rec-duplicate-row {
+  background: rgba(245, 158, 11, 0.18);
+}
+
+[data-theme="dark"] .tbl-wrap tbody tr.rec-duplicate-row:hover {
+  background: rgba(245, 158, 11, 0.28);
+}
+
+.rec-dup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  margin-inline-start: 4px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .rec-dup-badge {
+  background: rgba(248, 113, 113, 0.2);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.4);
+}

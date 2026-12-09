@@ -32,6 +32,28 @@ function renderRecHead() {
     // No-op
 }
 
+function getDuplicateRecordIdSet(recsInput) {
+    const list = Array.isArray(recsInput) ? recsInput : (typeof records !== 'undefined' && Array.isArray(records) ? records : []);
+    const byKey = new Map();
+    list.forEach(r => {
+        if (!r || !r.id) return;
+        const vNorm = String(r.voucher || '').trim().toLowerCase();
+        if (!vNorm || vNorm === '—' || vNorm === '-') return;
+        const dNorm = String(r.date || '').trim();
+        const sNorm = String(r.sector || '').trim().toLowerCase();
+        const key = `${vNorm}|${dNorm}|${sNorm}`;
+        if (!byKey.has(key)) byKey.set(key, []);
+        byKey.get(key).push(r.id);
+    });
+    const dupIds = new Set();
+    byKey.forEach(ids => {
+        if (ids.length > 1) {
+            ids.forEach(id => dupIds.add(id));
+        }
+    });
+    return dupIds;
+}
+
 function renderRecords(rows) {
     if (!rows) rows = (typeof records !== 'undefined' && Array.isArray(records)) ? records : [];
     const L = T[lang] || T.ur;
@@ -42,16 +64,25 @@ function renderRecords(rows) {
     const canDel = (typeof canDo === 'function') ? canDo('delete') : true;
     const canEntry = (typeof canDo === 'function') ? canDo('entry') : true;
 
+    const duplicateIdSet = getDuplicateRecordIdSet(typeof records !== 'undefined' ? records : rows);
+    const dupCountInRows = rows.filter(r => r && duplicateIdSet.has(r.id)).length;
+
     const filteredRows = currentRecordsTab === 'all'
         ? rows
         : currentRecordsTab === 'checked'
             ? rows.filter(r => r.checked)
-            : rows.filter(r => !r.checked);
+            : currentRecordsTab === 'duplicates'
+                ? rows.filter(r => r && duplicateIdSet.has(r.id))
+                : rows.filter(r => !r.checked);
 
     const trashCount = (deletedRecords || []).length;
     const trashTabHtml = canDel ? `
         <button onclick="switchRecordsTab('trash')" class="rec-subtab-btn ${currentRecordsTab === 'trash' ? 'active-trash' : ''}">
             ${lang === 'en' ? 'Trash' : lang === 'ar' ? 'سلة المحذوفات' : 'حذف شدہ'}${trashCount > 0 ? ` <span class="rec-trash-pill">${trashCount}</span>` : ''}
+        </button>` : '';
+    const dupTabHtml = (duplicateIdSet.size > 0 || currentRecordsTab === 'duplicates') ? `
+        <button onclick="switchRecordsTab('duplicates')" class="rec-subtab-btn dup-tab ${currentRecordsTab === 'duplicates' ? 'active-dup' : ''}" title="${lang === 'en' ? 'Show duplicate voucher/sector entries' : 'ڈبل واؤچر / سیکٹر ریکارڈز دیکھیں'}">
+            ⚠️ ${lang === 'en' ? 'Duplicates' : lang === 'ar' ? 'المكررة' : 'ڈبل ریکارڈز'} <span class="rec-dup-pill">${dupCountInRows}</span>
         </button>` : '';
 
     const tabsHtml = `
@@ -65,12 +96,19 @@ function renderRecords(rows) {
         <button onclick="switchRecordsTab('all')" class="rec-subtab-btn ${currentRecordsTab === 'all' ? 'active' : ''}">
             ${lang === 'en' ? 'All Records' : lang === 'ar' ? 'جميع السجلات' : 'تمام ریکارڈ'}
         </button>
+        ${dupTabHtml}
         ${trashTabHtml}
     </div>
     `;
 
     const totalCols = 1 + (perms.showVoucher ? 1 : 0) + 5 + (perms.showAmounts ? 1 : 0) + 1 + (perms.showAmounts ? 1 : 0) + 1;
-    const s = [...filteredRows].sort((a, b) => b.date.localeCompare(a.date));
+    const s = [...filteredRows].sort((a, b) => {
+        if (currentRecordsTab === 'duplicates') {
+            const vCmp = String(a.voucher || '').localeCompare(String(b.voucher || ''));
+            if (vCmp !== 0) return vCmp;
+        }
+        return String(b.date || '').localeCompare(String(a.date || ''));
+    });
     const totalPages = Math.max(1, Math.ceil(s.length / recordsPageSize));
     recordsCurrentPage = Math.min(Math.max(recordsCurrentPage, 1), totalPages);
     const firstRecord = (recordsCurrentPage - 1) * recordsPageSize;
@@ -88,6 +126,10 @@ function renderRecords(rows) {
     } else {
         tblRows = pageRows.map(r => {
             const sharing = r.mode === 'sharing' || isSharing(r.transport);
+            const isDup = duplicateIdSet.has(r.id);
+            const dupBadgeHtml = isDup
+                ? ` <span class="rec-dup-badge no-print" title="${lang === 'en' ? 'Duplicate voucher & sector entry' : 'ڈبل واؤچر / سیکٹر انٹری'}">${lang === 'en' ? 'Duplicate' : lang === 'ar' ? 'مكرر' : 'ڈبل'}</span>`
+                : '';
 
             const statusBadge = currentRecordsTab === 'all'
                 ? `<span class="badge ${r.checked ? 'badge-checked' : 'badge-pending'}">${r.checked ? (lang === 'en' ? 'Checked' : 'مکمل') : (lang === 'en' ? 'Pending' : 'زیر التواء')}</span>`
@@ -112,18 +154,19 @@ function renderRecords(rows) {
                     const legIdx = sortedLegs.findIndex(x => x.id === r.id);
                     vBadge += ` <span class="badge" title="${legCount} سیکٹرز کا واؤچر" style="font-size:10.5px;background:rgba(20,125,100,0.12);color:var(--accent,#147d64);font-weight:700;border:1px solid rgba(20,125,100,0.25);margin-inline-start:4px;">${legIdx >= 0 ? (legIdx + 1) : '•'}/${legCount}</span>`;
                 }
+                vBadge += dupBadgeHtml;
                 voucherCellHtml = `<td>${vBadge}</td>`;
             }
 
             return `
-                <tr class="rec-data-row" data-hujjaj="${sharing ? Number(r.count) || 0 : 0}" data-amount="${Number(r.total) || 0}">
+                <tr class="rec-data-row${isDup ? ' rec-duplicate-row' : ''}" data-hujjaj="${sharing ? Number(r.count) || 0 : 0}" data-amount="${Number(r.total) || 0}">
                     <td style="text-align:center;" class="no-print">
                         <input type="checkbox" onchange="toggleRecordCheck('${safeId}')" ${r.checked ? 'checked' : ''}>
                     </td>
                     ${voucherCellHtml}
                     <td>${escHtml(fd(r.date))}</td>
                     <td><strong>${escHtml(r.party)}</strong></td>
-                    <td><span class="badge">${escHtml(r.sector)}</span> ${statusBadge}</td>
+                    <td><span class="badge">${escHtml(r.sector)}</span>${!perms.showVoucher ? dupBadgeHtml : ''} ${statusBadge}</td>
                     <td>${escHtml(r.transport || '—')}</td>
                     <td style="text-align:center;">${sharing ? `<strong>${escHtml(r.count)}</strong>` : '—'}</td>
                     ${perms.showAmounts ? `<td style="text-align:right;">${sharing ? escHtml(sar(r.fare)) : '—'}</td>` : ''}
@@ -139,7 +182,9 @@ function renderRecords(rows) {
         ? (lang === 'en' ? 'Pending Records' : lang === 'ar' ? 'سجلات قيد الانتظار' : 'زیر التواء ریکارڈ (Pending Records)')
         : currentRecordsTab === 'checked'
             ? (lang === 'en' ? 'Checked Records' : lang === 'ar' ? 'سجلات تم فحصها' : 'تصدیق شدہ ریکارڈ (Checked Records)')
-            : (lang === 'en' ? 'All Transport Records' : lang === 'ar' ? 'جميع سجلات النقل' : 'تمام ریکارڈ (All Records)');
+            : currentRecordsTab === 'duplicates'
+                ? (lang === 'en' ? 'Duplicate Voucher / Sector Records' : lang === 'ar' ? 'السجلات المكررة' : 'ڈبل واؤچر / سیکٹر ریکارڈز (Duplicates)')
+                : (lang === 'en' ? 'All Transport Records' : lang === 'ar' ? 'جميع سجلات النقل' : 'تمام ریکارڈ (All Records)');
 
     const excelBtn = perms.canExport
         ? `<button onclick="exportRecordsToExcel()" class="btn btn-sm btn-o no-print" title="${lang === 'en' ? 'Export to Excel' : 'ایکسل فائل محفوظ کریں'}">${lang === 'en' ? 'Export Excel' : 'ایکسل ڈاؤنلوڈ'}</button>`
@@ -364,11 +409,18 @@ function renderTrash() {
     const trashCount = (deletedRecords || []).length;
     const canEdit = (typeof canDo === 'function') ? canDo('edit') : true;
 
+    const trashDupCount = getDuplicateRecordIdSet(typeof records !== 'undefined' ? records : []).size;
+    const trashDupTab = trashDupCount > 0 ? `
+        <button onclick="switchRecordsTab('duplicates')" class="rec-subtab-btn dup-tab">
+            ⚠️ ${lang === 'en' ? 'Duplicates' : lang === 'ar' ? 'المكررة' : 'ڈبل ریکارڈز'} <span class="rec-dup-pill">${trashDupCount}</span>
+        </button>` : '';
+
     const trashTabsHtml = `
-    <div class="rec-subtabs no-print"style="background-color:#243239;"> ">
+    <div class="rec-subtabs no-print" style="background-color:#243239;">
         <button onclick="switchRecordsTab('pending')" class="rec-subtab-btn">${lang === 'en' ? 'Pending' : 'زیر التواء'}</button>
         <button onclick="switchRecordsTab('checked')" class="rec-subtab-btn">${lang === 'en' ? 'Checked' : 'تصدیق شدہ'}</button>
         <button onclick="switchRecordsTab('all')" class="rec-subtab-btn">${lang === 'en' ? 'All Records' : 'تمام ریکارڈ'}</button>
+        ${trashDupTab}
         <button onclick="switchRecordsTab('trash')" class="rec-subtab-btn active-trash">
             ${lang === 'en' ? 'Trash' : 'حذف شدہ'}${trashCount > 0 ? ` <span class="rec-trash-pill">${trashCount}</span>` : ''}
         </button>
